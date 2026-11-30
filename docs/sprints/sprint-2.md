@@ -1,6 +1,6 @@
 # Sprint 2 — Tiến độ và bàn giao của An
 
-Đối chiếu GitHub ngày 27/11/2026, mã nguồn `main@4b1b2f8` sau khi ghép giao diện tiếp nhận 2.16. Sprint 2 theo kế hoạch là tuần 12–13, từ 16–29/11. Phân công, 20 giờ/người/sprint và các phụ thuộc theo [Sprint Plan EN](../planning/MediQueue_Group11_Sprint_Plan.xlsx) và [WBS](../planning/task-map.md). Ngày 23/11 An xác nhận nhóm chưa họp Review/Demo/Retrospective Sprint 2; giờ thực tế và biên bản mới chưa được cung cấp.
+Đối chiếu GitHub ngày 30/11/2026, mã nguồn `main@13e6f70` sau khi ghép 2.9 và giao diện ghi vắng 2.17. Sprint 2 theo kế hoạch là tuần 12–13, từ 16–29/11; các phần chưa hoàn tất tiếp tục ghi rõ quá hạn/phụ thuộc, không tự dời lịch. Phân công, 20 giờ/người/sprint và các phụ thuộc theo [Sprint Plan EN](../planning/MediQueue_Group11_Sprint_Plan.xlsx) và [WBS](../planning/task-map.md). Ngày 23/11 An xác nhận nhóm chưa họp Review/Demo/Retrospective Sprint 2; giờ thực tế và biên bản mới chưa được cung cấp.
 
 ## Theo dõi phần việc của An
 
@@ -37,10 +37,10 @@ Lần tích hợp ngày 21/11 có backend 301/301, frontend 13/13, build và nă
 ## Bàn giao theo người phụ trách
 
 - **Hưng** Đã có 1.4–1.6, review #19/#26, ghép 2.4 qua #20 và server 2.5 qua #28. Tiếp tục phối hợp Đạt/Trung kiểm tra UI đăng xuất/chuyển tài khoản theo #29; chưa đóng toàn bộ 2.5. Handler 2.10/2.11 đã có và các ca phân quyền trong bộ test vẫn đạt.
-- **Đức Anh** 2.7 và 2.8 đã ghép, có review Hưng và kiểm tra phiên của An. Tiếp tục cập nhật tài liệu/review 2.9, ghi giờ thực tế và các giới hạn kiểm thử đã nêu trong #26. Cấp/gọi/hủy cạnh tranh chung tiếp tục ở đợt kiểm thử tích hợp theo kế hoạch.
+- **Đức Anh** 2.7/2.8 và phần sửa test/tài liệu 2.9 qua #35 đã ghép, An review độc lập trên PostgreSQL 18.6 (319/319, thêm hai lần tranh chấp 8/8). Giữ bất biến nghiệp vụ, bỏ giả định về số lượng thắng trước stop. Bổ sung giờ thực tế, trao đổi review và hoạt động sprint; chưa chốt toàn bộ 2.9. Cấp/gọi/hủy cạnh tranh chung tiếp tục theo kế hoạch Sprint 3.
 - **Hoàng Anh** 1.10/1.11 và API 2.10/2.11 đã ghép, An đã kiểm tra. Bàn giao hợp đồng cho Trung, tiếp tục tài liệu/review 2.12 và phối hợp chạy toàn màn hình quầy. Phiên STOPPED vẫn xử lý phiếu; mọi thao tác ghi khóa phiên trước phiếu.
 - **Đạt** 2.13 đã ghép. [#16](https://github.com/laian2006/MediQueue/pull/16) cho 2.14 vẫn Draft ở `b00bb25`. Cập nhật nhánh từ main có 2.7 và API phiên, nối hủy/polling thật, chạy lại E2E và báo rõ phần phụ thuộc 2.11.
-- **Trung** 1.17 và 2.16 đã ghép; các nút gọi lại/bắt đầu/hoàn tất đã chạy trên UI thật. Tiếp tục 2.17/ghi vắng và xung đột đầy đủ theo #31, lấy nhánh task/2.17 từ main mới. Giữ SessionPanel/currentSession/onSessionChange. 2.16 bàn giao muộn so hạn 20/11; giữ hạn gốc và bổ sung giờ thực tế, không tính việc code đã ghép là còn thiếu.
+- **Trung** 1.17, 2.16 và 2.17 đã ghép. #36 bổ sung nút ghi vắng/countdown/xung đột hai cửa sổ; client 20/20, build, backend 319/319, E2E mới 11/11 và hồi quy đạt. Giữ SessionPanel/currentSession/onSessionChange. Bổ sung giờ thực tế và hồ sơ theo #30/#31/2.18; không tiếp tục ghi là thiếu các nút đã nghiệm thu. Hạn gốc 2.16/2.17 giữ nguyên để phản ánh bàn giao trễ.
 - **Trực** 1.20 đã ghép qua #9. Tiếp tục nhật ký/bảng đầy đủ 2.19, môi trường tích hợp 2.20 và tài liệu 2.21. Test backend qua `npm test` hiện giới hạn tối đa bốn tệp chạy song song; các ca cạnh tranh trong từng tệp vẫn chạy theo kịch bản đã viết.
 
 Các task nêu trên giữ nguyên chủ trì và lịch trong Excel. Chưa thấy PR chỉ phản ánh bằng chứng trên GitHub; thành viên có thể đang làm ở máy riêng.
@@ -49,7 +49,7 @@ Các task nêu trên giữ nguyên chủ trì và lịch trong Excel. Chưa th�
 
 1. Dùng luồng `/patient` → `/staff` → `/board` đã ghép để thực hiện review/demo Sprint 1 và ghi kết quả thực tế.
 2. 2.8 và server 2.5 đã ghép; Đạt hoàn thiện 2.14 với API hủy và requestId thật. Hưng phối hợp Đạt/Trung hoàn thiện và kiểm chứng UI đăng xuất/chuyển tài khoản theo #29.
-3. 2.16 đã ghép; Trung tiếp tục 2.17 với API ghi vắng 2.11 và kiểm tra đủ ngoại lệ. Trực dùng đầu ra 2.16 tiếp tục 2.20; các blocker khác phải ghi rõ. Phần FF 2.2 với API thật đã được An kiểm tra.
+3. 2.16/2.17 đã ghép; Trực dùng màn hình quầy đầy đủ tiếp tục 2.19/2.20, ghi rõ các đầu ra/blocker còn lại. Phần FF 2.2 đã có kiểm tra tích hợp với API thật và giao diện quầy mới. [Review 30/11 và log](../testing/reviews/2026-11-30-sprint2-review.md).
 4. Ghi kết quả review/demo, phản hồi, việc chuyển tiếp và giờ thực tế vào hồ sơ sprint trước khi đánh dấu Done toàn bộ.
 
 ## Chuẩn bị Review/Demo/Retrospective Sprint 2
