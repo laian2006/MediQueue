@@ -4,6 +4,7 @@ import test from 'node:test';
 import express from 'express';
 import { createPatientAccessService } from '../patient-access.service.js';
 import { createPatientRouter } from '../patient.routes.js';
+import { requireRepresentative } from '../../../shared/middleware/require-representative.js';
 
 const rep = { userId: '00000000-0000-4000-8000-000000000002', role: 'REPRESENTATIVE', displayName: 'A' };
 const staff = { userId: '00000000-0000-4000-8000-000000000001', role: 'STAFF', displayName: 'S' };
@@ -32,6 +33,7 @@ async function start(t) {
   app.use('/patients', createPatientRouter({
     patientAccessService: createPatientAccessService({ repository }),
     authenticate: fakeAuthenticate,
+    requireRepresentative,
   }));
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -68,5 +70,6 @@ test('GET /patients: STAFF is 403 and never reaches the repository; no login is 
 });
 
 test('createPatientRouter refuses to start without authenticate', () => {
-  assert.throws(() => createPatientRouter({ patientAccessService: {} }), TypeError);
+  assert.throws(() => createPatientRouter({ patientAccessService: {}, requireRepresentative }), /authenticate middleware is required/);
+  assert.throws(() => createPatientRouter({ patientAccessService: {}, authenticate: () => {} }), /requireRepresentative middleware is required/);
 });

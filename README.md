@@ -6,7 +6,7 @@ Mô phỏng một quầy đăng ký ngoại trú và một hàng chờ thông th
 
 ## Cài và chạy — task 1.19
 
-Khung chung đã ghép React → Express → PostgreSQL, xác thực thật của Hưng (1.4) và phiên của An (1.1). Trang chủ kiểm tra kết nối DB thật; `/patient-demo` dùng UI mock của Đạt (1.13), không cấp phiếu thật. Các màn hình/API chưa được chủ mô đun triển khai không được giả lập thành API thật. Chờ review và kiểm tra trên main trước khi đánh dấu Done.
+Ứng dụng chạy trên React, Express và PostgreSQL. Đăng nhập tại `/login`, lấy và xem phiếu tại `/patient`, mở/ngừng/đóng phiên và gọi số tại `/staff`. Bảng `/board` hiển thị số đang gọi và số đang chờ, không yêu cầu đăng nhập. `/patient-demo` dùng dữ liệu mô phỏng. API đã hỗ trợ hủy phiếu WAITING, gửi lại cùng requestId, gọi lại, bắt đầu/hoàn tất tiếp nhận và ghi vắng khi đủ thời gian. Các nút gọi lại/tiếp nhận/ghi vắng trên quầy tiếp tục do Trung làm trong 2.16/2.17.
 
 Yêu cầu: **Node.js 22.12+ (khuyến nghị 24 LTS), npm 10+, PostgreSQL 18**. Dùng npm, giữ một `package-lock.json` trong mỗi package. Các phiên bản thư viện được khóa chính xác; máy mới dùng `npm ci`, không tạo lockfile của yarn/pnpm.
 
@@ -39,7 +39,7 @@ Yêu cầu: **Node.js 22.12+ (khuyến nghị 24 LTS), npm 10+, PostgreSQL 18**.
 
    Mở **http://localhost:5173**. Trang chủ phải báo cơ sở dữ liệu đã kết nối. Client không cần `.env` với cấu hình mặc định; nếu đổi cổng API, sao chép `client/.env.example` thành `.env` rồi đổi `API_PROXY_TARGET` và các cổng/origin tương ứng. Vite chuyển `/api` đến Express và giữ Origin của trình duyệt. `localhost` và `127.0.0.1` là hai origin khác nhau, dùng nhất quán `localhost` khi mở UI.
 
-Tài khoản seed: `staff_01`, `rep_a`, `rep_b`, mật khẩu thử `Demo@12345`; xem [hợp đồng xác thực](docs/modules/auth.md). Chưa có LoginPage ở task này; API đăng nhập có thể thử bằng công cụ gọi API. Cookie HttpOnly và store `auth_sessions` PostgreSQL được tạo bởi thư viện khi dùng phiên lần đầu; đăng nhập vẫn còn sau restart API. Origin khác cấu hình bị từ chối, lớp `http.js` gửi cookie và JSON. Khung này dành cho phát triển/demo; triển khai sau reverse proxy HTTPS cần chốt cấu hình proxy tin cậy trước khi bật cookie Secure, không tự tin cậy mọi proxy.
+Tài khoản seed: `staff_01`, `rep_a`, `rep_b`, mật khẩu thử `Demo@12345`; xem [hợp đồng xác thực](docs/modules/auth.md). Đăng nhập tại `/login`; dùng cửa sổ riêng tư để mở tài khoản đại diện song song với nhân viên. Cookie HttpOnly và store `auth_sessions` PostgreSQL được tạo bởi thư viện khi dùng phiên lần đầu; đăng nhập vẫn còn sau restart API. Origin khác cấu hình bị từ chối, lớp `http.js` gửi cookie và JSON. Khung này dành cho phát triển/demo; triển khai sau reverse proxy HTTPS cần chốt cấu hình proxy tin cậy trước khi bật cookie Secure, không tự tin cậy mọi proxy.
 
 ### Kiểm tra
 
@@ -66,6 +66,16 @@ TEST_DATABASE_URL='postgresql://USER:PASSWORD@localhost:5432/mediqueue_test' npm
 ```
 
 Không có `TEST_DATABASE_URL` thì test tích hợp ghi SKIP. Các test tạo/xóa schema tạm riêng, không reset schema public. Kết quả khung: [ca 1.19](docs/testing/cases/1-19.md). Helper và DDL bàn giao ở [thiết kế TicketEvent](docs/architecture/ticket-event.md); 004 chỉ được ghép sau Ticket 003 trong task 1.7.
+
+`npm test` ở server chạy tối đa bốn tệp test song song để các pool thử cùng chia sẻ được giới hạn kết nối PostgreSQL. Các ca gửi nhiều yêu cầu đồng thời trong từng tệp vẫn được giữ. [Kết quả tích hợp ngày 19/11](docs/testing/reviews/2026-11-19-integration.md).
+
+### Bảng gọi số công khai — task 1.20
+
+Mở http://localhost:5173/board, không cần đăng nhập. `GET /api/v1/public/board` trả đúng `{data:{currentTicket:{number,status}|null,waitingNumbers:[...],updatedAt}}`. Chỉ đọc phiên OPEN/STOPPED; số chờ tăng dần; không có phiên trả null và danh sách rỗng. Không trả tên, mã hồ sơ, ticketId/sessionId/patientId hoặc dữ liệu sức khỏe. Phản hồi không cache.
+
+UI tải ngay khi mở rồi đọc lại sau mỗi 3 giây kể từ khi yêu cầu trước kết thúc; không gửi chồng yêu cầu. Mất kết nối có cảnh báo và giữ nhãn dữ liệu có thể đã cũ; không tự tạo số hoặc báo thành công giả. Chuyển trang hủy yêu cầu đang chờ.
+
+Kiểm thử toàn luồng dùng một DB PostgreSQL thử mới đã migrate/seed. Lấy hai số tại `/patient`, gọi số đầu tại `/staff` và đối chiếu số đang gọi, hàng chờ và JSON ẩn danh tại `/board`. Xem [cách chạy E2E](tests/README.md) và [kết quả 1.20](docs/testing/cases/1-20.md).
 
 ## Đọc trước khi làm
 

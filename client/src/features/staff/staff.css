@@ -52,6 +52,7 @@
 .staff-hint { margin-top: 12px !important; color: #526778; font-size: 14px; }
 .staff-notice { margin-bottom: 20px !important; padding: 16px; border: 1px solid #dbe4ec; border-radius: 6px; background: #f5f8fb; }
 .staff-notice .staff-button { margin-top: 12px; }
+.staff-link { display: inline-block; margin: 12px 16px 0 0; color: #125d80; font-weight: 700; }
 .staff-notice--success { border-color: #b4dcc4; background: #eef8f2; color: #205e3e; }
 .staff-notice--warning { border-color: #e6cf9f; background: #fff9ec; color: #7a4d08; }
 .staff-notice--error { border-color: #dfb9b2; background: #fff5f2; color: #8a2c1b; }
@@ -69,3 +70,10 @@
   .staff-panel h2 { font-size: 20px; }
   .staff-ticket-number { font-size: 72px; }
 }
+
+/* 2.16: thao tác với lượt hiện tại; nút chính trước, nút phụ sau. */
+.staff-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.staff-actions .staff-button { flex: 1 1 160px; width: auto; min-height: 48px; margin-top: 0; }
+.staff-button--secondary.staff-button--block { display: block; width: 100%; min-height: 44px; margin-top: 12px; }
+/* 2.17: nút chính một hàng riêng, các nút phụ (Gọi lại, Ghi vắng) chia hàng dưới. */
+.staff-actions .staff-button:first-child { flex-basis: 100%; }
