@@ -7,7 +7,7 @@
 - `POST /api/v1/auth/login` và `GET /api/v1/auth/me` (server session, cookie `mediqueue.sid`).
 - Middleware dùng chung `authenticate.js`, `require-staff.js` và hàm quyền `patients/patient-access.service.js`.
 - Task 1.5: `GET /api/v1/patients` (`patient.routes.js`) và `LoginPage` ở `client/src/features/auth`. Điều hướng sau đăng nhập: REPRESENTATIVE → `/patient`, STAFF → `/staff`; hai màn hình này vẫn dùng mock đến khi Đạt (1.14) và Trung (1.17) nối API thật.
-- Task 2.5: `POST /api/v1/auth/logout` và bộ test nhiều người đại diện (`docs/testing/cases/2-5.md`). Giới hạn số lần thử mật khẩu chưa được chốt ở task nào, ngoài phạm vi hiện tại. Kiểm tra Origin và cấu hình app chung do Trực làm ở 1.19, đã có trên `main`.
+- Task 2.5: `POST /api/v1/auth/logout` và bộ test nhiều người đại diện (`docs/testing/cases/2-5.md`). Giới hạn số lần thử mật khẩu chưa được chốt ở task nào, ngoài phạm vi hiện tại. Kiểm tra Origin và cấu hình app chung do Trực làm ở 1.19, đã có trên `main`. Phía giao diện của 2.5: `authApi.logout`, `performLogout` (`auth.logic.js`) và `LogoutButton` ở header chung; Đạt/Trung dùng lại cơ chế này, không tự viết đăng xuất riêng.
 
 ## Tài khoản thử (chỉ dùng cho DB thử/demo)
 

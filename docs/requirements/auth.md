@@ -158,3 +158,13 @@ cùng phiếu (API-15, 1.8) đã đạt ở mức API trên `main` tại `fbbcf7
 [ca thử 1.6](../testing/cases/1-6.md). Những phần mô tả giao diện còn dùng dữ liệu
 mô phỏng (`/patient` thuộc 1.14, `/staff` thuộc 1.17) giữ mốc `fbbcf79` và chưa tính là
 tích hợp thật.
+
+## Bổ sung 2.5: đăng xuất và chuyển tài khoản trên giao diện
+
+- Người dùng đã đăng nhập (người đại diện ở `/patient`, nhân viên ở `/staff`) có nút Đăng xuất.
+- Đăng xuất thành công, hoặc phiên đã mất (401), đưa người dùng về `/login`; màn hình trước đó
+  không còn nội dung riêng của tài khoản cũ.
+- Khi máy chủ chưa xác nhận (mất mạng, lỗi máy chủ), giao diện báo chưa đăng xuất và cho thử lại;
+  không hiển thị như đã đăng xuất.
+- Đăng nhập tài khoản khác trên cùng trình duyệt chỉ thấy dữ liệu của tài khoản đó.
+- Đăng xuất chỉ hủy phiên đang dùng; đăng xuất mọi thiết bị không thuộc v1.0.
