@@ -1,0 +1,20 @@
+▶ 2.16: một lượt đi từ CALLED qua REGISTERING đến COMPLETED trên quầy thật
+  ✔ chuẩn bị: mở phiên, đại diện lấy hai số, quầy gọi số 1 (8915.2876ms)
+  ✔ CALLED: có Bắt đầu tiếp nhận và Gọi lại, không cho gọi số mới (68.4518ms)
+  ✔ gọi lại: giữ số 1, không sinh số mới, cập nhật thời điểm gọi gần nhất (198.2683ms)
+  ✔ bấm đúp Bắt đầu tiếp nhận: một yêu cầu, chuyển REGISTERING (172.6734ms)
+  ✔ cửa sổ cũ bấm Gọi lại khi phiếu đã REGISTERING: 409, không báo thành công, tải lại (195.4576ms)
+  ✔ tài khoản thường không bắt đầu hay hoàn tất được: 403 (110.9003ms)
+  ✔ mất phản hồi khi hoàn tất: báo chưa có xác nhận, không báo hoàn tất (153.9653ms)
+  ✔ hoàn tất: COMPLETED, quầy rảnh rồi mới gọi được số 2 (254.6509ms)
+  ✔ phiên STOPPED vẫn tiếp nhận và hoàn tất phiếu cũ từ quầy (526.8739ms)
+  ✔ 360 px: nút thao tác không tràn ngang (1164.5347ms)
+✔ 2.16: một lượt đi từ CALLED qua REGISTERING đến COMPLETED trên quầy thật (60897.5377ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60959.6843
