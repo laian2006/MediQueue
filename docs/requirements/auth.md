@@ -167,4 +167,7 @@ tích hợp thật.
 - Khi máy chủ chưa xác nhận (mất mạng, lỗi máy chủ), giao diện báo chưa đăng xuất và cho thử lại;
   không hiển thị như đã đăng xuất.
 - Đăng nhập tài khoản khác trên cùng trình duyệt chỉ thấy dữ liệu của tài khoản đó.
+- Khi một tab đăng nhập hoặc đăng xuất, các tab khác của cùng trình duyệt đang mở màn hình cần
+  đăng nhập (`/patient`, `/staff`) không được tiếp tục hiển thị dữ liệu của tài khoản cũ: tab đó bị
+  xóa state, hủy yêu cầu đang chạy, hiện thông báo và về `/login`, kể cả khi không tải lại.
 - Đăng xuất chỉ hủy phiên đang dùng; đăng xuất mọi thiết bị không thuộc v1.0.

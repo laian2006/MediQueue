@@ -2,11 +2,12 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { authApi } from './auth.api.js';
 import { performLogout } from './auth.logic.js';
+import { sessionSync } from './authSession.js';
 import './auth.css';
 
 // WBS 2.5: nút đăng xuất dùng chung. Chỉ điều hướng về /login khi máy chủ đã xác nhận (hoặc phiên đã mất).
-// Điều hướng làm màn hình bệnh nhân/quầy bị gỡ khỏi cây React nên state riêng của tài khoản cũ bị bỏ,
-// và tài khoản kế tiếp đăng nhập sẽ mount màn hình mới từ đầu.
+// Điều hướng làm màn hình bệnh nhân/quầy của TAB NÀY bị gỡ khỏi cây React (state bị bỏ). Các tab khác được
+// báo qua sessionSync và được App.jsx vô hiệu hóa tương tự.
 export default function LogoutButton({ api = authApi, onLoggedOut }) {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -20,6 +21,7 @@ export default function LogoutButton({ api = authApi, onLoggedOut }) {
     setError('');
     const result = await performLogout(() => api.logout());
     if (result.ok) {
+      sessionSync.announce(); // báo cho các tab khác cùng trình duyệt: dữ liệu của tài khoản này không còn hợp lệ
       onLoggedOut?.();
       navigate('/login', { replace: true });
       return;

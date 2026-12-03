@@ -14,3 +14,4 @@
 .logout-button:focus-visible { outline: 3px solid #185c65; outline-offset: 2px; }
 .logout-button:disabled { color: #6b8a90; border-color: #6b8a90; cursor: not-allowed; }
 .logout-error { color: #7a1d1d; background: #fdecec; border: 1px solid #e6b3b3; border-radius: 8px; padding: .3rem .6rem; font-size: .9rem; }
+.session-notice { max-width: 640px; margin: 1rem auto 0; padding: .6rem .9rem; color: #5b3b00; background: #fff6df; border: 1px solid #e8c777; border-radius: 8px; font-size: .95rem; }

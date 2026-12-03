@@ -13,9 +13,10 @@ seed. Kết quả từng ca ghi ở `docs/testing/cases/2-5.md`.
 | `ui-02-curl-cookie-cu-401.png` | UI-02 | `curl` phát lại cookie cũ gọi `/auth/me`: 401 `UNAUTHENTICATED` |
 | `ui-03-rep_a-ho-so-P001-P002.png` | UI-03 | rep_a chọn hồ sơ: P001, P002 |
 | `ui-03-rep_b-ho-so-P001-P003.png` | UI-03 | rep_b cùng trình duyệt: P001, P003, không có P002 |
-| `ui-04-tab-cu-bao-can-dang-nhap.png` | UI-04 | Tab cũ sau khi đăng xuất ở tab khác: báo cần đăng nhập |
+| `ui-04-tab-cu-bao-can-dang-nhap.png` | UI-04 | Tab cũ sau khi đăng xuất ở tab khác: báo cần đăng nhập (chụp trước r2, sau khi tải lại tab; cần chụp lại sau r2) |
 | `ui-05-offline-chua-dang-xuat.png` | UI-05 | Offline: "Chưa đăng xuất…", ở lại `/patient` |
 | `ui-05-online-bam-lai-ve-login.png` | UI-05 | Bật mạng, bấm lại: về `/login` |
+| `e2e-auth-logout-8-8-dat-03-12-2026.png` | UI-01 đến UI-07 | Kết quả `node --test tests/e2e/auth-logout.spec.js`: 8/8 đạt (03/12/2026) |
 
 Ảnh `ui-02-truoc-dang-xuat-co-cookie.png` có giá trị cookie phiên; phiên đó đã bị hủy khi đăng xuất
 nên không còn dùng được.
