@@ -1,6 +1,12 @@
 # Yêu cầu mô đun vận hành quầy
 
-WBS: 1.18. Chủ trì: Trần Quang Trung (TV5). Reviewer: Đặng Thành Đạt.
+WBS: 1.18, 2.18. Chủ trì: Trần Quang Trung (TV5). Reviewer: Đặng Thành Đạt.
+
+Cập nhật 05/12/2026: UI 2.16/2.17 đã merge qua #34/#36; các AC Sprint 2
+được bổ sung bên dưới. [Tài liệu mô đun](../modules/staff.md) mô tả bản tích
+hợp `main@f484d69`; [hồ sơ 2.18](../testing/cases/2-18.md) ghi rõ FF, giờ
+thực tế và sự kiện còn thiếu. Trạng thái bản nháp 1.18 bên dưới giữ như lịch
+sử phân tích, không thay thế trạng thái nghiệm thu kỹ thuật 2.16/2.17.
 
 Trạng thái: bản nháp để An duyệt user stories/AC. Chưa có xác nhận duyệt,
 chưa đủ điều kiện đóng task 1.18. Đây là phần phân tích đầu Sprint 1, không
@@ -152,3 +158,35 @@ Theo mẫu Tên — WBS — vấn đề — ảnh hưởng — phương án xử
 - Trung review task 1.19 và 1.20 của Trực; xử lý review phần mình.
 - Kiểm tra tích hợp, planning, review và retrospective có bằng chứng.
 - Chưa ghi giờ thực tế; 8 giờ trong kế hoạch là ước lượng.
+
+## AC bổ sung Sprint 2 — 2.16, 2.17, tài liệu 2.18
+
+### STA-06 Gọi lại và tiếp nhận đến hoàn tất
+
+- CALLED có Gọi lại và Bắt đầu tiếp nhận; REGISTERING có Hoàn tất đăng ký.
+  Khi quầy bận không cho gọi số mới. COMPLETED là hoàn tất đăng ký, không phải khám xong.
+- Recall giữ ticketId/số, cập nhật lastCalledAt, không cấp số mới. Start:
+  CALLED → REGISTERING; complete: REGISTERING → COMPLETED, quầy rảnh mới gọi tiếp.
+- POST recall/start/complete theo ticketId trên đường dẫn, không body/query,
+  dùng http.js chung. Khóa mọi thao tác quầy trong khi đang gửi.
+- Chỉ báo thành công sau API xác nhận; nếu từ chối hoặc mất phản hồi thì
+  đọc lại trạng thái thật. Không mặc định thao tác thất bại khi mất phản hồi.
+- Phiên STOPPED vẫn xử lý phiếu cũ. Giữ SessionPanel của An cùng callback.
+
+### STA-07 Ghi vắng đúng thời gian và xử lý hai cửa sổ
+
+- Chỉ CALLED mới có Ghi vắng; nút khóa trước T tính từ lastCalledAt gần nhất.
+  T/serverTime do máy chủ trả về, T mặc định 60 giây. Recall tính lại thời gian.
+- Đếm ngược là ước lượng; máy chủ quyết định đủ T bằng đồng hồ PostgreSQL.
+  Không tự chuyển NO_SHOW khi đồng hồ UI về 0.
+- NO_SHOW_TOO_EARLY hiển thị lý do/thời gian còn lại rồi tải lại; cửa sổ cũ
+  sau recall/start/complete ở cửa sổ khác không được báo thành công giả.
+- Khi start đua no-show, một thao tác được nhận, bên còn lại đọc lại trạng
+  thái server. Đóng phiên còn phiếu phải báo ACTIVE_TICKETS_REMAIN rõ ràng.
+- Mất mạng giữ dữ liệu có cảnh báo, khóa thao tác quầy và cho tải lại khi
+  kết nối trở lại; 401/403 bỏ dữ liệu được bảo vệ.
+
+Bằng chứng: [2.16](../testing/cases/2-16.md), [2.17](../testing/cases/2-17.md),
+[review sau merge của Đạt](../testing/reviews/2-15-staff.md). Kiểm tra đa
+trình duyệt/mất mạng toàn màn hình tiếp tục tại WBS 3.16, không ghi lại là
+đã thực hiện trong lịch sử 2.16/2.17.
