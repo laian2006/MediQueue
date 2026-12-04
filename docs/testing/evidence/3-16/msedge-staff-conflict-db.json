@@ -1,0 +1,178 @@
+[
+  {
+    "ticket_id": "5545df09-2806-45c7-85a3-89613a69cade",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 1,
+    "status": "NO_SHOW",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-04T17:05:48.093Z"
+  },
+  {
+    "ticket_id": "5545df09-2806-45c7-85a3-89613a69cade",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 1,
+    "status": "NO_SHOW",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:05:50.801Z"
+  },
+  {
+    "ticket_id": "5545df09-2806-45c7-85a3-89613a69cade",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 1,
+    "status": "NO_SHOW",
+    "action": "RECALLED",
+    "from_status": "CALLED",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:06:02.875Z"
+  },
+  {
+    "ticket_id": "5545df09-2806-45c7-85a3-89613a69cade",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 1,
+    "status": "NO_SHOW",
+    "action": "NO_SHOW",
+    "from_status": "CALLED",
+    "to_status": "NO_SHOW",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:06:12.027Z"
+  },
+  {
+    "ticket_id": "a2c48075-aa83-4962-a9f7-2d4f739e1106",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 2,
+    "status": "COMPLETED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-04T17:05:48.108Z"
+  },
+  {
+    "ticket_id": "a2c48075-aa83-4962-a9f7-2d4f739e1106",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 2,
+    "status": "COMPLETED",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:06:12.911Z"
+  },
+  {
+    "ticket_id": "a2c48075-aa83-4962-a9f7-2d4f739e1106",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 2,
+    "status": "COMPLETED",
+    "action": "STARTED",
+    "from_status": "CALLED",
+    "to_status": "REGISTERING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:06:12.996Z"
+  },
+  {
+    "ticket_id": "a2c48075-aa83-4962-a9f7-2d4f739e1106",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 2,
+    "status": "COMPLETED",
+    "action": "COMPLETED",
+    "from_status": "REGISTERING",
+    "to_status": "COMPLETED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:06:18.445Z"
+  },
+  {
+    "ticket_id": "48e5410d-12a7-4964-a714-d065ca65551a",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 3,
+    "status": "NO_SHOW",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000003",
+    "occurred_at": "2026-12-04T17:05:48.119Z"
+  },
+  {
+    "ticket_id": "48e5410d-12a7-4964-a714-d065ca65551a",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 3,
+    "status": "NO_SHOW",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:06:18.613Z"
+  },
+  {
+    "ticket_id": "48e5410d-12a7-4964-a714-d065ca65551a",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 3,
+    "status": "NO_SHOW",
+    "action": "NO_SHOW",
+    "from_status": "CALLED",
+    "to_status": "NO_SHOW",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:06:27.515Z"
+  },
+  {
+    "ticket_id": "b88964a3-f066-4fa9-8bcc-e0cbf16e41dc",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 4,
+    "status": "NO_SHOW",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-04T17:06:27.598Z"
+  },
+  {
+    "ticket_id": "b88964a3-f066-4fa9-8bcc-e0cbf16e41dc",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 4,
+    "status": "NO_SHOW",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:06:29.941Z"
+  },
+  {
+    "ticket_id": "b88964a3-f066-4fa9-8bcc-e0cbf16e41dc",
+    "session_id": "347a082d-b695-4d7b-a13b-b11e3074ad9e",
+    "number": 4,
+    "status": "NO_SHOW",
+    "action": "NO_SHOW",
+    "from_status": "CALLED",
+    "to_status": "NO_SHOW",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:06:39.107Z"
+  },
+  {
+    "ticket_id": "d4757100-6bd2-4c5c-a097-cc81b41e7458",
+    "session_id": "af61bf75-806b-4d30-b1d9-69474bf1a9da",
+    "number": 1,
+    "status": "CALLED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-04T17:06:39.234Z"
+  },
+  {
+    "ticket_id": "d4757100-6bd2-4c5c-a097-cc81b41e7458",
+    "session_id": "af61bf75-806b-4d30-b1d9-69474bf1a9da",
+    "number": 1,
+    "status": "CALLED",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:06:39.244Z"
+  }
+]

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
+import { launchStaffBrowser } from './staff-browser.js';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
 
 // 2.17: ghi vắng theo T, gọi lại tính lại T, xung đột hai cửa sổ nhân viên và phiên STOPPED,
 // qua API 2.11 và PostgreSQL thật. Chạy trên CSDL dev mới migrate + seed, chưa có phiên.
-// Đặt NO_SHOW_TIMEOUT_SECONDS nhỏ (ví dụ 8) ở server để chạy nhanh; test đọc T từ API.
+// T=8 ở server cho vòng nhanh, T=60 cho cấu hình mặc định; test đọc T thật từ API.
 const baseURL = process.env.MEDIQUEUE_E2E_URL;
 const shots = process.env.MEDIQUEUE_E2E_SHOTS;
 const password = 'Demo@12345'; // Mật khẩu seed của CSDL thử.
@@ -16,11 +16,10 @@ const patients = {
   P003: '10000000-0000-4000-8000-000000000003',
 };
 
-test('2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy', { timeout: 240_000 }, async (t) => {
+test('2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy', { timeout: 600_000 }, async (t) => {
   assert.ok(baseURL, 'Đặt MEDIQUEUE_E2E_URL trỏ đến app với PostgreSQL thử mới chạy seed.');
-  const require = createRequire(import.meta.url);
-  const { chromium } = require('playwright');
-  const browser = await chromium.launch({ executablePath: process.env.MEDIQUEUE_E2E_CHROMIUM });
+  const browser = await launchStaffBrowser();
+  console.log('Browser:', process.env.MEDIQUEUE_E2E_BROWSER ?? 'chromium', await browser.version());
   t.after(() => browser.close());
 
   const headers = { Origin: new URL(baseURL).origin };
@@ -100,7 +99,7 @@ test('2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm
     T = data.noShowTimeoutSeconds;
     first = data.ticket;
     assert.equal(first.status, 'CALLED');
-    assert.ok(T > 0 && T <= 30, `Đặt NO_SHOW_TIMEOUT_SECONDS nhỏ cho E2E, hiện ${T}`);
+    assert.ok(T > 0 && T <= 60, `E2E hỗ trợ T từ 1 đến 60 giây, hiện ${T}`);
   });
 
   await t.test('trước T: Ghi vắng bị khóa, hiện đếm ngược; API cũng từ chối NO_SHOW_TOO_EARLY', async () => {
