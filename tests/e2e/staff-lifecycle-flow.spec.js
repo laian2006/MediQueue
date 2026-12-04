@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
+import { launchStaffBrowser } from './staff-browser.js';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
 
@@ -16,9 +16,8 @@ const patients = {
 
 test('2.16: một lượt đi từ CALLED qua REGISTERING đến COMPLETED trên quầy thật', { timeout: 120_000 }, async (t) => {
   assert.ok(baseURL, 'Đặt MEDIQUEUE_E2E_URL trỏ đến app với PostgreSQL thử mới chạy seed.');
-  const require = createRequire(import.meta.url);
-  const { chromium } = require('playwright');
-  const browser = await chromium.launch({ executablePath: process.env.MEDIQUEUE_E2E_CHROMIUM });
+  const browser = await launchStaffBrowser();
+  console.log('Browser:', process.env.MEDIQUEUE_E2E_BROWSER ?? 'chromium', await browser.version());
   t.after(() => browser.close());
 
   const headers = { Origin: new URL(baseURL).origin };
