@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-// WBS 2.8 (Đức Anh): concurrent issuance and stop, on the shared app with real login.
+// WBS 2.8 + 3.7 (Đức Anh): concurrent issuance, stop and retries, on the shared app with real login.
 // Every scenario uses a barrier: the test holds the queue_sessions row lock, fires all
 // requests, waits until PostgreSQL reports each of them blocked on that lock, then releases
 // it. This guarantees real contention; firing requests one after another is not a race test.
@@ -17,7 +17,7 @@ const seedsDir = fileURLToPath(new URL('../../../database/seeds/', import.meta.u
 const P1 = '10000000-0000-4000-8000-000000000001'; // shared by rep_a and rep_b (seed)
 const EXTRA = 20; // extra patients granted to rep_a for the 20-request scenario
 
-test('WBS 2.8: concurrent ticket issuance and stop on PostgreSQL', {
+test('WBS 2.8/3.7: concurrent ticket issuance, stop and retries on PostgreSQL', {
   skip: !process.env.TEST_DATABASE_URL,
 }, async (t) => {
   const { default: pg } = await import('pg');
@@ -265,4 +265,307 @@ test('WBS 2.8: concurrent ticket issuance and stop on PostgreSQL', {
     assert.equal(again.body.data.ticket.number, 1, 'the rolled-back attempt did not consume a number');
     await closeSession(sessionId);
   });
+
+  // ---------------------------------------------------------------------------------------------
+  // WBS 3.7 (Đức Anh): 20 requests, two representatives, same-key and conflicting-key retries.
+  // Same barrier as above. Every response is classified; a valid business conflict (409 with a
+  // known code, or a 200 replay) is NOT a server error. Only 5xx/unknown responses are bugs.
+  // Set MQ_EVIDENCE_DIR to write config, responses and final-data queries as JSON evidence.
+  // ---------------------------------------------------------------------------------------------
+  const ROUNDS = Number(process.env.MQ_CONC_ROUNDS ?? 3);
+  const repB = (await pool.query(`SELECT user_id FROM users WHERE username = 'rep_b'`)).rows[0].user_id;
+  const addPatients = async (prefix, count, owners) => {
+    const ids = [];
+    for (let i = 1; i <= count; i += 1) { // TEST DATA ONLY: synthetic profiles, test schema only
+      const { patient_id: id } = (await pool.query(`INSERT INTO patient_profiles (code, display_name)
+        VALUES ($1, $2) RETURNING patient_id`, [`${prefix}${String(i).padStart(3, '0')}`, `Hồ sơ thử ${prefix}${i}`])).rows[0];
+      for (const owner of owners) await pool.query('INSERT INTO patient_access (user_id, patient_id) VALUES ($1, $2)', [owner, id]);
+      ids.push(id);
+    }
+    return ids;
+  };
+  const onlyB = await addPatients('D', 10, [repB]); // rep_b only
+  const shared = await addPatients('S', 5, [repA, repB]); // shared by rep_a and rep_b
+  const codeOf = new Map((await pool.query('SELECT patient_id, code FROM patient_profiles')).rows
+    .map((r) => [r.patient_id, r.code]));
+
+  const BUSINESS = new Set(['ACTIVE_TICKET_EXISTS', 'IDEMPOTENCY_CONFLICT', 'INVALID_STATE', 'COUNTER_BUSY', 'QUEUE_EMPTY']);
+  // `action` = call-next / cancel: their 200 is a plain success, not an issue replay.
+  const classify = (r, kind = 'issue') => {
+    if (r.status === 201) return 'created';
+    if (r.status === 200) return kind === 'action' ? 'ok' : 'replay';
+    if (r.status === 409 && BUSINESS.has(r.body?.error?.code)) return `conflict:${r.body.error.code}`;
+    if (r.status >= 500) return 'server-error';
+    return 'unexpected';
+  };
+  const tally = (outcomes) => outcomes.reduce((acc, o) => ({ ...acc, [o]: (acc[o] ?? 0) + 1 }), {});
+
+  // Final-data queries: each must return zero rows (or the expected totals) after every round.
+  const FINAL_QUERIES = {
+    duplicateNumbers: `SELECT number, count(*)::int AS n FROM tickets WHERE session_id = $1
+      GROUP BY number HAVING count(*) > 1`,
+    multipleActivePerPatient: `SELECT patient_id, count(*)::int AS n FROM tickets WHERE session_id = $1
+      AND status IN ('WAITING','CALLED','REGISTERING') GROUP BY patient_id HAVING count(*) > 1`,
+    duplicateRequestKeys: `SELECT issued_by_user_id, request_id, count(*)::int AS n FROM tickets
+      WHERE session_id = $1 GROUP BY 1, 2 HAVING count(*) > 1`,
+    moreThanOneAtCounter: `SELECT count(*)::int AS n FROM tickets WHERE session_id = $1
+      AND status IN ('CALLED','REGISTERING') HAVING count(*) > 1`,
+    ticketsWithoutOneIssuedEvent: `SELECT t.number, count(e.event_id)::int AS issued FROM tickets t
+      LEFT JOIN ticket_events e ON e.ticket_id = t.ticket_id AND e.action = 'ISSUED'
+      WHERE t.session_id = $1 GROUP BY t.ticket_id, t.number HAVING count(e.event_id) <> 1`,
+    totals: `SELECT count(*)::int AS tickets, COALESCE(min(number), 0) AS min_number,
+      COALESCE(max(number), 0) AS max_number,
+      (SELECT last_issued_number FROM queue_sessions WHERE session_id = $1) AS counter
+      FROM tickets WHERE session_id = $1`,
+  };
+  async function finalData(sessionId, expectedTickets) {
+    const rows = {};
+    for (const [name, sql] of Object.entries(FINAL_QUERIES)) rows[name] = (await pool.query(sql, [sessionId])).rows;
+    for (const name of ['duplicateNumbers', 'multipleActivePerPatient', 'duplicateRequestKeys', 'moreThanOneAtCounter',
+      'ticketsWithoutOneIssuedEvent']) {
+      assert.deepEqual(rows[name], [], name);
+    }
+    assert.deepEqual(rows.totals[0], { tickets: expectedTickets, min_number: expectedTickets ? 1 : 0,
+      max_number: expectedTickets, counter: expectedTickets }, 'numbers 1..N with no gap, counter = N');
+    return rows;
+  }
+
+  const evidence = { cases: [] };
+  // Each request is described by a label so the evidence is readable without UUIDs.
+  const req = (label, who, sessionId, patientId, requestId = randomUUID()) =>
+    ({ label, who, patientId, requestId, body: issueBody(sessionId, patientId, requestId) });
+  const fire = (r) => () => call('POST', '/tickets', r.who, r.body);
+  function record(caseId, round, requests, results, final) {
+    const responses = requests.map((r, i) => ({
+      label: r.label, who: r.who, patient: codeOf.get(r.patientId) ?? null, outcome: classify(results[i], r.kind),
+      status: results[i].status,
+      number: results[i].body?.data?.ticket?.number ?? results[i].body?.data?.number ?? null,
+      // Ticket the response refers to: issued/replayed, called (queue DTO), or the blocking one (409 details).
+      ticketId: (results[i].body?.data?.ticket?.ticketId ?? results[i].body?.data?.ticketId
+        ?? results[i].body?.error?.details?.ticketId)?.slice(0, 8) ?? null,
+    }));
+    evidence.cases.push({ case: caseId, round, summary: tally(responses.map((r) => r.outcome)), responses, final });
+    assert.ok(responses.every((r) => r.outcome !== 'server-error' && r.outcome !== 'unexpected'),
+      `${caseId} round ${round}: no 5xx/unknown response\n${JSON.stringify(responses, null, 1)}`);
+    return responses;
+  }
+
+  // Each round runs in its own session; cleanup runs even when an assertion fails, so one failing
+  // case does not leave an OPEN session behind and break the cases after it.
+  async function inSession(fn) {
+    const sessionId = await openSession();
+    try {
+      await fn(sessionId);
+    } catch (error) {
+      await closeSession(sessionId).catch(() => {}); // keep the original failure visible
+      throw error;
+    }
+    await closeSession(sessionId);
+  }
+
+  await t.test('3.7-A 20 requests, two representatives, 20 different patients (repeated) → numbers 1..20, no error', async () => {
+    for (let round = 1; round <= ROUNDS; round += 1) {
+      await inSession(async (sessionId) => {
+        const requests = [
+          ...extra.slice(0, 10).map((p, i) => req(`A${i + 1}`, 'rep_a', sessionId, p)),
+          ...onlyB.map((p, i) => req(`B${i + 1}`, 'rep_b', sessionId, p)),
+        ];
+        const results = await race(sessionId, [requests.map(fire)]);
+        const final = await finalData(sessionId, 20);
+        const responses = record('3.7-A', round, requests, results, final);
+        assert.ok(responses.every((r) => r.outcome === 'created'));
+        assert.deepEqual(responses.map((r) => r.number).sort((a, b) => a - b), Array.from({ length: 20 }, (_, i) => i + 1));
+      });
+    }
+  });
+
+  await t.test('3.7-B two representatives on 5 shared patients at once (repeated; also with the SAME requestId) → one ticket per patient', async () => {
+    for (let round = 1; round <= ROUNDS; round += 1) {
+      await inSession(async (sessionId) => {
+        // From round 2, rep_b reuses rep_a's requestId: the key is per user, so this is NOT an
+        // idempotency conflict but an ACTIVE_TICKET_EXISTS for whichever request loses.
+        const requests = shared.flatMap((p, i) => {
+          const a = req(`S${i + 1}/rep_a`, 'rep_a', sessionId, p);
+          return [a, req(`S${i + 1}/rep_b`, 'rep_b', sessionId, p, round > 1 ? a.requestId : randomUUID())];
+        });
+        const results = await race(sessionId, [requests.map(fire)]);
+        const final = await finalData(sessionId, 5);
+        const responses = record('3.7-B', round, requests, results, final);
+        for (let i = 0; i < shared.length; i += 1) {
+          const pair = [results[2 * i], results[2 * i + 1]];
+          assert.deepEqual(pair.map(classify).sort(), ['conflict:ACTIVE_TICKET_EXISTS', 'created'], `S${i + 1} round ${round}`);
+          const winner = pair.find((r) => r.status === 201).body.data.ticket;
+          assert.deepEqual(pair.find((r) => r.status === 409).body.error.details, { ticketId: winner.ticketId });
+        }
+        assert.equal(responses.filter((r) => r.outcome === 'created').length, 5);
+      });
+    }
+  });
+
+  await t.test('3.7-C same requestId sent 5 times at once (lost response) → one 201, four 200 with the same ticket', async () => {
+    for (let round = 1; round <= ROUNDS; round += 1) {
+      await inSession(async (sessionId) => {
+        const original = req('R', 'rep_a', sessionId, extra[0]);
+        const requests = Array.from({ length: 5 }, (_, i) => ({ ...original, label: `R#${i + 1}` }));
+        // No ticket exists yet, so every copy passes the pre-check and waits on the session lock;
+        // the winner commits and the others must find it on the in-transaction lookup (2.7).
+        const results = await race(sessionId, [requests.map(fire)]);
+        const final = await finalData(sessionId, 1);
+        const responses = record('3.7-C', round, requests, results, final);
+        assert.deepEqual(tally(responses.map((r) => r.outcome)), { created: 1, replay: 4 });
+        const ids = new Set(results.map((r) => r.body.data.ticket.ticketId));
+        assert.equal(ids.size, 1, 'every copy returns the same ticket');
+        assert.ok(results.every((r) => r.body.data.ticket.number === 1));
+      });
+    }
+  });
+
+  await t.test('3.7-D same requestId with different patients at once → one wins; the conflicting body is 409 IDEMPOTENCY_CONFLICT', async () => {
+    for (let round = 1; round <= ROUNDS; round += 1) {
+      await inSession(async (sessionId) => {
+        const key = randomUUID();
+        const requests = [
+          req('K/C002#1', 'rep_a', sessionId, extra[1], key),
+          req('K/C002#2', 'rep_a', sessionId, extra[1], key),
+          req('K/C003', 'rep_a', sessionId, extra[2], key),
+        ];
+        const results = await race(sessionId, [requests.map(fire)]);
+        const final = await finalData(sessionId, 1);
+        const responses = record('3.7-D', round, requests, results, final);
+        const outcomes = responses.map((r) => r.outcome);
+        const c002Won = outcomes.slice(0, 2).includes('created');
+        // Either body may win the lock; both legal outcomes are listed and nothing else is accepted.
+        const legal = c002Won
+          ? [['created', 'replay', 'conflict:IDEMPOTENCY_CONFLICT'], ['replay', 'created', 'conflict:IDEMPOTENCY_CONFLICT']]
+          : [['conflict:IDEMPOTENCY_CONFLICT', 'conflict:IDEMPOTENCY_CONFLICT', 'created']];
+        assert.ok(legal.some((l) => JSON.stringify(l) === JSON.stringify(outcomes)), JSON.stringify(outcomes));
+        const winnerPatient = c002Won ? extra[1] : extra[2];
+        const stored = await one('SELECT patient_id FROM tickets WHERE session_id = $1', [sessionId]);
+        assert.equal(stored.patient_id, winnerPatient, 'the losing body did not overwrite the stored request');
+      });
+    }
+  });
+
+  await t.test('3.7-E mixed 20 at once (11 single, 2 shared × 2 reps, 3 same-key, 2 conflicting-key), then every request retried', async () => {
+    for (let round = 1; round <= ROUNDS; round += 1) {
+      await inSession(async (sessionId) => {
+        const dup = req('DUP', 'rep_b', sessionId, onlyB[5]);
+        const key = randomUUID();
+        const requests = [
+          ...extra.slice(0, 6).map((p, i) => req(`A${i + 1}`, 'rep_a', sessionId, p)),
+          ...onlyB.slice(0, 5).map((p, i) => req(`B${i + 1}`, 'rep_b', sessionId, p)),
+          ...shared.slice(0, 2).flatMap((p, i) => [req(`S${i + 1}/rep_a`, 'rep_a', sessionId, p), req(`S${i + 1}/rep_b`, 'rep_b', sessionId, p)]),
+          { ...dup, label: 'DUP#1' }, { ...dup, label: 'DUP#2' }, { ...dup, label: 'DUP#3' },
+          req('KX/C007', 'rep_a', sessionId, extra[6], key), req('KX/C008', 'rep_a', sessionId, extra[7], key),
+        ];
+        assert.equal(requests.length, 20);
+        const results = await race(sessionId, [requests.map(fire)]);
+        // 11 singles + 1 per shared patient (2) + 1 for DUP + 1 for the conflicting key = 15 tickets.
+        const final = await finalData(sessionId, 15);
+        const responses = record('3.7-E', round, requests, results, final);
+        const summary = tally(responses.map((r) => r.outcome));
+        assert.deepEqual(summary, { created: 15, replay: 2, 'conflict:ACTIVE_TICKET_EXISTS': 2, 'conflict:IDEMPOTENCY_CONFLICT': 1 });
+
+        // Retry every request once, in order (the client lost every response). Nothing new is created:
+        // a 201 becomes a 200 with the same ticket; a 409 stays the same 409.
+        const retried = [];
+        for (const r of requests) retried.push(await fire(r)());
+        const afterRetry = await finalData(sessionId, 15);
+        const retryResponses = record('3.7-E/retry', round, requests, retried, afterRetry);
+        responses.forEach((first, i) => {
+          const again = retryResponses[i];
+          const expected = first.outcome === 'created' ? 'replay' : first.outcome;
+          assert.equal(again.outcome, expected, `${first.label}: ${first.outcome} → ${again.outcome}`);
+          if (first.ticketId) assert.equal(again.ticketId, first.ticketId, `${first.label} same ticket`);
+        });
+      });
+    }
+  });
+
+  // Cross-module (left open in 2-8.md): issuing (tickets), call-next (queue, Hoàng Anh) and
+  // cancel (2.13, Đạt) all take the session row lock first, so they serialise in SOME order.
+  // Which order is not asserted; every legal order is listed and the final data must agree.
+  await t.test('3.7-F issue + call-next ×2 + cancel + re-issue of the cancelled patient at once → one called, numbers intact', async () => {
+    for (let round = 1; round <= ROUNDS; round += 1) {
+      await inSession(async (sessionId) => {
+        const first = [req('S1', 'rep_a', sessionId, shared[0]), req('A1', 'rep_a', sessionId, extra[0]),
+          req('A2', 'rep_a', sessionId, extra[1])];
+        const seeded = [];
+        for (const r of first) seeded.push((await fire(r)()).body.data.ticket); // numbers 1, 2, 3
+        assert.deepEqual(seeded.map((x) => x.number), [1, 2, 3]);
+        const s1Ticket = seeded[0].ticketId;
+        const callNext = { label: 'CALL#1', who: 'staff_01', patientId: null, kind: 'action' };
+        const requests = [
+          callNext, { ...callNext, label: 'CALL#2' },
+          { label: 'CANCEL S1 (rep_b)', who: 'rep_b', patientId: shared[0], kind: 'action' },
+          req('REISSUE S1', 'rep_a', sessionId, shared[0]),
+          ...extra.slice(2, 6).map((p, i) => req(`A${i + 3}`, 'rep_a', sessionId, p)),
+          ...onlyB.slice(0, 4).map((p, i) => req(`B${i + 1}`, 'rep_b', sessionId, p)),
+        ];
+        const starters = [
+          () => call('POST', '/queue/call-next', 'staff_01', { sessionId }),
+          () => call('POST', '/queue/call-next', 'staff_01', { sessionId }),
+          () => call('POST', `/tickets/${s1Ticket}/cancel`, 'rep_b'),
+          ...requests.slice(3).map(fire),
+        ];
+        // Odd rounds: everything starts waiting together (call-next usually reaches the lock first,
+        // its path is shorter). Even rounds: cancel, then re-issue, start waiting before the rest, so
+        // the cancel-first order is also exercised. Results are put back in request order.
+        const all = [...starters.keys()];
+        const groups = round % 2 ? [all] : [[2], [3], all.filter((i) => i !== 2 && i !== 3)];
+        const flat = await race(sessionId, groups.map((g) => g.map((i) => starters[i])));
+        const results = [];
+        groups.flat().forEach((i, k) => { results[i] = flat[k]; });
+        const [call1, call2, cancel, reissue] = results;
+        const reissued = reissue.status === 201 ? 1 : 0;
+        const final = await finalData(sessionId, 3 + 8 + reissued);
+        const responses = record('3.7-F', round, requests, results, final);
+        const outcomes = responses.map((r) => r.outcome);
+
+        assert.deepEqual(outcomes.slice(4), Array(8).fill('created'), 'new patients are never blocked by the queue');
+        assert.deepEqual([classify(call1, 'action'), classify(call2, 'action')].sort(), ['conflict:COUNTER_BUSY', 'ok'],
+          'exactly one call-next succeeds (200), the other finds the counter busy');
+        const called = [call1, call2].find((r) => r.status === 200).body.data;
+        const cancelled = cancel.status === 200;
+        if (cancelled) {
+          // Cancel came before call-next: #1 left the queue, so call-next took #2.
+          assert.equal(called.number, 2);
+          assert.equal(cancel.body.data.ticket.status, 'CANCELLED');
+        } else {
+          // Call-next came first: #1 is CALLED and can no longer be cancelled, nor re-issued.
+          assert.equal(called.number, 1);
+          assert.equal(classify(cancel, 'action'), 'conflict:INVALID_STATE');
+          assert.equal(classify(reissue), 'conflict:ACTIVE_TICKET_EXISTS');
+        }
+        // Re-issue for S1 succeeds only if it ran after a successful cancel.
+        assert.ok(['created', 'conflict:ACTIVE_TICKET_EXISTS'].includes(classify(reissue)));
+        if (reissued) assert.ok(cancelled, 're-issued while the first S1 ticket was still active');
+        const events = await one(`SELECT
+            count(*) FILTER (WHERE e.action = 'CALLED')::int AS called,
+            count(*) FILTER (WHERE e.action = 'CANCELLED')::int AS cancelled
+          FROM ticket_events e JOIN tickets t USING (ticket_id) WHERE t.session_id = $1`, [sessionId]);
+        assert.deepEqual(events, { called: 1, cancelled: cancelled ? 1 : 0 }, 'one event per successful action');
+        evidence.cases.at(-1).order = cancelled ? (reissued ? 'cancel → re-issue; call took #2' : 'cancel; call took #2')
+          : 'call took #1 → cancel and re-issue refused';
+      });
+    }
+  });
+
+  if (process.env.MQ_EVIDENCE_DIR) {
+    const { mkdir, writeFile } = await import('node:fs/promises');
+    const { join } = await import('node:path');
+    const dir = process.env.MQ_EVIDENCE_DIR;
+    await mkdir(dir, { recursive: true });
+    const server = await one(`SELECT current_setting('server_version') AS version,
+      current_setting('max_connections') AS max_connections`);
+    const config = { node: process.version, postgres: server.version, maxConnections: Number(server.max_connections),
+      poolMax: 24, rounds: ROUNDS, barrier: 'queue_sessions row held FOR UPDATE until every request waits on it',
+      data: 'isolated test schema per run; synthetic profiles C001-C020 (rep_a), D001-D010 (rep_b), S001-S005 (both)',
+      accounts: ['staff_01', 'rep_a', 'rep_b'] };
+    const write = (name, value) => writeFile(join(dir, name), `${JSON.stringify(value, null, 2)}\n`);
+    await write('config.json', config);
+    await write('final-data-queries.json', FINAL_QUERIES);
+    await write('responses.json', evidence.cases.map(({ final, ...rest }) => rest));
+    await write('final-data.json', evidence.cases.map(({ case: c, round, final }) => ({ case: c, round, final })));
+  }
 });
