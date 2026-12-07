@@ -1,0 +1,8 @@
+{
+  "duplicateNumbers": "SELECT number, count(*)::int AS n FROM tickets WHERE session_id = $1\n      GROUP BY number HAVING count(*) > 1",
+  "multipleActivePerPatient": "SELECT patient_id, count(*)::int AS n FROM tickets WHERE session_id = $1\n      AND status IN ('WAITING','CALLED','REGISTERING') GROUP BY patient_id HAVING count(*) > 1",
+  "duplicateRequestKeys": "SELECT issued_by_user_id, request_id, count(*)::int AS n FROM tickets\n      WHERE session_id = $1 GROUP BY 1, 2 HAVING count(*) > 1",
+  "moreThanOneAtCounter": "SELECT count(*)::int AS n FROM tickets WHERE session_id = $1\n      AND status IN ('CALLED','REGISTERING') HAVING count(*) > 1",
+  "ticketsWithoutOneIssuedEvent": "SELECT t.number, count(e.event_id)::int AS issued FROM tickets t\n      LEFT JOIN ticket_events e ON e.ticket_id = t.ticket_id AND e.action = 'ISSUED'\n      WHERE t.session_id = $1 GROUP BY t.ticket_id, t.number HAVING count(e.event_id) <> 1",
+  "totals": "SELECT count(*)::int AS tickets, COALESCE(min(number), 0) AS min_number,\n      COALESCE(max(number), 0) AS max_number,\n      (SELECT last_issued_number FROM queue_sessions WHERE session_id = $1) AS counter\n      FROM tickets WHERE session_id = $1"
+}

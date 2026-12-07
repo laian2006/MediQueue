@@ -1,9 +1,9 @@
 # Yêu cầu mô đun người bệnh
 
-WBS: 1.15. Chủ trì: Đặng Thành Đạt (TV4). Reviewer: Hồ Sỹ Hoàng Anh.
+WBS: 1.15, 2.15. Chủ trì: Đặng Thành Đạt (TV4). Reviewer: Hồ Sỹ Hoàng Anh.
 
-Trạng thái: bản nháp để An duyệt user stories/AC. Chưa có xác nhận duyệt,
-chưa đủ điều kiện đóng task 1.15. Đây là phần phân tích đầu Sprint 1, không
+Trạng thái: tài liệu Sprint 1 đã có trên main, bổ sung yêu cầu Sprint 2 trong
+task 2.15. Cần reviewer/An xác nhận nghiệm thu; việc cập nhật tài liệu không
 thay thế review chéo, kiểm tra tích hợp hoặc sự kiện sprint.
 
 ## Căn cứ và phạm vi
@@ -63,6 +63,24 @@ Là người dùng điện thoại, tôi muốn đọc rõ hồ sơ, số, trạ
 - Dùng label cho trường chọn, nút HTML và thông báo lỗi có thể đọc bằng trình đọc màn hình.
 
 ## Ranh giới và bàn giao
+
+### Bổ sung Sprint 2 (02/12/2026)
+
+- **PAT-05 Hủy đúng phiếu:** chỉ WAITING trong OPEN/STOPPED và đúng quyền đại diện.
+  Chỉ báo Đã hủy sau xác nhận; 409 khi quầy vừa gọi phải đọc trạng thái thật,
+  không tự chuyển thành CANCELLED. Không thêm sự kiện hủy nếu bị từ chối.
+- **PAT-06 Theo dõi và phục hồi:** đọc lại sau mỗi 3 giây nghỉ giữa các lượt;
+  vị trí lấy từ API. CALLED và NO_SHOW do quầy thay đổi phải được hiển thị đúng.
+  Mất mạng hiện thời điểm dữ liệu cũ, khóa ghi và tự phục hồi sau đọc thành công.
+- **PAT-07 Cô lập thao tác:** đổi hồ sơ/rời trang hủy lượt đọc cũ;
+  không hiển thị phiếu của hồ sơ trước. 401/403 ẩn phiếu và danh sách hồ sơ.
+  Thử lại cấp số giữ nguyên requestId, không phát sinh phiếu trùng.
+- Hủy trong STOPPED vẫn hợp lệ nhưng không được lấy số mới.
+  Kiểm thử tích hợp phải dùng API quầy thật cho gọi/ghi vắng, không UPDATE trạng thái
+  bằng SQL thay cho hành vi người dùng.
+- [Mô đun và bàn giao 2.15](../modules/patient.md) mô tả phần đã merge và phần trong PR #16.
+
+### Chủ trì các phần tích hợp
 
 - 1.13: wireframe desktop/mobile, PatientPage và mock tách riêng, bằng chứng UI.
 - 1.14: nối http.js chung sau 1.13 FS, 1.5 FS, 1.8 FS; xác minh trên DB thật.
