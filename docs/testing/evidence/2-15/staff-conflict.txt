@@ -1,0 +1,20 @@
+▶ 2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy
+  ✔ chuẩn bị: mở phiên, ba số, cửa sổ A gọi số 1 (8042.005ms)
+  ✔ trước T: Ghi vắng bị khóa, hiện đếm ngược; API cũng từ chối NO_SHOW_TOO_EARLY (20.8596ms)
+  ✔ đủ T: nút mở; cửa sổ B gọi lại thì cửa sổ A cũ bấm Ghi vắng bị từ chối, T tính lại (11501.5927ms)
+  ✔ đủ T mới: ghi vắng thành công, quầy rảnh ở cả hai cửa sổ (9861.0541ms)
+  ✔ cửa sổ cũ bấm Hoàn tất sau khi cửa sổ khác đã hoàn tất: 409, không báo hoàn tất giả (5860.8775ms)
+  ✔ hai cửa sổ bấm cùng lúc Ghi vắng và Bắt đầu: đúng một thao tác được nhận, hai màn hình khớp máy chủ (9494.9762ms)
+  ✔ phiên STOPPED: đóng khi còn phiếu bị báo rõ, vẫn gọi và ghi vắng phiếu cũ, xử lý hết mới đóng được (10644.2838ms)
+  ✔ mất phản hồi khi ghi vắng: báo chưa có xác nhận, không báo ghi vắng (43.7627ms)
+  ✔ ghi vắng trong STOPPED rồi đóng phiên thành công (121.7568ms)
+  ✔ 360 px khi đang đếm ngược: không tràn ngang (741.9936ms)
+✔ 2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy (65330.0951ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65402.2263

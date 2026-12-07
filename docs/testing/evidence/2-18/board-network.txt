@@ -1,0 +1,2 @@
+Chrome 158.0.8127.89
+Real API/PostgreSQL; board 001 retained with stale warning offline; warning cleared after reconnect without reload. PASS
