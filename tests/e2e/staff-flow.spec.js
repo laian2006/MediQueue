@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
+import { launchStaffBrowser } from './staff-browser.js';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
 
@@ -14,9 +14,8 @@ const patients = {
 
 test('1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật', { timeout: 120_000 }, async (t) => {
   assert.ok(baseURL, 'Đặt MEDIQUEUE_E2E_URL trỏ đến app với PostgreSQL thử mới chạy seed.');
-  const require = createRequire(import.meta.url);
-  const { chromium } = require('playwright');
-  const browser = await chromium.launch({ executablePath: process.env.MEDIQUEUE_E2E_CHROMIUM });
+  const browser = await launchStaffBrowser();
+  console.log('Browser:', process.env.MEDIQUEUE_E2E_BROWSER ?? 'chromium', await browser.version());
   t.after(() => browser.close());
 
   const headers = { Origin: new URL(baseURL).origin };
@@ -195,6 +194,57 @@ test('1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
     assert.equal(current.data.ticket.status, 'CALLED');
     const owner = await repA.request.get(`${api}/tickets/active`, { params: { patientId: patients.P002, sessionId } });
     assert.equal((await owner.json()).data.ticket.status, 'CALLED');
+  });
+
+  await t.test('3.16: máy chủ đã gọi lại nhưng mất phản hồi, không báo thành công giả và đọc lại được', async () => {
+    const before = (await (await staff.request.get(`${api}/queue/current`, { params: { sessionId } })).json()).data.ticket;
+    let committed;
+    await pageA.route('**/queue/tickets/*/recall', async (route) => {
+      // Cho yêu cầu tới Express/PostgreSQL thật, chỉ làm mất phản hồi về UI.
+      const response = await route.fetch();
+      assert.equal(response.status(), 200);
+      committed = (await response.json()).data;
+      await route.abort('connectionreset');
+    });
+    await pageA.getByRole('button', { name: 'Gọi lại', exact: true }).click();
+    await pageA.getByText('Chưa nhận được xác nhận gọi lại.', { exact: false }).waitFor();
+    assert.ok(committed);
+    assert.equal(committed.ticketId, before.ticketId);
+    assert.ok(new Date(committed.lastCalledAt) > new Date(before.lastCalledAt));
+    assert.equal(await pageA.getByText('Máy chủ đã xác nhận gọi lại', { exact: false }).count(), 0);
+    await pageA.unroute('**/queue/tickets/*/recall');
+    await pageA.waitForFunction(() => {
+      const b = [...document.querySelectorAll('button')].find((el) => el.textContent === 'Gọi lại');
+      return b && !b.disabled;
+    });
+    assert.equal(await pageA.locator('.staff-ticket-number').innerText(), '4');
+    assert.deepEqual(await waitingNumbers(), [5, 6]);
+    // Thao tác tiếp vẫn thực hiện được sau khi đã đọc lại, không cấp số mới.
+    await pageA.getByRole('button', { name: 'Gọi lại', exact: true }).click();
+    await pageA.getByText('Máy chủ đã xác nhận gọi lại số 4. Số thứ tự giữ nguyên.').waitFor();
+  });
+
+  await t.test('3.16: mất mạng giữ dữ liệu có cảnh báo, khóa thao tác rồi phục hồi không tải lại trang', async () => {
+    const before = await waitingNumbers();
+    const previousNotice = await pageA.locator('.staff-notice--success').allInnerTexts();
+    await staff.setOffline(true);
+    try {
+      await pageA.getByText('Dữ liệu bên dưới có thể đã cũ', { exact: false }).waitFor({ timeout: 8000 });
+      assert.equal(await pageA.locator('.staff-ticket-number').innerText(), '4');
+      assert.deepEqual(await queue(pageA), before.map(String));
+      for (const name of ['Gọi số tiếp theo', 'Gọi lại', 'Bắt đầu tiếp nhận', 'Ghi vắng']) {
+        assert.equal(await pageA.getByRole('button', { name, exact: true }).isDisabled(), true);
+      }
+      assert.deepEqual(await pageA.locator('.staff-notice--success').allInnerTexts(), previousNotice);
+      if (process.env.MEDIQUEUE_E2E_SHOTS) await pageA.screenshot({ path: `${process.env.MEDIQUEUE_E2E_SHOTS}/offline-stale.png`, fullPage: true });
+    } finally {
+      await staff.setOffline(false);
+    }
+    await pageA.getByRole('button', { name: 'Thử tải lại', exact: true }).click();
+    await pageA.getByText('Dữ liệu bên dưới có thể đã cũ', { exact: false }).waitFor({ state: 'detached' });
+    assert.equal(await pageA.getByRole('button', { name: 'Gọi lại', exact: true }).isEnabled(), true);
+    assert.deepEqual(await waitingNumbers(), before);
+    if (process.env.MEDIQUEUE_E2E_SHOTS) await pageA.screenshot({ path: `${process.env.MEDIQUEUE_E2E_SHOTS}/online-recovered.png`, fullPage: true });
   });
 
   await t.test('hai cửa sổ: cửa sổ dữ liệu cũ bị từ chối COUNTER_BUSY và tải lại theo máy chủ', async () => {

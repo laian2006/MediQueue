@@ -1,0 +1,78 @@
+TAP version 13
+# Browser: msedge 158.0.4370.61
+# Subtest: 2.16: một lượt đi từ CALLED qua REGISTERING đến COMPLETED trên quầy thật
+    # Subtest: chuẩn bị: mở phiên, đại diện lấy hai số, quầy gọi số 1
+    ok 1 - chuẩn bị: mở phiên, đại diện lấy hai số, quầy gọi số 1
+      ---
+      duration_ms: 3377.1417
+      type: 'test'
+      ...
+    # Subtest: CALLED: có Bắt đầu tiếp nhận và Gọi lại, không cho gọi số mới
+    ok 2 - CALLED: có Bắt đầu tiếp nhận và Gọi lại, không cho gọi số mới
+      ---
+      duration_ms: 102.8079
+      type: 'test'
+      ...
+    # Subtest: gọi lại: giữ số 1, không sinh số mới, cập nhật thời điểm gọi gần nhất
+    ok 3 - gọi lại: giữ số 1, không sinh số mới, cập nhật thời điểm gọi gần nhất
+      ---
+      duration_ms: 85.3208
+      type: 'test'
+      ...
+    # Subtest: bấm đúp Bắt đầu tiếp nhận: một yêu cầu, chuyển REGISTERING
+    ok 4 - bấm đúp Bắt đầu tiếp nhận: một yêu cầu, chuyển REGISTERING
+      ---
+      duration_ms: 134.4905
+      type: 'test'
+      ...
+    # Subtest: cửa sổ cũ bấm Gọi lại khi phiếu đã REGISTERING: 409, không báo thành công, tải lại
+    ok 5 - cửa sổ cũ bấm Gọi lại khi phiếu đã REGISTERING: 409, không báo thành công, tải lại
+      ---
+      duration_ms: 98.9784
+      type: 'test'
+      ...
+    # Subtest: tài khoản thường không bắt đầu hay hoàn tất được: 403
+    ok 6 - tài khoản thường không bắt đầu hay hoàn tất được: 403
+      ---
+      duration_ms: 43.0962
+      type: 'test'
+      ...
+    # Subtest: mất phản hồi khi hoàn tất: báo chưa có xác nhận, không báo hoàn tất
+    ok 7 - mất phản hồi khi hoàn tất: báo chưa có xác nhận, không báo hoàn tất
+      ---
+      duration_ms: 83.0953
+      type: 'test'
+      ...
+    # Subtest: hoàn tất: COMPLETED, quầy rảnh rồi mới gọi được số 2
+    ok 8 - hoàn tất: COMPLETED, quầy rảnh rồi mới gọi được số 2
+      ---
+      duration_ms: 138.6857
+      type: 'test'
+      ...
+    # Subtest: phiên STOPPED vẫn tiếp nhận và hoàn tất phiếu cũ từ quầy
+    ok 9 - phiên STOPPED vẫn tiếp nhận và hoàn tất phiếu cũ từ quầy
+      ---
+      duration_ms: 253.7875
+      type: 'test'
+      ...
+    # Subtest: 360 px: nút thao tác không tràn ngang
+    ok 10 - 360 px: nút thao tác không tràn ngang
+      ---
+      duration_ms: 423.2408
+      type: 'test'
+      ...
+    1..10
+ok 1 - 2.16: một lượt đi từ CALLED qua REGISTERING đến COMPLETED trên quầy thật
+  ---
+  duration_ms: 6956.0299
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7052.3883
