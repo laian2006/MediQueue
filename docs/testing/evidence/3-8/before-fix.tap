@@ -1,0 +1,167 @@
+TAP version 13
+# Subtest: WBS 3.8: withTransaction survives a connection error emitted while the client is checked out
+not ok 1 - WBS 3.8: withTransaction survives a connection error emitted while the client is checked out
+  ---
+  duration_ms: 3.116129
+  type: 'test'
+  location: '<repo>/server/tests/integration/ticket-persistence.test.js:30:1'
+  failureType: 'testCodeFailure'
+  error: 'Connection terminated unexpectedly'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (file://<repo>/server/tests/integration/ticket-persistence.test.js:40:19)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# [api exit 0 null]
+# MediQueue API listening on http://localhost:<port>/api/v1
+# Subtest: WBS 3.8: ticket persistence across API restart and rollback of interrupted issue transactions
+    # Subtest: P-01 graceful restart (SIGTERM, no DB reset) keeps tickets, statuses, events, counter and retry keys
+    ok 1 - P-01 graceful restart (SIGTERM, no DB reset) keeps tickets, statuses, events, counter and retry keys
+      ---
+      duration_ms: 380.416859
+      type: 'test'
+      ...
+# [api exit null SIGKILL]
+# MediQueue API listening on http://localhost:<port>/api/v1
+    # Subtest: P-02 API crash (SIGKILL) in the middle of an issue transaction → rolled back; number and requestId still free
+    ok 2 - P-02 API crash (SIGKILL) in the middle of an issue transaction → rolled back; number and requestId still free
+      ---
+      duration_ms: 294.92625
+      type: 'test'
+      ...
+# [api exit 1 null]
+# MediQueue API listening on http://localhost:<port>/api/v1
+# node:events:497
+#       throw er; // Unhandled 'error' event
+#       ^
+# Error: Connection terminated unexpectedly
+#     at Connection.<anonymous> (<repo>/server/node_modules/pg/lib/client.js:204:73)
+#     at Object.onceWrapper (node:events:633:28)
+#     at Connection.emit (node:events:519:28)
+#     at Socket.<anonymous> (<repo>/server/node_modules/pg/lib/connection.js:64:12)
+#     at Socket.emit (node:events:519:28)
+#     at Pipe.<anonymous> (node:net:347:12)
+# Emitted 'error' event on Client instance at:
+#     at Client._handleErrorEvent (<repo>/server/node_modules/pg/lib/client.js:422:10)
+#     at Connection.<anonymous> (<repo>/server/node_modules/pg/lib/client.js:222:16)
+#     at Object.onceWrapper (node:events:633:28)
+#     at Connection.emit (node:events:519:28)
+#     at Socket.<anonymous> (<repo>/server/node_modules/pg/lib/connection.js:64:12)
+#     at Socket.emit (node:events:519:28)
+#     at Pipe.<anonymous> (node:net:347:12)
+# Node.js v22.23.5
+    # Subtest: P-03 DB connection killed mid-transaction while the API stays up → 500, rollback, pool keeps working
+    not ok 3 - P-03 DB connection killed mid-transaction while the API stays up → 500, rollback, pool keeps working
+      ---
+      duration_ms: 40.497139
+      type: 'test'
+      location: '<repo>/server/tests/integration/ticket-persistence.test.js:259:11'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:15456:13
+        async call (file://<repo>/server/tests/integration/ticket-persistence.test.js:135:22)
+        async TestContext.<anonymous> (file://<repo>/server/tests/integration/ticket-persistence.test.js:268:16)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file://<repo>/server/tests/integration/ticket-persistence.test.js:259:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: P-04 failure injected at every step of the issue transaction → each one rolls back completely
+    not ok 4 - P-04 failure injected at every step of the issue transaction → each one rolls back completely
+      ---
+      duration_ms: 64.166122
+      type: 'test'
+      location: '<repo>/server/tests/integration/ticket-persistence.test.js:288:11'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:15456:13
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async call (file://<repo>/server/tests/integration/ticket-persistence.test.js:135:22)
+        async TestContext.<anonymous> (file://<repo>/server/tests/integration/ticket-persistence.test.js:321:16)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file://<repo>/server/tests/integration/ticket-persistence.test.js:288:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: P-05 second graceful restart after the failures → final data consistent and complete
+    not ok 5 - P-05 second graceful restart after the failures → final data consistent and complete
+      ---
+      duration_ms: 219.481545
+      type: 'test'
+      location: '<repo>/server/tests/integration/ticket-persistence.test.js:326:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        9 tickets numbered 1..9 with no gap or reuse, one ISSUED each; only #4 is cancelled
+        + actual - expected
+        
+          {
+        +   active: 5,
+        +   counter: 6,
+        +   issued_events: 6,
+        +   max: 6,
+        -   active: 8,
+        -   counter: 9,
+        -   issued_events: 9,
+        -   max: 9,
+            min: 1,
+        +   numbers: 6,
+        +   tickets: 6
+        -   numbers: 9,
+        -   tickets: 9
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        tickets: 9
+        numbers: 9
+        min: 1
+        max: 9
+        counter: 9
+        issued_events: 9
+        active: 8
+      actual:
+        tickets: 6
+        numbers: 6
+        min: 1
+        max: 6
+        counter: 6
+        issued_events: 6
+        active: 5
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file://<repo>/server/tests/integration/ticket-persistence.test.js:340:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file://<repo>/server/tests/integration/ticket-persistence.test.js:326:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [api exit null SIGKILL]
+# MediQueue API listening on http://localhost:<port>/api/v1
+    1..5
+not ok 2 - WBS 3.8: ticket persistence across API restart and rollback of interrupted issue transactions
+  ---
+  duration_ms: 1612.726564
+  type: 'test'
+  location: '<repo>/server/tests/integration/ticket-persistence.test.js:58:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 7
+# suites 0
+# pass 2
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1694.724679

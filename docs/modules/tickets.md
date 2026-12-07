@@ -1,4 +1,4 @@
-# Mô đun phiếu — task 1.7 và 1.8 của Đức Anh
+# Mô đun phiếu — Đức Anh (1.7, 1.8, 2.7, 2.8, 3.7, 3.8)
 
 ## Phạm vi đã triển khai
 
@@ -28,6 +28,20 @@
   đều nhận 409 `INVALID_STATE` và không để lại phiếu, sự kiện hay số. Gửi lại hợp lệ
   vẫn trả phiếu cũ cả khi phiên đã ngừng. Mô đun phiếu không giữ bản trạng thái
   phiên riêng; chỉ đọc `queue_sessions.status` của An.
+- **Lưu bền và rollback (3.8):**
+  - Phiếu, sự kiện, bộ đếm `last_issued_number` và khóa gửi lại đều nằm trong
+    PostgreSQL. Mô đun không giữ trạng thái trong bộ nhớ, nên khởi động lại API
+    (không reset DB) không làm mất, đổi hay cấp lại số nào.
+  - Số đã cấp không bao giờ được dùng lại, kể cả số của phiếu đã hủy.
+  - Bộ đếm, phiếu và sự kiện `ISSUED` nằm trong **một** giao dịch. Giao dịch hỏng
+    giữa chừng, ở bất kỳ bước nào, kể cả khi API bị kill hoặc kết nối DB bị
+    ngắt, thì không để lại gì. Số chưa commit được cấp lại cho yêu cầu kế tiếp,
+    `requestId` của lần hỏng vẫn dùng lại được.
+  - Sửa lỗi ở 3.8: kết nối DB bị ngắt khi giao dịch đang chạy từng làm **sập
+    toàn bộ API** (pg phát sự kiện `error` không có listener). `withTransaction`
+    giờ gắn listener trong lúc mượn client và loại client hỏng khỏi pool; request
+    đó trả 500 `INTERNAL_ERROR`, các request sau chạy bình thường. Xem
+    `docs/testing/cases/3-8.md`.
 - Migration `004_ticket_events.sql` đúng DDL Trực bàn giao trong
   `docs/architecture/ticket-event.md`.
 
@@ -42,6 +56,7 @@
 | 409 | INVALID_STATE | Phiên STOPPED/CLOSED (An chốt 04/11) |
 | 409 | ACTIVE_TICKET_EXISTS | Hồ sơ đã có phiếu hoạt động; `details.ticketId` là phiếu đó |
 | 409 | IDEMPOTENCY_CONFLICT | Cùng người gửi dùng lại requestId với patientId hoặc sessionId khác |
+| 500 | INTERNAL_ERROR | Lỗi DB/kết nối giữa giao dịch; đã rollback, gửi lại cùng `requestId` an toàn |
 
 Body lỗi luôn là `{error: {code, message, details?}}`. Mọi phản hồi của router
 đều có `Cache-Control: no-store`.
@@ -60,7 +75,8 @@ Body lỗi luôn là `{error: {code, message, details?}}`. Mọi phản hồi c�
 ## Ghép vào app chung
 
 Router đã được gắn trong `server/src/app/routes.js` tại `/api/v1/tickets`, cùng
-PR 1.8. Cần Trực rà lại phần này.
+PR 1.8. Đoạn dưới là bản rút gọn; bản đầy đủ trong `routes.js` có thêm
+`requireRepresentative` (Hưng, 2.4) và `cancelService` (Đạt, 2.13).
 
 ```js
 const patientAccess = createPatientAccessService({ repository: createPatientAccessRepository(pool) });
@@ -129,9 +145,36 @@ sau khi chạy. Thiếu `TEST_DATABASE_URL` thì test tích hợp ghi SKIP, khô
 tính là đạt. Test API chạy trên `createApp` thật, đăng nhập bằng tài khoản
 seed. Chuyển trạng thái phiếu và phiên trong test là SQL fixture.
 
-Kết quả: `docs/testing/cases/1-7.md`, `docs/testing/cases/1-8.md`,
-`docs/testing/cases/2-7.md`, `docs/testing/cases/2-8.md`. Thử tranh chấp nằm ở
-`server/tests/integration/ticket-concurrency.test.js` (pool 24 kết nối).
+Kết quả: `docs/testing/cases/1-7.md`, `1-8.md`, `2-7.md`, `2-8.md`, `3-7.md`
+(cùng PR 3.7) và `3-8.md`.
+
+- Thử tranh chấp: `server/tests/integration/ticket-concurrency.test.js` (pool 24
+  kết nối; 2.8 và 3.7).
+- Lưu bền và rollback: `server/tests/integration/ticket-persistence.test.js`
+  (3.8). Test này chạy **API thật** (`src/app/server.js`) trong tiến trình con,
+  dừng bằng SIGTERM/SIGKILL rồi khởi động lại trên cùng schema thử
+  `mq_ticket_persist_<UUID>`. Cần cổng TCP trống trên `127.0.0.1`. Đặt
+  `MQ_DEBUG=1` để in log của API con khi nó thoát.
+
+## Bàn giao cho Trực (3.20)
+
+Kiểm tra trên bản cài sạch, sau khi đã chạy `npm run db:migrate` và
+`npm run db:seed`:
+
+1. `npm test` có `TEST_DATABASE_URL` phải đạt toàn bộ, gồm
+   `ticket-persistence.test.js` và `ticket-concurrency.test.js`.
+2. Thử tay khi khởi động lại:
+   - Đăng nhập `rep_a`, lấy vài số rồi hủy số lớn nhất.
+   - Dừng API (Ctrl+C) rồi `npm start` lại, **không** chạy lại seed hay xóa DB.
+   - Phiếu cũ phải còn nguyên trạng thái. Số mới tiếp nối số lớn nhất đã cấp,
+     không lấp số đã hủy.
+3. Trường hợp kết nối DB bị ngắt **giữa một giao dịch** đã có ca P-03 tự động
+   (dùng `pg_terminate_backend`), nên không cần thử tay. Tắt và bật PostgreSQL
+   khi API đang rảnh thì trước 3.8 API cũng đã không sập.
+4. `withTransaction` (`server/src/shared/db/transaction.js`, tệp của Trực) đã
+   được sửa ở 3.8 như mô tả trong "Phạm vi đã triển khai". Hành vi commit,
+   rollback và loại client khi ROLLBACK lỗi giữ nguyên; test của audit không
+   phải sửa.
 
 ## Điều kiện bàn giao và nghiệm thu
 

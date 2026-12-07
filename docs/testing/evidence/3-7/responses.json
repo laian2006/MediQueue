@@ -1,0 +1,2661 @@
+[
+  {
+    "case": "3.7-A",
+    "round": 1,
+    "summary": {
+      "created": 20
+    },
+    "responses": [
+      {
+        "label": "A1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "created",
+        "status": 201,
+        "number": 19,
+        "ticketId": "18cbd85a"
+      },
+      {
+        "label": "A2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "created",
+        "status": 201,
+        "number": 6,
+        "ticketId": "1e2fd81a"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "bbef70be"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "created",
+        "status": 201,
+        "number": 2,
+        "ticketId": "5960572c"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "created",
+        "status": 201,
+        "number": 3,
+        "ticketId": "b562d243"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "e4ad1ac9"
+      },
+      {
+        "label": "A7",
+        "who": "rep_a",
+        "patient": "C007",
+        "outcome": "created",
+        "status": 201,
+        "number": 8,
+        "ticketId": "5c0ff303"
+      },
+      {
+        "label": "A8",
+        "who": "rep_a",
+        "patient": "C008",
+        "outcome": "created",
+        "status": 201,
+        "number": 20,
+        "ticketId": "eeb5259d"
+      },
+      {
+        "label": "A9",
+        "who": "rep_a",
+        "patient": "C009",
+        "outcome": "created",
+        "status": 201,
+        "number": 17,
+        "ticketId": "bbf18921"
+      },
+      {
+        "label": "A10",
+        "who": "rep_a",
+        "patient": "C010",
+        "outcome": "created",
+        "status": 201,
+        "number": 7,
+        "ticketId": "22cc49de"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "9dc1de65"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "created",
+        "status": 201,
+        "number": 11,
+        "ticketId": "81b2db0f"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "created",
+        "status": 201,
+        "number": 13,
+        "ticketId": "cf454dc5"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "created",
+        "status": 201,
+        "number": 9,
+        "ticketId": "518d0758"
+      },
+      {
+        "label": "B5",
+        "who": "rep_b",
+        "patient": "D005",
+        "outcome": "created",
+        "status": 201,
+        "number": 14,
+        "ticketId": "84a583bb"
+      },
+      {
+        "label": "B6",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "created",
+        "status": 201,
+        "number": 15,
+        "ticketId": "576ad400"
+      },
+      {
+        "label": "B7",
+        "who": "rep_b",
+        "patient": "D007",
+        "outcome": "created",
+        "status": 201,
+        "number": 10,
+        "ticketId": "d7426c4c"
+      },
+      {
+        "label": "B8",
+        "who": "rep_b",
+        "patient": "D008",
+        "outcome": "created",
+        "status": 201,
+        "number": 12,
+        "ticketId": "596542b3"
+      },
+      {
+        "label": "B9",
+        "who": "rep_b",
+        "patient": "D009",
+        "outcome": "created",
+        "status": 201,
+        "number": 18,
+        "ticketId": "6f0d6e6d"
+      },
+      {
+        "label": "B10",
+        "who": "rep_b",
+        "patient": "D010",
+        "outcome": "created",
+        "status": 201,
+        "number": 16,
+        "ticketId": "b849b35e"
+      }
+    ]
+  },
+  {
+    "case": "3.7-A",
+    "round": 2,
+    "summary": {
+      "created": 20
+    },
+    "responses": [
+      {
+        "label": "A1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "created",
+        "status": 201,
+        "number": 10,
+        "ticketId": "a1f0a115"
+      },
+      {
+        "label": "A2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "d609c1fc"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "created",
+        "status": 201,
+        "number": 9,
+        "ticketId": "d54a9bf2"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "created",
+        "status": 201,
+        "number": 11,
+        "ticketId": "f1e46229"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "created",
+        "status": 201,
+        "number": 3,
+        "ticketId": "4a024e05"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "8e2eeabd"
+      },
+      {
+        "label": "A7",
+        "who": "rep_a",
+        "patient": "C007",
+        "outcome": "created",
+        "status": 201,
+        "number": 16,
+        "ticketId": "7ea8c7ab"
+      },
+      {
+        "label": "A8",
+        "who": "rep_a",
+        "patient": "C008",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "3e60fc4e"
+      },
+      {
+        "label": "A9",
+        "who": "rep_a",
+        "patient": "C009",
+        "outcome": "created",
+        "status": 201,
+        "number": 7,
+        "ticketId": "9fe6c75d"
+      },
+      {
+        "label": "A10",
+        "who": "rep_a",
+        "patient": "C010",
+        "outcome": "created",
+        "status": 201,
+        "number": 2,
+        "ticketId": "7b38899c"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "created",
+        "status": 201,
+        "number": 6,
+        "ticketId": "b7922a97"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "created",
+        "status": 201,
+        "number": 20,
+        "ticketId": "90acbc6b"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "created",
+        "status": 201,
+        "number": 15,
+        "ticketId": "346ecec9"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "created",
+        "status": 201,
+        "number": 14,
+        "ticketId": "ba63da0e"
+      },
+      {
+        "label": "B5",
+        "who": "rep_b",
+        "patient": "D005",
+        "outcome": "created",
+        "status": 201,
+        "number": 12,
+        "ticketId": "4fe5c0b0"
+      },
+      {
+        "label": "B6",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "created",
+        "status": 201,
+        "number": 8,
+        "ticketId": "250e931b"
+      },
+      {
+        "label": "B7",
+        "who": "rep_b",
+        "patient": "D007",
+        "outcome": "created",
+        "status": 201,
+        "number": 18,
+        "ticketId": "78ce6067"
+      },
+      {
+        "label": "B8",
+        "who": "rep_b",
+        "patient": "D008",
+        "outcome": "created",
+        "status": 201,
+        "number": 17,
+        "ticketId": "fce11ce8"
+      },
+      {
+        "label": "B9",
+        "who": "rep_b",
+        "patient": "D009",
+        "outcome": "created",
+        "status": 201,
+        "number": 13,
+        "ticketId": "952888ee"
+      },
+      {
+        "label": "B10",
+        "who": "rep_b",
+        "patient": "D010",
+        "outcome": "created",
+        "status": 201,
+        "number": 19,
+        "ticketId": "bde1da9f"
+      }
+    ]
+  },
+  {
+    "case": "3.7-A",
+    "round": 3,
+    "summary": {
+      "created": 20
+    },
+    "responses": [
+      {
+        "label": "A1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "1faa0264"
+      },
+      {
+        "label": "A2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "created",
+        "status": 201,
+        "number": 20,
+        "ticketId": "5cc6ceb8"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "created",
+        "status": 201,
+        "number": 3,
+        "ticketId": "a6a248f2"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "created",
+        "status": 201,
+        "number": 2,
+        "ticketId": "bc39c0e4"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "1a577e5a"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "created",
+        "status": 201,
+        "number": 6,
+        "ticketId": "988bdb0a"
+      },
+      {
+        "label": "A7",
+        "who": "rep_a",
+        "patient": "C007",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "00efcee8"
+      },
+      {
+        "label": "A8",
+        "who": "rep_a",
+        "patient": "C008",
+        "outcome": "created",
+        "status": 201,
+        "number": 12,
+        "ticketId": "6c1d0f90"
+      },
+      {
+        "label": "A9",
+        "who": "rep_a",
+        "patient": "C009",
+        "outcome": "created",
+        "status": 201,
+        "number": 7,
+        "ticketId": "ffca25db"
+      },
+      {
+        "label": "A10",
+        "who": "rep_a",
+        "patient": "C010",
+        "outcome": "created",
+        "status": 201,
+        "number": 16,
+        "ticketId": "276b0e7e"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "created",
+        "status": 201,
+        "number": 11,
+        "ticketId": "93fadac1"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "created",
+        "status": 201,
+        "number": 13,
+        "ticketId": "20d8258d"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "created",
+        "status": 201,
+        "number": 10,
+        "ticketId": "c07e3729"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "created",
+        "status": 201,
+        "number": 17,
+        "ticketId": "442e69bf"
+      },
+      {
+        "label": "B5",
+        "who": "rep_b",
+        "patient": "D005",
+        "outcome": "created",
+        "status": 201,
+        "number": 15,
+        "ticketId": "55c101ea"
+      },
+      {
+        "label": "B6",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "created",
+        "status": 201,
+        "number": 18,
+        "ticketId": "66e25d0a"
+      },
+      {
+        "label": "B7",
+        "who": "rep_b",
+        "patient": "D007",
+        "outcome": "created",
+        "status": 201,
+        "number": 8,
+        "ticketId": "fdfcdbab"
+      },
+      {
+        "label": "B8",
+        "who": "rep_b",
+        "patient": "D008",
+        "outcome": "created",
+        "status": 201,
+        "number": 9,
+        "ticketId": "3ea2d820"
+      },
+      {
+        "label": "B9",
+        "who": "rep_b",
+        "patient": "D009",
+        "outcome": "created",
+        "status": 201,
+        "number": 19,
+        "ticketId": "55520624"
+      },
+      {
+        "label": "B10",
+        "who": "rep_b",
+        "patient": "D010",
+        "outcome": "created",
+        "status": 201,
+        "number": 14,
+        "ticketId": "274ca167"
+      }
+    ]
+  },
+  {
+    "case": "3.7-B",
+    "round": 1,
+    "summary": {
+      "conflict:ACTIVE_TICKET_EXISTS": 5,
+      "created": 5
+    },
+    "responses": [
+      {
+        "label": "S1/rep_a",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "a9433c3b"
+      },
+      {
+        "label": "S1/rep_b",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "a9433c3b"
+      },
+      {
+        "label": "S2/rep_a",
+        "who": "rep_a",
+        "patient": "S002",
+        "outcome": "created",
+        "status": 201,
+        "number": 2,
+        "ticketId": "893d470b"
+      },
+      {
+        "label": "S2/rep_b",
+        "who": "rep_b",
+        "patient": "S002",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "893d470b"
+      },
+      {
+        "label": "S3/rep_a",
+        "who": "rep_a",
+        "patient": "S003",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "190cf3b5"
+      },
+      {
+        "label": "S3/rep_b",
+        "who": "rep_b",
+        "patient": "S003",
+        "outcome": "created",
+        "status": 201,
+        "number": 3,
+        "ticketId": "190cf3b5"
+      },
+      {
+        "label": "S4/rep_a",
+        "who": "rep_a",
+        "patient": "S004",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "4747c951"
+      },
+      {
+        "label": "S4/rep_b",
+        "who": "rep_b",
+        "patient": "S004",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "4747c951"
+      },
+      {
+        "label": "S5/rep_a",
+        "who": "rep_a",
+        "patient": "S005",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "fe411034"
+      },
+      {
+        "label": "S5/rep_b",
+        "who": "rep_b",
+        "patient": "S005",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "fe411034"
+      }
+    ]
+  },
+  {
+    "case": "3.7-B",
+    "round": 2,
+    "summary": {
+      "created": 5,
+      "conflict:ACTIVE_TICKET_EXISTS": 5
+    },
+    "responses": [
+      {
+        "label": "S1/rep_a",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "created",
+        "status": 201,
+        "number": 2,
+        "ticketId": "517ae279"
+      },
+      {
+        "label": "S1/rep_b",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "517ae279"
+      },
+      {
+        "label": "S2/rep_a",
+        "who": "rep_a",
+        "patient": "S002",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "e810d639"
+      },
+      {
+        "label": "S2/rep_b",
+        "who": "rep_b",
+        "patient": "S002",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "e810d639"
+      },
+      {
+        "label": "S3/rep_a",
+        "who": "rep_a",
+        "patient": "S003",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "35497b8a"
+      },
+      {
+        "label": "S3/rep_b",
+        "who": "rep_b",
+        "patient": "S003",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "35497b8a"
+      },
+      {
+        "label": "S4/rep_a",
+        "who": "rep_a",
+        "patient": "S004",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "c829795e"
+      },
+      {
+        "label": "S4/rep_b",
+        "who": "rep_b",
+        "patient": "S004",
+        "outcome": "created",
+        "status": 201,
+        "number": 3,
+        "ticketId": "c829795e"
+      },
+      {
+        "label": "S5/rep_a",
+        "who": "rep_a",
+        "patient": "S005",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "b8bd0581"
+      },
+      {
+        "label": "S5/rep_b",
+        "who": "rep_b",
+        "patient": "S005",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "b8bd0581"
+      }
+    ]
+  },
+  {
+    "case": "3.7-B",
+    "round": 3,
+    "summary": {
+      "conflict:ACTIVE_TICKET_EXISTS": 5,
+      "created": 5
+    },
+    "responses": [
+      {
+        "label": "S1/rep_a",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "36374b36"
+      },
+      {
+        "label": "S1/rep_b",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "36374b36"
+      },
+      {
+        "label": "S2/rep_a",
+        "who": "rep_a",
+        "patient": "S002",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "d75a01fe"
+      },
+      {
+        "label": "S2/rep_b",
+        "who": "rep_b",
+        "patient": "S002",
+        "outcome": "created",
+        "status": 201,
+        "number": 2,
+        "ticketId": "d75a01fe"
+      },
+      {
+        "label": "S3/rep_a",
+        "who": "rep_a",
+        "patient": "S003",
+        "outcome": "created",
+        "status": 201,
+        "number": 3,
+        "ticketId": "257e60e5"
+      },
+      {
+        "label": "S3/rep_b",
+        "who": "rep_b",
+        "patient": "S003",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "257e60e5"
+      },
+      {
+        "label": "S4/rep_a",
+        "who": "rep_a",
+        "patient": "S004",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "2cc4c51c"
+      },
+      {
+        "label": "S4/rep_b",
+        "who": "rep_b",
+        "patient": "S004",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "2cc4c51c"
+      },
+      {
+        "label": "S5/rep_a",
+        "who": "rep_a",
+        "patient": "S005",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "f90aa260"
+      },
+      {
+        "label": "S5/rep_b",
+        "who": "rep_b",
+        "patient": "S005",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "f90aa260"
+      }
+    ]
+  },
+  {
+    "case": "3.7-C",
+    "round": 1,
+    "summary": {
+      "created": 1,
+      "replay": 4
+    },
+    "responses": [
+      {
+        "label": "R#1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "7670fe92"
+      },
+      {
+        "label": "R#2",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "7670fe92"
+      },
+      {
+        "label": "R#3",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "7670fe92"
+      },
+      {
+        "label": "R#4",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "7670fe92"
+      },
+      {
+        "label": "R#5",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "7670fe92"
+      }
+    ]
+  },
+  {
+    "case": "3.7-C",
+    "round": 2,
+    "summary": {
+      "created": 1,
+      "replay": 4
+    },
+    "responses": [
+      {
+        "label": "R#1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "50e1ffb9"
+      },
+      {
+        "label": "R#2",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "50e1ffb9"
+      },
+      {
+        "label": "R#3",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "50e1ffb9"
+      },
+      {
+        "label": "R#4",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "50e1ffb9"
+      },
+      {
+        "label": "R#5",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "50e1ffb9"
+      }
+    ]
+  },
+  {
+    "case": "3.7-C",
+    "round": 3,
+    "summary": {
+      "created": 1,
+      "replay": 4
+    },
+    "responses": [
+      {
+        "label": "R#1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "1a9a8a14"
+      },
+      {
+        "label": "R#2",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "1a9a8a14"
+      },
+      {
+        "label": "R#3",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "1a9a8a14"
+      },
+      {
+        "label": "R#4",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "1a9a8a14"
+      },
+      {
+        "label": "R#5",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "1a9a8a14"
+      }
+    ]
+  },
+  {
+    "case": "3.7-D",
+    "round": 1,
+    "summary": {
+      "created": 1,
+      "replay": 1,
+      "conflict:IDEMPOTENCY_CONFLICT": 1
+    },
+    "responses": [
+      {
+        "label": "K/C002#1",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "c0bb521b"
+      },
+      {
+        "label": "K/C002#2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "c0bb521b"
+      },
+      {
+        "label": "K/C003",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "conflict:IDEMPOTENCY_CONFLICT",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      }
+    ]
+  },
+  {
+    "case": "3.7-D",
+    "round": 2,
+    "summary": {
+      "created": 1,
+      "replay": 1,
+      "conflict:IDEMPOTENCY_CONFLICT": 1
+    },
+    "responses": [
+      {
+        "label": "K/C002#1",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "d9c5ad16"
+      },
+      {
+        "label": "K/C002#2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "d9c5ad16"
+      },
+      {
+        "label": "K/C003",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "conflict:IDEMPOTENCY_CONFLICT",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      }
+    ]
+  },
+  {
+    "case": "3.7-D",
+    "round": 3,
+    "summary": {
+      "created": 1,
+      "replay": 1,
+      "conflict:IDEMPOTENCY_CONFLICT": 1
+    },
+    "responses": [
+      {
+        "label": "K/C002#1",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "6d964d06"
+      },
+      {
+        "label": "K/C002#2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "6d964d06"
+      },
+      {
+        "label": "K/C003",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "conflict:IDEMPOTENCY_CONFLICT",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      }
+    ]
+  },
+  {
+    "case": "3.7-E",
+    "round": 1,
+    "summary": {
+      "created": 15,
+      "conflict:ACTIVE_TICKET_EXISTS": 2,
+      "replay": 2,
+      "conflict:IDEMPOTENCY_CONFLICT": 1
+    },
+    "responses": [
+      {
+        "label": "A1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "created",
+        "status": 201,
+        "number": 13,
+        "ticketId": "a6563d4c"
+      },
+      {
+        "label": "A2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "created",
+        "status": 201,
+        "number": 7,
+        "ticketId": "6240bb4d"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "07aa9726"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "created",
+        "status": 201,
+        "number": 10,
+        "ticketId": "a439354c"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "created",
+        "status": 201,
+        "number": 15,
+        "ticketId": "d6d3cd2d"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "0eb0eeca"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "created",
+        "status": 201,
+        "number": 6,
+        "ticketId": "772ba081"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "created",
+        "status": 201,
+        "number": 14,
+        "ticketId": "7b31f095"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "created",
+        "status": 201,
+        "number": 11,
+        "ticketId": "ac9d2bee"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "created",
+        "status": 201,
+        "number": 9,
+        "ticketId": "1e55f798"
+      },
+      {
+        "label": "B5",
+        "who": "rep_b",
+        "patient": "D005",
+        "outcome": "created",
+        "status": 201,
+        "number": 8,
+        "ticketId": "6838e81b"
+      },
+      {
+        "label": "S1/rep_a",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "000ad232"
+      },
+      {
+        "label": "S1/rep_b",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "created",
+        "status": 201,
+        "number": 3,
+        "ticketId": "000ad232"
+      },
+      {
+        "label": "S2/rep_a",
+        "who": "rep_a",
+        "patient": "S002",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "b3832aae"
+      },
+      {
+        "label": "S2/rep_b",
+        "who": "rep_b",
+        "patient": "S002",
+        "outcome": "created",
+        "status": 201,
+        "number": 12,
+        "ticketId": "b3832aae"
+      },
+      {
+        "label": "DUP#1",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "created",
+        "status": 201,
+        "number": 2,
+        "ticketId": "5b31dd2e"
+      },
+      {
+        "label": "DUP#2",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 2,
+        "ticketId": "5b31dd2e"
+      },
+      {
+        "label": "DUP#3",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 2,
+        "ticketId": "5b31dd2e"
+      },
+      {
+        "label": "KX/C007",
+        "who": "rep_a",
+        "patient": "C007",
+        "outcome": "conflict:IDEMPOTENCY_CONFLICT",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      },
+      {
+        "label": "KX/C008",
+        "who": "rep_a",
+        "patient": "C008",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "980ae230"
+      }
+    ]
+  },
+  {
+    "case": "3.7-E/retry",
+    "round": 1,
+    "summary": {
+      "replay": 17,
+      "conflict:ACTIVE_TICKET_EXISTS": 2,
+      "conflict:IDEMPOTENCY_CONFLICT": 1
+    },
+    "responses": [
+      {
+        "label": "A1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 13,
+        "ticketId": "a6563d4c"
+      },
+      {
+        "label": "A2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 7,
+        "ticketId": "6240bb4d"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "07aa9726"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "replay",
+        "status": 200,
+        "number": 10,
+        "ticketId": "a439354c"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "replay",
+        "status": 200,
+        "number": 15,
+        "ticketId": "d6d3cd2d"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 5,
+        "ticketId": "0eb0eeca"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 6,
+        "ticketId": "772ba081"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 14,
+        "ticketId": "7b31f095"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "replay",
+        "status": 200,
+        "number": 11,
+        "ticketId": "ac9d2bee"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "replay",
+        "status": 200,
+        "number": 9,
+        "ticketId": "1e55f798"
+      },
+      {
+        "label": "B5",
+        "who": "rep_b",
+        "patient": "D005",
+        "outcome": "replay",
+        "status": 200,
+        "number": 8,
+        "ticketId": "6838e81b"
+      },
+      {
+        "label": "S1/rep_a",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "000ad232"
+      },
+      {
+        "label": "S1/rep_b",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 3,
+        "ticketId": "000ad232"
+      },
+      {
+        "label": "S2/rep_a",
+        "who": "rep_a",
+        "patient": "S002",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "b3832aae"
+      },
+      {
+        "label": "S2/rep_b",
+        "who": "rep_b",
+        "patient": "S002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 12,
+        "ticketId": "b3832aae"
+      },
+      {
+        "label": "DUP#1",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 2,
+        "ticketId": "5b31dd2e"
+      },
+      {
+        "label": "DUP#2",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 2,
+        "ticketId": "5b31dd2e"
+      },
+      {
+        "label": "DUP#3",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 2,
+        "ticketId": "5b31dd2e"
+      },
+      {
+        "label": "KX/C007",
+        "who": "rep_a",
+        "patient": "C007",
+        "outcome": "conflict:IDEMPOTENCY_CONFLICT",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      },
+      {
+        "label": "KX/C008",
+        "who": "rep_a",
+        "patient": "C008",
+        "outcome": "replay",
+        "status": 200,
+        "number": 4,
+        "ticketId": "980ae230"
+      }
+    ]
+  },
+  {
+    "case": "3.7-E",
+    "round": 2,
+    "summary": {
+      "created": 15,
+      "conflict:ACTIVE_TICKET_EXISTS": 2,
+      "replay": 2,
+      "conflict:IDEMPOTENCY_CONFLICT": 1
+    },
+    "responses": [
+      {
+        "label": "A1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "dc5def9b"
+      },
+      {
+        "label": "A2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "created",
+        "status": 201,
+        "number": 3,
+        "ticketId": "7a660dee"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "created",
+        "status": 201,
+        "number": 2,
+        "ticketId": "4859b5c8"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "5196196f"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "created",
+        "status": 201,
+        "number": 7,
+        "ticketId": "ef02ea3a"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "created",
+        "status": 201,
+        "number": 10,
+        "ticketId": "a1acacd8"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "created",
+        "status": 201,
+        "number": 8,
+        "ticketId": "8342a59b"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "created",
+        "status": 201,
+        "number": 15,
+        "ticketId": "305caa8c"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "0142762b"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "created",
+        "status": 201,
+        "number": 11,
+        "ticketId": "e4a68877"
+      },
+      {
+        "label": "B5",
+        "who": "rep_b",
+        "patient": "D005",
+        "outcome": "created",
+        "status": 201,
+        "number": 6,
+        "ticketId": "647883d9"
+      },
+      {
+        "label": "S1/rep_a",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "created",
+        "status": 201,
+        "number": 9,
+        "ticketId": "58896b38"
+      },
+      {
+        "label": "S1/rep_b",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "58896b38"
+      },
+      {
+        "label": "S2/rep_a",
+        "who": "rep_a",
+        "patient": "S002",
+        "outcome": "created",
+        "status": 201,
+        "number": 13,
+        "ticketId": "684af162"
+      },
+      {
+        "label": "S2/rep_b",
+        "who": "rep_b",
+        "patient": "S002",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "684af162"
+      },
+      {
+        "label": "DUP#1",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 14,
+        "ticketId": "b7223e3d"
+      },
+      {
+        "label": "DUP#2",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 14,
+        "ticketId": "b7223e3d"
+      },
+      {
+        "label": "DUP#3",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "created",
+        "status": 201,
+        "number": 14,
+        "ticketId": "b7223e3d"
+      },
+      {
+        "label": "KX/C007",
+        "who": "rep_a",
+        "patient": "C007",
+        "outcome": "conflict:IDEMPOTENCY_CONFLICT",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      },
+      {
+        "label": "KX/C008",
+        "who": "rep_a",
+        "patient": "C008",
+        "outcome": "created",
+        "status": 201,
+        "number": 12,
+        "ticketId": "e118aa4d"
+      }
+    ]
+  },
+  {
+    "case": "3.7-E/retry",
+    "round": 2,
+    "summary": {
+      "replay": 17,
+      "conflict:ACTIVE_TICKET_EXISTS": 2,
+      "conflict:IDEMPOTENCY_CONFLICT": 1
+    },
+    "responses": [
+      {
+        "label": "A1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "dc5def9b"
+      },
+      {
+        "label": "A2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 3,
+        "ticketId": "7a660dee"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "replay",
+        "status": 200,
+        "number": 2,
+        "ticketId": "4859b5c8"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "replay",
+        "status": 200,
+        "number": 4,
+        "ticketId": "5196196f"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "replay",
+        "status": 200,
+        "number": 7,
+        "ticketId": "ef02ea3a"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 10,
+        "ticketId": "a1acacd8"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 8,
+        "ticketId": "8342a59b"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 15,
+        "ticketId": "305caa8c"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "replay",
+        "status": 200,
+        "number": 5,
+        "ticketId": "0142762b"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "replay",
+        "status": 200,
+        "number": 11,
+        "ticketId": "e4a68877"
+      },
+      {
+        "label": "B5",
+        "who": "rep_b",
+        "patient": "D005",
+        "outcome": "replay",
+        "status": 200,
+        "number": 6,
+        "ticketId": "647883d9"
+      },
+      {
+        "label": "S1/rep_a",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 9,
+        "ticketId": "58896b38"
+      },
+      {
+        "label": "S1/rep_b",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "58896b38"
+      },
+      {
+        "label": "S2/rep_a",
+        "who": "rep_a",
+        "patient": "S002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 13,
+        "ticketId": "684af162"
+      },
+      {
+        "label": "S2/rep_b",
+        "who": "rep_b",
+        "patient": "S002",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "684af162"
+      },
+      {
+        "label": "DUP#1",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 14,
+        "ticketId": "b7223e3d"
+      },
+      {
+        "label": "DUP#2",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 14,
+        "ticketId": "b7223e3d"
+      },
+      {
+        "label": "DUP#3",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 14,
+        "ticketId": "b7223e3d"
+      },
+      {
+        "label": "KX/C007",
+        "who": "rep_a",
+        "patient": "C007",
+        "outcome": "conflict:IDEMPOTENCY_CONFLICT",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      },
+      {
+        "label": "KX/C008",
+        "who": "rep_a",
+        "patient": "C008",
+        "outcome": "replay",
+        "status": 200,
+        "number": 12,
+        "ticketId": "e118aa4d"
+      }
+    ]
+  },
+  {
+    "case": "3.7-E",
+    "round": 3,
+    "summary": {
+      "created": 15,
+      "conflict:ACTIVE_TICKET_EXISTS": 2,
+      "replay": 2,
+      "conflict:IDEMPOTENCY_CONFLICT": 1
+    },
+    "responses": [
+      {
+        "label": "A1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "created",
+        "status": 201,
+        "number": 1,
+        "ticketId": "3a160fa2"
+      },
+      {
+        "label": "A2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "created",
+        "status": 201,
+        "number": 11,
+        "ticketId": "95a24fab"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "created",
+        "status": 201,
+        "number": 3,
+        "ticketId": "59a2cbb2"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "957ac058"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "created",
+        "status": 201,
+        "number": 6,
+        "ticketId": "855e5a0c"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "441d3da4"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "created",
+        "status": 201,
+        "number": 10,
+        "ticketId": "40cb1d1a"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "created",
+        "status": 201,
+        "number": 2,
+        "ticketId": "3745d12e"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "created",
+        "status": 201,
+        "number": 12,
+        "ticketId": "ff8cfc96"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "created",
+        "status": 201,
+        "number": 14,
+        "ticketId": "365435dd"
+      },
+      {
+        "label": "B5",
+        "who": "rep_b",
+        "patient": "D005",
+        "outcome": "created",
+        "status": 201,
+        "number": 15,
+        "ticketId": "d96b948f"
+      },
+      {
+        "label": "S1/rep_a",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "5d53e726"
+      },
+      {
+        "label": "S1/rep_b",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "created",
+        "status": 201,
+        "number": 7,
+        "ticketId": "5d53e726"
+      },
+      {
+        "label": "S2/rep_a",
+        "who": "rep_a",
+        "patient": "S002",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "4aec10d6"
+      },
+      {
+        "label": "S2/rep_b",
+        "who": "rep_b",
+        "patient": "S002",
+        "outcome": "created",
+        "status": 201,
+        "number": 8,
+        "ticketId": "4aec10d6"
+      },
+      {
+        "label": "DUP#1",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 9,
+        "ticketId": "69e29cd3"
+      },
+      {
+        "label": "DUP#2",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "created",
+        "status": 201,
+        "number": 9,
+        "ticketId": "69e29cd3"
+      },
+      {
+        "label": "DUP#3",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 9,
+        "ticketId": "69e29cd3"
+      },
+      {
+        "label": "KX/C007",
+        "who": "rep_a",
+        "patient": "C007",
+        "outcome": "created",
+        "status": 201,
+        "number": 13,
+        "ticketId": "b4b40bdb"
+      },
+      {
+        "label": "KX/C008",
+        "who": "rep_a",
+        "patient": "C008",
+        "outcome": "conflict:IDEMPOTENCY_CONFLICT",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      }
+    ]
+  },
+  {
+    "case": "3.7-E/retry",
+    "round": 3,
+    "summary": {
+      "replay": 17,
+      "conflict:ACTIVE_TICKET_EXISTS": 2,
+      "conflict:IDEMPOTENCY_CONFLICT": 1
+    },
+    "responses": [
+      {
+        "label": "A1",
+        "who": "rep_a",
+        "patient": "C001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 1,
+        "ticketId": "3a160fa2"
+      },
+      {
+        "label": "A2",
+        "who": "rep_a",
+        "patient": "C002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 11,
+        "ticketId": "95a24fab"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "replay",
+        "status": 200,
+        "number": 3,
+        "ticketId": "59a2cbb2"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "replay",
+        "status": 200,
+        "number": 4,
+        "ticketId": "957ac058"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "replay",
+        "status": 200,
+        "number": 6,
+        "ticketId": "855e5a0c"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 5,
+        "ticketId": "441d3da4"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 10,
+        "ticketId": "40cb1d1a"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 2,
+        "ticketId": "3745d12e"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "replay",
+        "status": 200,
+        "number": 12,
+        "ticketId": "ff8cfc96"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "replay",
+        "status": 200,
+        "number": 14,
+        "ticketId": "365435dd"
+      },
+      {
+        "label": "B5",
+        "who": "rep_b",
+        "patient": "D005",
+        "outcome": "replay",
+        "status": 200,
+        "number": 15,
+        "ticketId": "d96b948f"
+      },
+      {
+        "label": "S1/rep_a",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "5d53e726"
+      },
+      {
+        "label": "S1/rep_b",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "replay",
+        "status": 200,
+        "number": 7,
+        "ticketId": "5d53e726"
+      },
+      {
+        "label": "S2/rep_a",
+        "who": "rep_a",
+        "patient": "S002",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "4aec10d6"
+      },
+      {
+        "label": "S2/rep_b",
+        "who": "rep_b",
+        "patient": "S002",
+        "outcome": "replay",
+        "status": 200,
+        "number": 8,
+        "ticketId": "4aec10d6"
+      },
+      {
+        "label": "DUP#1",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 9,
+        "ticketId": "69e29cd3"
+      },
+      {
+        "label": "DUP#2",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 9,
+        "ticketId": "69e29cd3"
+      },
+      {
+        "label": "DUP#3",
+        "who": "rep_b",
+        "patient": "D006",
+        "outcome": "replay",
+        "status": 200,
+        "number": 9,
+        "ticketId": "69e29cd3"
+      },
+      {
+        "label": "KX/C007",
+        "who": "rep_a",
+        "patient": "C007",
+        "outcome": "replay",
+        "status": 200,
+        "number": 13,
+        "ticketId": "b4b40bdb"
+      },
+      {
+        "label": "KX/C008",
+        "who": "rep_a",
+        "patient": "C008",
+        "outcome": "conflict:IDEMPOTENCY_CONFLICT",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      }
+    ]
+  },
+  {
+    "case": "3.7-F",
+    "round": 1,
+    "summary": {
+      "ok": 1,
+      "conflict:COUNTER_BUSY": 1,
+      "conflict:INVALID_STATE": 1,
+      "conflict:ACTIVE_TICKET_EXISTS": 1,
+      "created": 8
+    },
+    "responses": [
+      {
+        "label": "CALL#1",
+        "who": "staff_01",
+        "patient": null,
+        "outcome": "ok",
+        "status": 200,
+        "number": 1,
+        "ticketId": "b2b4bd67"
+      },
+      {
+        "label": "CALL#2",
+        "who": "staff_01",
+        "patient": null,
+        "outcome": "conflict:COUNTER_BUSY",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      },
+      {
+        "label": "CANCEL S1 (rep_b)",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "conflict:INVALID_STATE",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      },
+      {
+        "label": "REISSUE S1",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "b2b4bd67"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "created",
+        "status": 201,
+        "number": 10,
+        "ticketId": "a803e25b"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "created",
+        "status": 201,
+        "number": 8,
+        "ticketId": "a8239e70"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "created",
+        "status": 201,
+        "number": 11,
+        "ticketId": "a5770e02"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "created",
+        "status": 201,
+        "number": 6,
+        "ticketId": "080f566e"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "e52a1ab8"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "created",
+        "status": 201,
+        "number": 7,
+        "ticketId": "13eb66ad"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "9193c006"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "created",
+        "status": 201,
+        "number": 9,
+        "ticketId": "6ef9368e"
+      }
+    ],
+    "order": "call took #1 → cancel and re-issue refused"
+  },
+  {
+    "case": "3.7-F",
+    "round": 2,
+    "summary": {
+      "ok": 2,
+      "conflict:COUNTER_BUSY": 1,
+      "created": 9
+    },
+    "responses": [
+      {
+        "label": "CALL#1",
+        "who": "staff_01",
+        "patient": null,
+        "outcome": "ok",
+        "status": 200,
+        "number": 2,
+        "ticketId": "0e904e75"
+      },
+      {
+        "label": "CALL#2",
+        "who": "staff_01",
+        "patient": null,
+        "outcome": "conflict:COUNTER_BUSY",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      },
+      {
+        "label": "CANCEL S1 (rep_b)",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "ok",
+        "status": 200,
+        "number": 1,
+        "ticketId": "c550fb4a"
+      },
+      {
+        "label": "REISSUE S1",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "90d0e575"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "created",
+        "status": 201,
+        "number": 12,
+        "ticketId": "fac3ae10"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "created",
+        "status": 201,
+        "number": 6,
+        "ticketId": "ff1b2af6"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "4d252f0c"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "created",
+        "status": 201,
+        "number": 11,
+        "ticketId": "69678199"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "created",
+        "status": 201,
+        "number": 8,
+        "ticketId": "2ed60f26"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "created",
+        "status": 201,
+        "number": 9,
+        "ticketId": "34bd72e1"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "created",
+        "status": 201,
+        "number": 7,
+        "ticketId": "258d28ac"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "created",
+        "status": 201,
+        "number": 10,
+        "ticketId": "a279c200"
+      }
+    ],
+    "order": "cancel → re-issue; call took #2"
+  },
+  {
+    "case": "3.7-F",
+    "round": 3,
+    "summary": {
+      "conflict:COUNTER_BUSY": 1,
+      "ok": 1,
+      "conflict:INVALID_STATE": 1,
+      "conflict:ACTIVE_TICKET_EXISTS": 1,
+      "created": 8
+    },
+    "responses": [
+      {
+        "label": "CALL#1",
+        "who": "staff_01",
+        "patient": null,
+        "outcome": "conflict:COUNTER_BUSY",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      },
+      {
+        "label": "CALL#2",
+        "who": "staff_01",
+        "patient": null,
+        "outcome": "ok",
+        "status": 200,
+        "number": 1,
+        "ticketId": "31a20ad8"
+      },
+      {
+        "label": "CANCEL S1 (rep_b)",
+        "who": "rep_b",
+        "patient": "S001",
+        "outcome": "conflict:INVALID_STATE",
+        "status": 409,
+        "number": null,
+        "ticketId": null
+      },
+      {
+        "label": "REISSUE S1",
+        "who": "rep_a",
+        "patient": "S001",
+        "outcome": "conflict:ACTIVE_TICKET_EXISTS",
+        "status": 409,
+        "number": null,
+        "ticketId": "31a20ad8"
+      },
+      {
+        "label": "A3",
+        "who": "rep_a",
+        "patient": "C003",
+        "outcome": "created",
+        "status": 201,
+        "number": 4,
+        "ticketId": "a9e835e1"
+      },
+      {
+        "label": "A4",
+        "who": "rep_a",
+        "patient": "C004",
+        "outcome": "created",
+        "status": 201,
+        "number": 5,
+        "ticketId": "c9924084"
+      },
+      {
+        "label": "A5",
+        "who": "rep_a",
+        "patient": "C005",
+        "outcome": "created",
+        "status": 201,
+        "number": 7,
+        "ticketId": "da1726ee"
+      },
+      {
+        "label": "A6",
+        "who": "rep_a",
+        "patient": "C006",
+        "outcome": "created",
+        "status": 201,
+        "number": 6,
+        "ticketId": "acd141a3"
+      },
+      {
+        "label": "B1",
+        "who": "rep_b",
+        "patient": "D001",
+        "outcome": "created",
+        "status": 201,
+        "number": 11,
+        "ticketId": "d879842e"
+      },
+      {
+        "label": "B2",
+        "who": "rep_b",
+        "patient": "D002",
+        "outcome": "created",
+        "status": 201,
+        "number": 8,
+        "ticketId": "9e2839ad"
+      },
+      {
+        "label": "B3",
+        "who": "rep_b",
+        "patient": "D003",
+        "outcome": "created",
+        "status": 201,
+        "number": 9,
+        "ticketId": "5099a8fd"
+      },
+      {
+        "label": "B4",
+        "who": "rep_b",
+        "patient": "D004",
+        "outcome": "created",
+        "status": 201,
+        "number": 10,
+        "ticketId": "cc750b87"
+      }
+    ],
+    "order": "call took #1 → cancel and re-issue refused"
+  }
+]
