@@ -100,6 +100,12 @@ Khi chốt Done, đối chiếu AC, bằng chứng trên main và phản hồi r
 
 ## Tài liệu kỹ thuật tham khảo
 
+Ghi nhận 07/12/2026: An áp dụng ngoại lệ phần leader đã chỉ đạo, tự kiểm tra/
+nghiệm thu qua Issue và commit, không mở PR; không ghi thành approval của Trực.
+Kết quả phiên hiện hành: API/DB 35/35, session E2E 7/7, session-queue E2E 4/4
+với T=60 thật. [Hồ sơ 2.1](../testing/cases/2-1.md),
+[2.2](../testing/cases/2-2.md), [tổng kết leader](../sprints/sprint-2.md).
+
 - [PostgreSQL: partial unique indexes](https://www.postgresql.org/docs/18/indexes-partial.html).
 - [node-postgres: parameterized queries](https://node-postgres.com/features/queries).
 - [Express: routing and Router](https://expressjs.com/en/guide/routing/).
