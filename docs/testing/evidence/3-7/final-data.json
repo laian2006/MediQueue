@@ -1,0 +1,401 @@
+[
+  {
+    "case": "3.7-A",
+    "round": 1,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 20,
+          "min_number": 1,
+          "max_number": 20,
+          "counter": 20
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-A",
+    "round": 2,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 20,
+          "min_number": 1,
+          "max_number": 20,
+          "counter": 20
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-A",
+    "round": 3,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 20,
+          "min_number": 1,
+          "max_number": 20,
+          "counter": 20
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-B",
+    "round": 1,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 5,
+          "min_number": 1,
+          "max_number": 5,
+          "counter": 5
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-B",
+    "round": 2,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 5,
+          "min_number": 1,
+          "max_number": 5,
+          "counter": 5
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-B",
+    "round": 3,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 5,
+          "min_number": 1,
+          "max_number": 5,
+          "counter": 5
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-C",
+    "round": 1,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 1,
+          "min_number": 1,
+          "max_number": 1,
+          "counter": 1
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-C",
+    "round": 2,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 1,
+          "min_number": 1,
+          "max_number": 1,
+          "counter": 1
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-C",
+    "round": 3,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 1,
+          "min_number": 1,
+          "max_number": 1,
+          "counter": 1
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-D",
+    "round": 1,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 1,
+          "min_number": 1,
+          "max_number": 1,
+          "counter": 1
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-D",
+    "round": 2,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 1,
+          "min_number": 1,
+          "max_number": 1,
+          "counter": 1
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-D",
+    "round": 3,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 1,
+          "min_number": 1,
+          "max_number": 1,
+          "counter": 1
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-E",
+    "round": 1,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 15,
+          "min_number": 1,
+          "max_number": 15,
+          "counter": 15
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-E/retry",
+    "round": 1,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 15,
+          "min_number": 1,
+          "max_number": 15,
+          "counter": 15
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-E",
+    "round": 2,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 15,
+          "min_number": 1,
+          "max_number": 15,
+          "counter": 15
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-E/retry",
+    "round": 2,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 15,
+          "min_number": 1,
+          "max_number": 15,
+          "counter": 15
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-E",
+    "round": 3,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 15,
+          "min_number": 1,
+          "max_number": 15,
+          "counter": 15
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-E/retry",
+    "round": 3,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 15,
+          "min_number": 1,
+          "max_number": 15,
+          "counter": 15
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-F",
+    "round": 1,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 11,
+          "min_number": 1,
+          "max_number": 11,
+          "counter": 11
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-F",
+    "round": 2,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 12,
+          "min_number": 1,
+          "max_number": 12,
+          "counter": 12
+        }
+      ]
+    }
+  },
+  {
+    "case": "3.7-F",
+    "round": 3,
+    "final": {
+      "duplicateNumbers": [],
+      "multipleActivePerPatient": [],
+      "duplicateRequestKeys": [],
+      "moreThanOneAtCounter": [],
+      "ticketsWithoutOneIssuedEvent": [],
+      "totals": [
+        {
+          "tickets": 11,
+          "min_number": 1,
+          "max_number": 11,
+          "counter": 11
+        }
+      ]
+    }
+  }
+]
