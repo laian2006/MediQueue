@@ -15,6 +15,14 @@
 
 ## Danh sách tên nhánh đã giao
 
+Ngoại lệ phần leader do An đã chỉ đạo, ghi nhận 07/12/2026: không mở PR cho
+phần An; tự kiểm tra/nghiệm thu bằng Issue, commit và kết quả trên main trước
+khi chốt. Không ghi thay Trực đã approve. Thành viên khác giữ vòng review/PR
+gốc. Task 3.1 dùng `task/3.1`, 3.2 dùng `task/3.2`; lỗi mới trên main vẫn
+dùng Issue lỗi thật và `bug/<số Issue>` theo quy định.
+
+Ngày 23/11/2026, An công bố nhánh `task/2.1` và `task/2.2` cho hồ sơ/bằng chứng bàn giao từng task, cùng `task/2.3-r5` cho thiết kế, điều phối và tổng hợp review. Cả ba nhánh lấy từ `main@d1e3210`. Mã chức năng 2.1/2.2 đã tích hợp trước đợt này. Theo chỉ đạo của An, review đợt này qua Issue #23/#24/#25 với commit cụ thể; không mở PR.
+
 ### Leader — Lại Quốc Bình An
 
 Sprint 1

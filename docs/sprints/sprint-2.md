@@ -1,42 +1,84 @@
-# Sprint 2 — Tiến độ và bàn giao của An
+# Sprint 2 — Tổng kết và bàn giao của leader
 
-Đối chiếu GitHub ngày 21/11/2026. Sprint 2 theo kế hoạch là tuần 12–13, từ 16–29/11. Phân công, 20 giờ/người/sprint và các phụ thuộc giữ theo [Sprint Plan EN](../planning/MediQueue_Group11_Sprint_Plan.xlsx) và [WBS](../planning/task-map.md). Giờ thực tế và biên bản họp được bổ sung khi có xác nhận thực tế.
+Lại Quốc Bình An, cập nhật 07/12/2026 trên nền main@df5ccdb.
+Sprint 2: tuần 12–13, 16–29/11; giữ nguyên hạn gốc và 20 giờ dự kiến/người
+trong [Sprint Plan EN](../planning/MediQueue_Group11_Sprint_Plan.xlsx).
+Đây là hồ sơ hoàn thiện muộn, không dời hạn cũ sang Sprint 3.
 
-## Kết quả đã có
+## Phần An đã bàn giao
 
-- Sprint 1 đã ghép đăng nhập, danh sách hồ sơ, lấy/xem số và gọi số thật trên PostgreSQL. API 1.10/1.11 vào main qua [#13](https://github.com/laian2006/MediQueue/pull/13), UI 1.17 qua [#18](https://github.com/laian2006/MediQueue/pull/18).
-- Bảng công khai 1.20 đã ghép qua [#9](https://github.com/laian2006/MediQueue/pull/9) tại `56a946a` ngày 19/11. An chạy độc lập luồng lấy hai số từ `/patient`, gọi ở `/staff` rồi đối chiếu `/board` ẩn danh. Số đang gọi và hàng chờ khớp nhau. Luồng kỹ thuật chính Sprint 1 đã tích hợp, hồ sơ demo/retro và giờ thực tế tiếp tục ghi nhận theo hoạt động thật.
-- API hủy WAITING 2.13 đã ghép qua [#15](https://github.com/laian2006/MediQueue/pull/15).
-- Đức Anh 2.7 đã được Hưng approve và An kiểm tra bản ghép với `main@5d5940e`, backend 209/209 trên PostgreSQL 18. [#19](https://github.com/laian2006/MediQueue/pull/19) đã merge tại `f402cea`. Góp ý fixture router của Hưng được An sửa trong `1aa15b5`.
-- Hưng 2.4 đã ghép qua [#20](https://github.com/laian2006/MediQueue/pull/20) tại `021e80b`. Middleware chặn sai vai trò trước handler; kiểm tra PatientAccess tiếp tục nằm ở service. An chốt giữ 404 cho phiếu không tồn tại và 403 cho hồ sơ ngoài quyền theo hợp đồng v1.0.
-- Hoàng Anh 2.10 đã ghép qua [#21](https://github.com/laian2006/MediQueue/pull/21) tại `40d4c50`, backend 276/276. Ghi vắng 2.11 đã ghép qua [#22](https://github.com/laian2006/MediQueue/pull/22) tại `95b4d52`, backend 301/301. An review, chạy lại trên PostgreSQL 18.6 và dùng merge commit để giữ quan hệ phụ thuộc #21 → #22. Các trường trống trong mô tả PR và báo cáo đã được bổ sung bằng kết quả An thực sự chạy.
+- **2.1 — #23, hạn 18/11:** stop/close giữ khóa phiên trong transaction;
+  STOPPED chặn cấp mới, còn WAITING/CALLED/REGISTERING không đóng.
+  Kiểm tra API/DB phiên ngày 07/12: **35/35 đạt**. [Ca thử/log](../testing/cases/2-1.md).
+- **2.2 — #24, hạn 25/11:** SessionPanel tích hợp quầy đầy đủ. Kiểm tra phiên
+  **7/7**, phiên với tiếp nhận/ghi vắng/hủy **4/4**, chờ T=60 thật; không sửa
+  trạng thái/thời gian bằng SQL trong hai bộ E2E. [Ca thử/log](../testing/cases/2-2.md).
+- **2.3 — #25, hạn 27/11:** cập nhật yêu cầu/mô đun/kiến trúc, review và ghép
+  đầu ra, đối chiếu phụ thuộc và tổng kết dưới đây. FF 2.1/2.2/2.4/2.5 đã có
+  đầu ra kỹ thuật trên main; logout liên tab 2.5 được nghiệm thu qua #37.
+  [Hồ sơ 2.3](../testing/cases/2-3.md).
 
-## Phần việc của An
+Theo chỉ đạo An đã có, phần leader không mở PR: giữ nhánh WBS, tự kiểm tra/
+nghiệm thu và ghi commit/bằng chứng trước khi ghép main. Reviewer gốc là
+Trực; chưa có phản hồi thì không ghi Trực đã approve. Quy trình thành viên
+khác không thay đổi.
 
-- **2.1** Mã `b024364` bổ sung stop/close, khóa QueueSession và kiểm tra các phiếu hoạt động trong cùng giao dịch. STOPPED tiếp tục gọi/hủy phiếu cũ. Gửi lặp stop/close hợp lệ giữ nguyên audit. [AC](../requirements/sessions.md), [kiểm thử](../testing/cases/2-1.md)
-- **2.2** Mã `c4f4411` bổ sung nút ngừng/đóng, khóa thao tác đang gửi, đối chiếu trạng thái sau lỗi và đồng bộ cửa sổ từ polling của StaffPage. Ngày 21/11, An bổ sung test `63bcda2` và kiểm tra FF với API 2.10/2.11 thật, gồm chờ thực tế T=60 giây, xử lý hết phiếu rồi đóng/mở phiên mới. Bộ tích hợp đạt 4/4. Trung tiếp tục kiểm tra toàn màn hình khi có nút 2.16/2.17. [Kiểm thử](../testing/cases/2-2.md)
-- **2.3** Cập nhật mô đun phiên, AC, OpenAPI, README, kết quả kiểm tra và bàn giao phụ thuộc. Đã review/merge #19, #9, #20, #21 và #22; bổ sung kiểm tra test khởi tạo router, giới hạn số tệp test DB đồng thời và nghiệm thu phiên với API tiếp nhận/ghi vắng. Review chéo của Trực, demo/retro và giờ thực tế được ghi khi thực hiện. Phần quyền 2.5 còn chờ Hưng bàn giao.
+## Review kỹ thuật đã thực hiện
 
-Kết quả trên bản mã tổng hợp `1aa15b5` gồm backend 216/216, frontend 9/9, E2E phiên 7/7, quầy 12/12, người bệnh 5/5; build đạt. Các bài thử không có ca bị bỏ qua. Đây là kết quả kiểm tra kỹ thuật; không thay thế bằng chứng demo/retro hoặc đo tải Sprint 3.
+- Phiếu/idempotency/quyền: #19, #20, #26; server/logout #28.
+- Queue #21/#22; hủy WAITING #15; quầy #34/#36; sửa diễn giải tranh chấp #35.
+- Người bệnh #16 và hồ sơ/review quầy của Đạt #38 merge ngày 03/12.
+- Logout liên tab #37 và hồ sơ quầy #39 merge ngày 07/12, xử lý phần Sprint 2
+  còn tồn. Auth E2E trên main đạt 8/8; lỗi tab cũ giữ P002 đã được sửa.
+- [25/11](../testing/reviews/2026-11-25-concurrency.md),
+  [logout 27/11](../testing/reviews/2026-11-27-auth-logout.md),
+  [quầy 27/11](../testing/reviews/2026-11-27-staff-controls.md),
+  [tích hợp 30/11](../testing/reviews/2026-11-30-sprint2-review.md).
 
-Lần tích hợp ngày 19/11 có backend 248/248, frontend 13/13, E2E bảng công khai 1/1, quầy 12/12, phiên 7/7, người bệnh 5/5 và build đạt. [Báo cáo và log tích hợp](../testing/reviews/2026-11-19-integration.md).
+Main nền ngày 07/12 còn chứa đầu ra Sprint 3 #40–42: backend 332/332, quầy
+36/36 trên bản ghép; main sau merge qua auth 8/8 và staff-flow 14/14.
+Đây là các lượt kiểm tra khi duyệt Sprint 3, chỉ dẫn lại để nhận diện phiên bản;
+không tính thành lượt chạy hoặc giờ công mới của 2.3.
 
-Lần tích hợp ngày 21/11 có backend 301/301, frontend 13/13, build và năm bộ E2E đạt, lỗi 0 và bỏ qua 0. Bộ mới kiểm tra phiên với API hoàn tất/ghi vắng/hủy thật đạt 4/4. [Báo cáo và bằng chứng](../testing/reviews/2026-11-21-integration.md).
+## Tổng kết bằng văn bản của leader
 
-## Bàn giao theo người phụ trách
+Theo quyết định An ngày 07/12, không tổ chức buổi họp riêng để chốt phần việc
+này. Review/nghiệm thu dựa trên Issue, commit, test và nội dung dưới đây.
+Đây là tổng kết của leader, không phải biên bản đủ bảy người tham dự.
 
-- **Hưng** Đã có 1.4–1.6, review #19 và ghép 2.4 qua #20. Tiếp tục 2.5 về nhiều đại diện, đăng xuất và chuyển tài khoản. Handler 2.10/2.11 đã có và các ca phân quyền trong bộ test vẫn đạt.
-- **Đức Anh** 2.7 đã ghép. API stop của 2.1 sẵn để làm 2.8, kiểm tra cấp/ngừng đồng thời. Sửa trong router vẫn tương thích với `issue()` của caller cũ; router dùng `issueWithStatus()`.
-- **Hoàng Anh** 1.10/1.11 và API 2.10/2.11 đã ghép, An đã kiểm tra. Bàn giao hợp đồng cho Trung, tiếp tục tài liệu/review 2.12 và phối hợp chạy toàn màn hình quầy. Phiên STOPPED vẫn xử lý phiếu; mọi thao tác ghi khóa phiên trước phiếu.
-- **Đạt** 2.13 đã ghép. [#16](https://github.com/laian2006/MediQueue/pull/16) cho 2.14 vẫn Draft ở `b00bb25`. Cập nhật nhánh từ main có 2.7 và API phiên, nối hủy/polling thật, chạy lại E2E và báo rõ phần phụ thuộc 2.11.
-- **Trung** 1.17 đã ghép. API 2.10/2.11 đã lên main để nối trực tiếp 2.16/2.17, gồm gọi lại/bắt đầu/hoàn tất và ghi vắng. `SessionPanel` đã có open/stop/close; giữ `currentSession` và callback `onSessionChange` khi cập nhật StaffPage. An đã kiểm tra phần phiên qua API thật, Trung còn nghiệm thu các nút nghiệp vụ mới trên quầy.
-- **Trực** 1.20 đã ghép qua #9. Tiếp tục nhật ký/bảng đầy đủ 2.19, môi trường tích hợp 2.20 và tài liệu 2.21. Test backend qua `npm test` hiện giới hạn tối đa bốn tệp chạy song song; các ca cạnh tranh trong từng tệp vẫn chạy theo kịch bản đã viết.
+**Kết quả:** đã tích hợp đăng nhập → chọn hồ sơ → lấy/hủy số → gọi/gọi lại →
+bắt đầu/hoàn tất/ghi vắng → đóng/mở phiên. Quyền và trạng thái do API/DB quyết
+định; phiếu/sự kiện cùng giao dịch. Demo kỹ thuật được chứng minh bằng các
+luồng E2E đã chạy, không ghi thành buổi demo trước giảng viên.
 
-Các task nêu trên giữ nguyên chủ trì và lịch trong Excel. Chưa thấy PR chỉ phản ánh bằng chứng trên GitHub; thành viên có thể đang làm ở máy riêng.
+**Điều cần giữ:** hợp đồng API/dữ liệu chung; migration có thứ tự; kiểm tra bản
+ghép trước merge và main sau merge; phân biệt API, UI, mock và ca chưa chạy.
 
-## Trình tự nghiệm thu tiếp theo
+**Vấn đề:** bàn giao muộn làm phụ thuộc dồn lại; mô tả PR giữ thông tin cũ;
+fixture rơi xuống bảng public gây sai lệch API-14; thiếu ghi giờ và bằng chứng
+phối hợp. Kết luận dựa trên lịch sử GitHub/test, không gán lời cho thành viên.
 
-1. Dùng luồng `/patient` → `/staff` → `/board` đã ghép để thực hiện review/demo Sprint 1 và ghi kết quả thực tế.
-2. 2.8 dùng API stop thật; 2.14 dùng API hủy và requestId thật; Hưng bàn giao 2.5.
-3. Trung ghép 2.16/2.17 với API 2.10/2.11 đã có, chạy lại luồng đầy đủ qua các nút trên quầy. Phần FF 2.2 với API thật đã được An kiểm tra.
-4. Ghi kết quả review/demo, phản hồi, việc chuyển tiếp và giờ thực tế vào hồ sơ sprint trước khi đánh dấu Done toàn bộ.
+**Hành động:** giữ hạn gốc và ghi rõ phần tồn; chủ task bổ sung bằng chứng/giờ
+theo thực tế; tách DB app/backend test; review đúng SHA. Trực và Trung hoàn
+tất nghiệm thu tích hợp; An tiếp tục 3.1/3.2 rồi chốt 3.3.
+
+## Phần còn lại của cả nhóm
+
+- Trực đã bàn giao nhật ký/bảng ở #32, còn Trung review. #33 thiếu một thành
+  viên khác cài sạch và một lượt UI liên tục; test hiện có không thay cài sạch.
+- Hồ sơ 2.6/2.9/2.12/2.15/2.18/2.21 tiếp tục theo chủ trì và FF gốc.
+- Tổng kết riêng của An không xác nhận mọi người đã review, tham gia sự kiện
+  hoặc hoàn thành toàn bộ Sprint 2.
+
+## Giờ công và trạng thái
+
+Kế hoạch An: 2.1 = 6 giờ, 2.2 = 6 giờ, 2.3 = 8 giờ (2 tài liệu, 4 phối hợp/
+review, 2 sự kiện), tổng 20 giờ. **Giờ thực tế chưa được An cung cấp.**
+Không mặc định 20 giờ, không dùng thời gian công cụ làm giờ lao động, không
+tính lại hoạt động Sprint 3 vào Sprint 2.
+
+Mã/kiểm thử/tài liệu của An chốt bằng commit và cập nhật tại
+[#23](https://github.com/laian2006/MediQueue/issues/23),
+[#24](https://github.com/laian2006/MediQueue/issues/24),
+[#25](https://github.com/laian2006/MediQueue/issues/25).
+Giờ chưa xác nhận được giữ rõ là dữ liệu chưa có.

@@ -1,0 +1,25 @@
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 286.4s of this 286.6s build (100%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin externalize-deps resolveId (100%, 286.4s, 4 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+▶ 2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy
+  ✔ chuẩn bị: mở phiên, ba số, cửa sổ A gọi số 1 (5687.6213ms)
+  ✔ trước T: Ghi vắng bị khóa, hiện đếm ngược; API cũng từ chối NO_SHOW_TOO_EARLY (226.1271ms)
+  ✔ đủ T: nút mở; cửa sổ B gọi lại thì cửa sổ A cũ bấm Ghi vắng bị từ chối, T tính lại (10342.7789ms)
+  ✔ đủ T mới: ghi vắng thành công, quầy rảnh ở cả hai cửa sổ (10957.6235ms)
+  ✔ cửa sổ cũ bấm Hoàn tất sau khi cửa sổ khác đã hoàn tất: 409, không báo hoàn tất giả (6552.9409ms)
+  ✔ hai cửa sổ bấm cùng lúc Ghi vắng và Bắt đầu: đúng một thao tác được nhận, hai màn hình khớp máy chủ (10016.8172ms)
+  ✔ phiên STOPPED: đóng khi còn phiếu bị báo rõ, vẫn gọi và ghi vắng phiếu cũ, xử lý hết mới đóng được (11377.3082ms)
+  ✔ mất phản hồi khi ghi vắng: báo chưa có xác nhận, không báo ghi vắng (188.6308ms)
+  ✔ ghi vắng trong STOPPED rồi đóng phiên thành công (481.5387ms)
+  ✔ 360 px khi đang đếm ngược: không tràn ngang (1898.5391ms)
+✔ 2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy (68322.3894ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68864.0996
