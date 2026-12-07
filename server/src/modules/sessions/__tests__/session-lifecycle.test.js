@@ -11,7 +11,7 @@ const seeds = fileURLToPath(new URL('../../../../../database/seeds/', import.met
 const patientId = '10000000-0000-4000-8000-000000000001';
 const staffId = '00000000-0000-4000-8000-000000000001';
 
-test('2.1: session lifecycle with real authentication, locking and PostgreSQL', {
+test('2.1/3.1: session lifecycle with real authentication, locking and PostgreSQL', {
   skip: !process.env.TEST_DATABASE_URL,
 }, async (t) => {
   const { default: pg } = await import('pg');
@@ -139,13 +139,14 @@ test('2.1: session lifecycle with real authentication, locking and PostgreSQL', 
     code(await change(id, 'close'), 409, 'ACTIVE_TICKETS_REMAIN');
     assert.equal((await call('POST', '/queue/call-next', 'staff_01', { sessionId: id })).status, 200);
     code(await change(id, 'close'), 409, 'ACTIVE_TICKETS_REMAIN');
-    // Fixture only: real start/complete endpoints are owned by task 2.10.
-    await pool.query("UPDATE tickets SET status = 'REGISTERING' WHERE ticket_id = $1", [created.body.data.ticket.ticketId]);
+    const ticketId = created.body.data.ticket.ticketId;
+    assert.equal((await call('POST', `/queue/tickets/${ticketId}/start`)).status, 200);
     code(await change(id, 'close'), 409, 'ACTIVE_TICKETS_REMAIN');
     assert.equal((await row(id)).closed_at, null);
-    await pool.query("UPDATE tickets SET status = 'COMPLETED' WHERE ticket_id = $1", [created.body.data.ticket.ticketId]);
+    assert.equal((await call('POST', `/queue/tickets/${ticketId}/complete`)).status, 200);
     assert.equal((await change(id, 'close')).status, 200);
-    assert.equal(Number((await pool.query('SELECT count(*) FROM ticket_events WHERE ticket_id = $1', [created.body.data.ticket.ticketId])).rows[0].count), 2);
+    const events = (await pool.query('SELECT action FROM ticket_events WHERE ticket_id = $1 ORDER BY occurred_at, event_id', [ticketId])).rows;
+    assert.deepEqual(events.map(event => event.action), ['ISSUED', 'CALLED', 'STARTED', 'COMPLETED']);
   });
 
   await t.test('four stop/issue races keep a coherent counter and no issuance after STOPPED', async () => {
@@ -181,5 +182,101 @@ test('2.1: session lifecycle with real authentication, locking and PostgreSQL', 
     assert.deepEqual(results[0].body, results[1].body);
     assert.equal((await row(id)).status, 'CLOSED');
     assert.equal((await call('GET', '/sessions/current')).body.data, null);
+  });
+
+  await t.test('3.1 new session issues number 1 again while preserving the old ticket, events and session', async () => {
+    const oldId = await open();
+    const oldTicket = (await issue(oldId)).body.data.ticket;
+    assert.equal(oldTicket.number, 1);
+    await change(oldId, 'stop');
+    assert.equal((await call('POST', '/queue/call-next', 'staff_01', { sessionId: oldId })).status, 200);
+    for (const action of ['recall', 'start', 'complete']) {
+      assert.equal((await call('POST', `/queue/tickets/${oldTicket.ticketId}/${action}`)).status, 200);
+    }
+    assert.equal((await change(oldId, 'close')).status, 200);
+    const oldRow = await row(oldId);
+    const history = await call('GET', `/tickets/${oldTicket.ticketId}`, 'rep_a');
+    const oldEvents = (await pool.query('SELECT * FROM ticket_events WHERE ticket_id = $1 ORDER BY occurred_at, event_id', [oldTicket.ticketId])).rows;
+    assert.equal(history.body.data.ticket.status, 'COMPLETED');
+    assert.deepEqual(oldEvents.map(event => event.action), ['ISSUED', 'CALLED', 'RECALLED', 'STARTED', 'COMPLETED']);
+
+    const nextId = await open();
+    const next = await issue(nextId);
+    assert.equal(next.status, 201);
+    assert.equal(next.body.data.ticket.number, 1);
+    assert.notEqual(nextId, oldId);
+    assert.notEqual(next.body.data.ticket.ticketId, oldTicket.ticketId);
+    assert.deepEqual(await row(oldId), oldRow);
+    assert.deepEqual((await call('GET', `/tickets/${oldTicket.ticketId}`, 'rep_a')).body, history.body);
+    assert.deepEqual((await pool.query('SELECT * FROM ticket_events WHERE ticket_id = $1 ORDER BY occurred_at, event_id', [oldTicket.ticketId])).rows, oldEvents);
+    await cancel(next.body.data.ticket);
+    await change(nextId, 'stop');
+    await change(nextId, 'close');
+  });
+
+  await t.test('3.1 concurrent close/open admits at most one new session and retains the closed one', async () => {
+    for (let round = 0; round < 3; round += 1) {
+      const oldId = await open();
+      await change(oldId, 'stop');
+      const [closed, ...attempts] = await Promise.all([
+        change(oldId, 'close'), ...Array.from({ length: 20 }, () => call('POST', '/sessions')),
+      ]);
+      assert.equal(closed.status, 200);
+      assert.ok(attempts.every(result => [201, 409].includes(result.status)));
+      for (const conflict of attempts.filter(result => result.status === 409)) {
+        code(conflict, 409, 'SESSION_ALREADY_ACTIVE');
+      }
+      const winners = attempts.filter(result => result.status === 201);
+      assert.ok(winners.length <= 1, 'no assumption about whether close or opens win scheduling');
+      const nextId = winners.length ? winners[0].body.data.sessionId : await open();
+      assert.notEqual(nextId, oldId);
+      assert.equal((await row(oldId)).status, 'CLOSED');
+      assert.equal((await row(nextId)).last_issued_number, 0);
+      assert.equal((await pool.query("SELECT count(*)::int AS n FROM queue_sessions WHERE status IN ('OPEN','STOPPED')")).rows[0].n, 1);
+      assert.equal((await call('GET', '/sessions/current')).body.data.sessionId, nextId);
+      assert.deepEqual((await change(oldId, 'close')).body, closed.body, 'old close retries do not close the new session');
+      await change(nextId, 'stop');
+      await change(nextId, 'close');
+    }
+  });
+
+  await t.test('3.1 final completion racing close never closes over a REGISTERING ticket', async () => {
+    const id = await open();
+    const ticket = (await issue(id)).body.data.ticket;
+    await call('POST', '/queue/call-next', 'staff_01', { sessionId: id });
+    await call('POST', `/queue/tickets/${ticket.ticketId}/start`);
+    await change(id, 'stop');
+    const [closed, completed] = await Promise.all([
+      change(id, 'close'), call('POST', `/queue/tickets/${ticket.ticketId}/complete`),
+    ]);
+    assert.equal(completed.status, 200);
+    assert.ok([200, 409].includes(closed.status));
+    if (closed.status === 409) code(closed, 409, 'ACTIVE_TICKETS_REMAIN');
+    assert.equal((await change(id, 'close')).status, 200);
+    const final = await call('GET', `/tickets/${ticket.ticketId}`, 'rep_a');
+    assert.equal(final.body.data.ticket.status, 'COMPLETED');
+    assert.equal((await pool.query("SELECT count(*)::int AS n FROM ticket_events WHERE ticket_id = $1 AND action = 'COMPLETED'", [ticket.ticketId])).rows[0].n, 1);
+  });
+
+  await t.test('3.1 a failed stop/close update rolls back metadata and remains retryable', async () => {
+    const id = await open();
+    for (const action of ['stop', 'close']) {
+      const before = await row(id);
+      // Fault injection in this test schema only, after the UPDATE has executed.
+      await pool.query(`CREATE FUNCTION reject_session_change() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN RAISE EXCEPTION 'injected session update failure'; END $$`);
+      await pool.query('CREATE TRIGGER reject_session_change AFTER UPDATE ON queue_sessions FOR EACH ROW EXECUTE FUNCTION reject_session_change()');
+      try {
+        const failed = await change(id, action);
+        code(failed, 500, 'INTERNAL_ERROR');
+        assert.equal(JSON.stringify(failed.body).includes('injected session'), false);
+        assert.deepEqual(await row(id), before);
+      } finally {
+        await pool.query('DROP TRIGGER reject_session_change ON queue_sessions');
+        await pool.query('DROP FUNCTION reject_session_change()');
+      }
+      assert.equal((await change(id, action)).status, 200);
+    }
+    assert.equal((await row(id)).status, 'CLOSED');
   });
 });
