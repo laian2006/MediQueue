@@ -1,0 +1,13 @@
+10:31:37 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+▶ 3.2: stalled session requests recover without reloading the application
+  ✔ a stalled staff identity read releases the panel and can be retried (12779.4681ms)
+  ✔ a stalled stop has no fake success, reconciles with a fresh read, then permits a deliberate retry (11543.6017ms)
+✔ 3.2: stalled session requests recover without reloading the application (27480.1639ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27677.5098

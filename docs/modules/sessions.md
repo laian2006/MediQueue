@@ -98,6 +98,32 @@ Mã phiên hiện có trên `main@d1e3210`. Các điểm tích hợp đã đư�
 
 Khi chốt Done, đối chiếu AC, bằng chứng trên main và phản hồi review. Giờ thực tế do An ghi theo công việc đã thực hiện; 6 giờ ở kế hoạch là ước lượng.
 
+## Bàn giao Sprint 3 — 3.1 và 3.2, ngày 07/12/2026
+
+3.1 đã ghép tại `a1c93a6`, mã kiểm thử `69e341f`: test phiên 39/39,
+backend đầy đủ 336/336 và session UI 9/9. Đã dùng API start/complete thật
+thay SQL fixture, thêm đóng/mở đồng thời, phiếu cuối hoàn tất đua đóng,
+rollback cập nhật và dãy số mới không làm mất lịch sử cũ.
+[Hồ sơ 3.1](../testing/cases/3-1.md).
+
+3.2 sửa [lỗi #45](https://github.com/laian2006/MediQueue/issues/45) tại
+`ff02856`, ghép `c5a09d1`: SessionPanel giới hạn chờ mỗi thao tác ghi và
+lượt đọc đối chiếu riêng 10 giây bằng AbortSignal; tín hiệu rời màn hình
+vẫn hủy cả hai. Hết chờ ghi không có nghĩa máy chủ chưa commit: giữ thông
+báo chưa xác nhận, đọc lại bằng deadline mới, không tự POST lại. Hết chờ
+đọc mở lại nút tải lại. Không đổi API/schema/server/dependency hoặc giao
+diện props với StaffPage của Trung.
+
+Ca hồi quy mới `tests/e2e/session-recovery.spec.js` giữ request thật không
+trả lời: trước sửa hai ca thất bại, sau sửa 3/3 đạt; luồng cũ vẫn 9/9,
+client 31/31 và build đạt. [Hồ sơ/bằng chứng 3.2](../testing/cases/3-2.md),
+[hướng dẫn vận hành](../demo/session-guide.md).
+
+Trực 3.20 nhận cùng commit main cho nguồn/seed/tài liệu/test; chạy theo
+tests/README với DB thử riêng. Giữ T=60 cho hồi quy mặc định; không dùng
+thời gian chờ mạng của panel để thay T ghi vắng của queue. Chưa chứng minh
+thử tải hoặc mọi trình duyệt từ những ca này. Không có migration mới.
+
 ## Tài liệu kỹ thuật tham khảo
 
 Ghi nhận 07/12/2026: An áp dụng ngoại lệ phần leader đã chỉ đạo, tự kiểm tra/
