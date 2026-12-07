@@ -1,0 +1,38 @@
+▶ 3.2: stalled session requests recover without reloading the application
+  ✖ a stalled staff identity read releases the panel and can be retried (15645.5862ms)
+  ✖ a stalled stop has no fake success, reconciles with a fresh read, then permits a deliberate retry (15382.916ms)
+✖ 3.2: stalled session requests recover without reloading the application (32198.5606ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32381.2988
+
+✖ failing tests:
+
+test at ..\an-session-recovery.mjs:30:11
+✖ a stalled staff identity read releases the panel and can be retried (15645.5862ms)
+  locator.waitFor: Timeout 14000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('region', { name: 'Phiên đăng ký', exact: true }).getByText('Không tải được phiên hiện tại. Vui lòng thử lại.', { exact: true }) to be visible[22m
+  
+      at TestContext.<anonymous> (C:\Users\Admin\Documents\ChatGPT\Intro to SE\.build-agile\an-session-recovery.mjs:38:10)
+      at async TestContext.<anonymous> (C:\Users\Admin\Documents\ChatGPT\Intro to SE\.build-agile\an-session-recovery.mjs:30:3) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('region', { name: 'Phiên đăng ký', exact: true }).getByText('Không tải được phiên hiện tại. Vui lòng thử lại.', { exact: true }) to be visible" ]
+  }
+
+test at ..\an-session-recovery.mjs:50:11
+✖ a stalled stop has no fake success, reconciles with a fresh read, then permits a deliberate retry (15382.916ms)
+  locator.waitFor: Timeout 14000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('region', { name: 'Phiên đăng ký', exact: true }).getByText('Chưa nhận được xác nhận thao tác. Đã tải lại trạng thái phiên từ máy chủ.', { exact: true }) to be visible[22m
+  
+      at TestContext.<anonymous> (C:\Users\Admin\Documents\ChatGPT\Intro to SE\.build-agile\an-session-recovery.mjs:61:10)
+      at async TestContext.<anonymous> (C:\Users\Admin\Documents\ChatGPT\Intro to SE\.build-agile\an-session-recovery.mjs:50:3) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('region', { name: 'Phiên đăng ký', exact: true }).getByText('Chưa nhận được xác nhận thao tác. Đã tải lại trạng thái phiên từ máy chủ.', { exact: true }) to be visible" ]
+  }
