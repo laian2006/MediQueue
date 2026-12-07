@@ -7,7 +7,7 @@ import test from 'node:test';
 const baseURL = process.env.MEDIQUEUE_E2E_URL;
 const prefix = '/api/v1';
 
-test('2.2: session controls on the real staff screen', { timeout: 90_000 }, async t => {
+test('2.2/3.1: session controls and full UI round trip', { timeout: 150_000 }, async t => {
   assert.ok(baseURL, 'Set MEDIQUEUE_E2E_URL to an app with a fresh, seeded test database.');
   const require = createRequire(import.meta.url);
   const { chromium } = require('playwright');
@@ -130,5 +130,68 @@ test('2.2: session controls on the real staff screen', { timeout: 90_000 }, asyn
     }
     await panel(page).getByRole('button', { name: 'Đóng phiên', exact: true }).click();
     await panel(page).getByRole('button', { name: 'Mở phiên', exact: true }).waitFor();
+  });
+
+  const repPage = await rep.newPage();
+  repPage.setDefaultTimeout(10_000);
+  const profile = repPage.getByLabel('Hồ sơ người bệnh', { exact: true });
+  const sharedPatient = '10000000-0000-4000-8000-000000000001';
+  let completedTicket;
+  let completedSession;
+  const staffButton = name => page.getByRole('button', { name, exact: true });
+  await t.test('3.1 UI-only lifecycle: login, open, issue, stop, call, start, complete and close', async () => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    for (const [target, username, destination] of [[page, 'staff_01', 'staff'], [repPage, 'rep_a', 'patient']]) {
+      await target.goto('/login');
+      await target.getByLabel('Tên đăng nhập').fill(username);
+      await target.getByLabel('Mật khẩu').fill('Demo@12345');
+      await target.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+      await target.waitForURL(`**/${destination}`);
+    }
+    await panel(page).getByRole('button', { name: 'Mở phiên', exact: true }).click();
+    await panel(page).getByText('Đang nhận số', { exact: true }).waitFor();
+    completedSession = await current();
+    await profile.selectOption(sharedPatient);
+    await repPage.getByRole('button', { name: 'Lấy số đăng ký', exact: true }).click();
+    await repPage.getByLabel('Số thứ tự 1', { exact: true }).waitFor();
+    completedTicket = (await (await rep.request.get(`${prefix}/tickets/active`, {
+      params: { patientId: sharedPatient, sessionId: completedSession.sessionId },
+    })).json()).data.ticket;
+    await panel(page).getByRole('button', { name: 'Ngừng cấp số', exact: true }).click();
+    await panel(page).getByRole('button', { name: 'Đóng phiên', exact: true }).click();
+    await panel(page).getByText('Còn phiếu đang chờ hoặc tiếp nhận. Hãy xử lý hết trước khi đóng phiên.', { exact: true }).waitFor();
+    await staffButton('Gọi số tiếp theo').click();
+    await staffButton('Bắt đầu tiếp nhận').click();
+    await staffButton('Hoàn tất đăng ký').click();
+    await page.getByText('Máy chủ đã xác nhận hoàn tất đăng ký số 1. Quầy rảnh để gọi số tiếp theo.', { exact: true }).waitFor();
+    await panel(page).getByRole('button', { name: 'Đóng phiên', exact: true }).click();
+    await panel(page).getByRole('button', { name: 'Mở phiên', exact: true }).waitFor();
+    assert.equal(await current(), null);
+    assert.equal((await (await rep.request.get(`${prefix}/tickets/${completedTicket.ticketId}`)).json()).data.ticket.status, 'COMPLETED');
+  });
+
+  await t.test('3.1 next UI session issues number 1 with a different ID and preserves completed history', async () => {
+    await panel(page).getByRole('button', { name: 'Mở phiên', exact: true }).click();
+    await panel(page).getByText('Đang nhận số', { exact: true }).waitFor();
+    const next = await current();
+    assert.notEqual(next.sessionId, completedSession.sessionId);
+    assert.equal(next.lastIssuedNumber, 0);
+    const issuedAgain = repPage.waitForResponse(response => response.request().method() === 'POST'
+      && response.url().endsWith(`${prefix}/tickets`));
+    await repPage.getByRole('button', { name: 'Lấy số đăng ký', exact: true }).click();
+    assert.equal((await issuedAgain).status(), 201);
+    await repPage.getByLabel('Số thứ tự 1', { exact: true }).waitFor();
+    const active = (await (await rep.request.get(`${prefix}/tickets/active`, {
+      params: { patientId: sharedPatient, sessionId: next.sessionId },
+    })).json()).data.ticket;
+    assert.equal(active.number, 1);
+    assert.notEqual(active.ticketId, completedTicket.ticketId);
+    assert.equal((await (await rep.request.get(`${prefix}/tickets/${completedTicket.ticketId}`)).json()).data.ticket.status, 'COMPLETED');
+    await repPage.getByRole('button', { name: 'Hủy phiếu', exact: true }).click();
+    await repPage.getByText('Đã hủy', { exact: true }).waitFor();
+    await panel(page).getByRole('button', { name: 'Ngừng cấp số', exact: true }).click();
+    await panel(page).getByRole('button', { name: 'Đóng phiên', exact: true }).click();
+    await panel(page).getByRole('button', { name: 'Mở phiên', exact: true }).waitFor();
+    assert.equal(await current(), null);
   });
 });
