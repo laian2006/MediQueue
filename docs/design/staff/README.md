@@ -5,8 +5,10 @@ Chủ trì: Trần Quang Trung. Reviewer: Đặng Thành Đạt.
 Trạng thái: 1.16 (UI, mock), 1.17 (nối API 1.11, SessionPanel 1.2, PostgreSQL
 thật, PR #18) và 2.16 (gọi lại, bắt đầu, hoàn tất theo API 2.10, PR #34) đã
 merge. Task 2.17 thêm ghi vắng theo API 2.11, hiển thị thời gian T và xử lý xung
-đột hai cửa sổ; bằng chứng ở `docs/testing/cases/2-17.md`. 2.17 chờ review, An
-nghiệm thu và chạy lại trên `main` sau merge; chưa Done.
+đột hai cửa sổ; đã merge qua #36 tại `13e6f70`, An nghiệm thu kỹ thuật theo #31.
+Đạt kiểm tra sau merge ngày 03/12 trong `docs/testing/reviews/2-15-staff.md`.
+Giờ thực tế/sự kiện và FF của 2.18 vẫn chưa đủ để đóng hồ sơ toàn bộ.
+Xem `docs/modules/staff.md` và `docs/testing/cases/2-18.md` (cập nhật 05/12/2026).
 
 ## Luồng và wireframe
 
