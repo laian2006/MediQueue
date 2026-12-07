@@ -11,6 +11,25 @@ node --test tests/e2e/public-board-flow.spec.js
 
 Mỗi lần chạy E2E cần DB thử riêng vì ca thử mở phiên, cấp phiếu và gọi số thật.
 
+## Phiên và phục hồi yêu cầu treo — 3.1/3.2
+
+Chạy lần lượt `session-flow.spec.js`, `session-queue-flow.spec.js` và
+`session-recovery.spec.js`, mỗi bộ trên một DB app thử mới đã migrate/seed.
+Giữ API/client cùng checkout, Origin và proxy khớp địa chỉ UI. Bộ queue
+chờ T thật (mặc định 60 giây); bộ recovery giữ request ở trình duyệt và
+kiểm tra hết chờ đọc/ghi rồi thử lại, không sửa trạng thái DB.
+
+```powershell
+$env:MEDIQUEUE_E2E_URL = 'http://localhost:5173'
+node --test tests/e2e/session-recovery.spec.js
+```
+
+Recovery dùng Chromium của Playwright hoặc MEDIQUEUE_E2E_CHROMIUM như các
+bộ phiên hiện có. Nó không dùng chung một DB đã có phiên từ bộ trước.
+Kết quả: [3.1](../docs/testing/cases/3-1.md),
+[3.2](../docs/testing/cases/3-2.md). Không lấy ca cố ý tái hiện lỗi trước
+sửa làm kết quả đạt của bản cuối.
+
 ## Quầy trên hai trình duyệt — 3.16
 
 Ba bộ `staff-flow.spec.js`, `staff-lifecycle-flow.spec.js`, `staff-conflict.spec.js`

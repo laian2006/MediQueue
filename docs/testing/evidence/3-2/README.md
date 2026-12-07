@@ -12,6 +12,9 @@
 - `client-tests.txt`, `client-build.txt`: kiểm tra client và bản build.
 - `prerequisite-main-session-api.txt`: 39/39 trên main sau ghép 3.1, trước
   khi nhận nhánh bug/45; không nhận đó là test mới của bản sửa client.
+- `main-backend.txt`, `main-recovery.txt`, `main-queue-T60.txt`,
+  `main-session-flow.txt`: kiểm tra lại chính main sau sửa tại c5a09d1;
+  lần lượt 336/336, 3/3, 4/4 (chờ T=60 thật), 9/9, không fail/skip.
 
 Mỗi E2E dùng DB app thử mới; DB backend test tách riêng. Request bị giữ ở
 trình duyệt để mô phỏng không phản hồi; không chỉnh dữ liệu nghiệp vụ bằng SQL.
