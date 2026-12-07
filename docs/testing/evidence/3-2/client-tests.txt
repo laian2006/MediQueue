@@ -1,0 +1,43 @@
+(node:38076) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ each role goes to its own area; unknown role goes home (1.7277ms)
+✔ form validation asks for both fields; the password is not trimmed (0.9478ms)
+✔ error messages: wrong credentials, bad input, forbidden origin, network (0.9727ms)
+✔ only 401 counts as unauthenticated (0.3024ms)
+✔ WBS 2.5: logout succeeds when the server confirms (2.1423ms)
+✔ WBS 2.5: a 401 on logout means the session is already gone, so it counts as done (0.3474ms)
+✔ WBS 2.5: network, 5xx and 403 errors are NOT reported as logged out (1.1217ms)
+✔ WBS 2.5: authApi.logout posts to /auth/logout with no body and credentials (82.5008ms)
+(node:7748) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ WBS 2.5 r2: a login/logout in tab B invalidates tab A through the storage event (2.5729ms)
+✔ WBS 2.5 r2: the tab that announced does not invalidate itself (0.6962ms)
+✔ WBS 2.5 r2: a missed storage event is caught when the tab regains focus or becomes visible (0.4101ms)
+✔ WBS 2.5 r2: a tab opened before any announce still detects the first change (0.3677ms)
+✔ WBS 2.5 r2: unrelated storage keys, cleared values and unsubscribed tabs are ignored (0.6499ms)
+✔ WBS 2.5 r2: blocked or missing storage never throws (0.904ms)
+✔ WBS 2.5 r2: a successful login announces a session change, a failed login does not (1.0599ms)
+✔ board uses the public endpoint, preserves cancellation and validates successful responses (3.1604ms)
+✔ slow request never overlaps; next successful snapshot replaces old numbers (5.5759ms)
+✔ failure reports an error, retries and recovers without synthesizing data (3.1333ms)
+✔ cleanup aborts pending fetch and ignores late completion (1.5545ms)
+✔ 2.17 counts down T from the last call and reaches 0 exactly at T (1.5214ms)
+✔ 2.17 uses the server clock offset, not the browser clock (2.4002ms)
+✔ 2.17 recall restarts T because lastCalledAt moves (0.2818ms)
+✔ 2.17 no countdown without a CALLED ticket or server T (0.2954ms)
+✔ staff API uses the 1.11 endpoints through http.js with cookies (45.4682ms)
+✔ server rejections keep error.code for StaffPage (1.8228ms)
+✔ 2.16 ticket actions post to the 2.10 endpoints without body or query (1.3427ms)
+✔ 2.16 ticket action rejections keep error.code (1.4844ms)
+✔ 2.17 NO_SHOW_TOO_EARLY keeps details.remainingSeconds for the message (0.4706ms)
+✔ JSON, session credentials and AbortSignal are preserved (47.1583ms)
+✔ structured API failures and invalid JSON are errors, never success (4.1949ms)
+✔ network errors propagate and 204 has no body (0.6817ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 307.4878

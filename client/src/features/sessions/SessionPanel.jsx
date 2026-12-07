@@ -2,6 +2,8 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sessionApi } from './session.api.js';
 
+const REQUEST_TIMEOUT_MS = 10_000;
+
 function readError(error) {
   if (error?.status === 401) return 'Bạn cần đăng nhập bằng tài khoản nhân viên.';
   if (error?.status === 403) return 'Tài khoản này không có quyền quản lý phiên đăng ký.';
@@ -32,6 +34,11 @@ export default function SessionPanel({ onSessionChange, currentSession }) {
     if (request.current) return false;
     const controller = new AbortController();
     const { signal } = controller;
+    // A timed-out write may already be committed. Reconciliation needs its own
+    // fresh deadline; the lifetime controller still cancels both on unmount.
+    const requestOptions = () => ({
+      signal: AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
+    });
     request.current = controller;
     setPending(action);
     setNotice(null);
@@ -40,8 +47,8 @@ export default function SessionPanel({ onSessionChange, currentSession }) {
       if (action !== 'refresh') {
         try {
           const changed = action === 'open'
-            ? await sessionApi.open({ signal })
-            : await sessionApi[action](sessionId, { signal });
+            ? await sessionApi.open(requestOptions())
+            : await sessionApi[action](sessionId, requestOptions());
           if (signal.aborted) return false;
           setSession(changed.status === 'CLOSED' ? null : changed);
           setNotice({ message: actionMessages[action].success, success: true });
@@ -56,7 +63,7 @@ export default function SessionPanel({ onSessionChange, currentSession }) {
         setSession(undefined);
       }
 
-      const current = await sessionApi.getStaffCurrent({ signal });
+      const current = await sessionApi.getStaffCurrent(requestOptions());
       if (signal.aborted) return false;
       setSession(current);
       if (unconfirmed) {
