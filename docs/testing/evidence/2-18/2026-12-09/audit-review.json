@@ -1,0 +1,53 @@
+{
+  "source": "historical snapshots 3.16 at 8388e6e, rechecked 2026-12-09 against seed actors",
+  "tickets": 13,
+  "events": 37,
+  "actions": [
+    {
+      "action": "CALLED",
+      "actorUserId": "00000000-0000-4000-8000-000000000001",
+      "count": 8
+    },
+    {
+      "action": "CANCELLED",
+      "actorUserId": "00000000-0000-4000-8000-000000000002",
+      "count": 2
+    },
+    {
+      "action": "CANCELLED",
+      "actorUserId": "00000000-0000-4000-8000-000000000003",
+      "count": 1
+    },
+    {
+      "action": "COMPLETED",
+      "actorUserId": "00000000-0000-4000-8000-000000000001",
+      "count": 3
+    },
+    {
+      "action": "ISSUED",
+      "actorUserId": "00000000-0000-4000-8000-000000000002",
+      "count": 10
+    },
+    {
+      "action": "ISSUED",
+      "actorUserId": "00000000-0000-4000-8000-000000000003",
+      "count": 3
+    },
+    {
+      "action": "NO_SHOW",
+      "actorUserId": "00000000-0000-4000-8000-000000000001",
+      "count": 3
+    },
+    {
+      "action": "RECALLED",
+      "actorUserId": "00000000-0000-4000-8000-000000000001",
+      "count": 4
+    },
+    {
+      "action": "STARTED",
+      "actorUserId": "00000000-0000-4000-8000-000000000001",
+      "count": 3
+    }
+  ],
+  "eventChainsAndTimes": "PASS"
+}
