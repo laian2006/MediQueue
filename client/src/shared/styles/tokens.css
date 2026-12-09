@@ -1,0 +1,23 @@
+:root {
+  --mq-font: 'Segoe UI', Arial, sans-serif;
+  --mq-bg: #f4f7f8;
+  --mq-surface: #fff;
+  --mq-text: #152b35;
+  --mq-muted: #536873;
+  --mq-border: #dbe5e9;
+  --mq-control-border: #8499a4;
+  --mq-primary: #0f766e;
+  --mq-primary-hover: #115e59;
+  --mq-tint: #eaf5f2;
+  --mq-navy: #142f3d;
+  --mq-info: #1e40af;
+  --mq-info-bg: #eff6ff;
+  --mq-success: #166534;
+  --mq-success-bg: #ecfdf3;
+  --mq-warning: #92400e;
+  --mq-warning-bg: #fff7e6;
+  --mq-danger: #b42318;
+  --mq-danger-bg: #fef3f2;
+  --mq-radius: 16px;
+  --mq-control-radius: 10px;
+}
