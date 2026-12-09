@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sessionApi } from './session.api.js';
+import './sessions.css';
 
 const REQUEST_TIMEOUT_MS = 10_000;
 
@@ -105,33 +106,50 @@ export default function SessionPanel({ onSessionChange, currentSession }) {
   }
 
   return (
-    <section className="staff-session" aria-labelledby={headingId} aria-busy={Boolean(pending)}>
-      <h2 className="staff-label" id={headingId}>Phiên đăng ký</h2>
-      {pending === 'refresh' && <p role="status">Đang tải phiên…</p>}
-      {session === null && <strong>Chưa có phiên</strong>}
-      {session && <strong>{session.status === 'STOPPED' ? 'Đã ngừng cấp số mới' : 'Đang nhận số'}</strong>}
-      {session && <span className="staff-muted">Số đã cấp gần nhất: {session.lastIssuedNumber}</span>}
-      {session?.status === 'STOPPED' && <p>Tiếp tục gọi và xử lý phiếu cũ. Đóng phiên sau khi hết phiếu hoạt động.</p>}
-      {session === null && (
-        <button type="button" className="staff-button staff-button--secondary" disabled={Boolean(pending)} onClick={() => perform('open')}>
-          {pending === 'open' ? actionMessages.open.pending : 'Mở phiên'}
-        </button>
-      )}
-      {session?.status === 'OPEN' && (
-        <button type="button" className="staff-button staff-button--secondary" disabled={Boolean(pending)} onClick={() => perform('stop')}>
-          {pending === 'stop' ? actionMessages.stop.pending : 'Ngừng cấp số'}
-        </button>
-      )}
-      {session?.status === 'STOPPED' && (
-        <button type="button" className="staff-button staff-button--secondary" disabled={Boolean(pending)} onClick={() => perform('close')}>
-          {pending === 'close' ? actionMessages.close.pending : 'Đóng phiên'}
-        </button>
-      )}
-      <button type="button" className="staff-button staff-button--secondary" disabled={Boolean(pending)} onClick={() => perform('refresh')}>
-        Tải lại phiên
-      </button>
-      {notice && <p role={notice.success ? 'status' : 'alert'}>{notice.message}</p>}
-      {notice?.signIn && <Link to="/login">Đăng nhập</Link>}
+    <section className="session-panel mq-panel" aria-labelledby={headingId} aria-busy={Boolean(pending)}>
+      <div className="session-toolbar">
+        <div className="session-summary">
+          <h2 className="session-label" id={headingId}>Phiên đăng ký</h2>
+          <div className="session-state-row">
+            {pending === 'refresh' && <p className="session-loading" role="status">Đang tải phiên…</p>}
+            {session === null && <strong className="session-badge session-badge--neutral mq-badge">Chưa có phiên</strong>}
+            {session && <>
+              <strong className={`session-badge mq-badge session-badge--${session.status === 'STOPPED' ? 'warning' : 'success'}`}>
+                {session.status === 'STOPPED' ? 'Đã ngừng cấp số mới' : 'Đang nhận số'}
+              </strong>
+              <span className="session-issued">{session.lastIssuedNumber === 0 ? 'Chưa cấp số trong phiên' : <>
+                Số đã cấp gần nhất: <b>{String(session.lastIssuedNumber).padStart(3, '0')}</b>
+              </>}</span>
+            </>}
+            {session === undefined && !pending && <span className="session-unavailable">Chưa tải được phiên</span>}
+          </div>
+        </div>
+        <div className="session-actions" role="group" aria-label="Thao tác phiên đăng ký">
+          <button type="button" className="session-button session-button--secondary mq-button" disabled={Boolean(pending)} onClick={() => perform('refresh')}>
+            Tải lại phiên
+          </button>
+          {session === null && (
+            <button type="button" className="session-button session-button--primary mq-button" disabled={Boolean(pending)} onClick={() => perform('open')}>
+              {pending === 'open' ? actionMessages.open.pending : 'Mở phiên'}
+            </button>
+          )}
+          {session?.status === 'OPEN' && (
+            <button type="button" className="session-button session-button--warning mq-button" disabled={Boolean(pending)} onClick={() => perform('stop')}>
+              {pending === 'stop' ? actionMessages.stop.pending : 'Ngừng cấp số'}
+            </button>
+          )}
+          {session?.status === 'STOPPED' && (
+            <button type="button" className="session-button session-button--warning mq-button" disabled={Boolean(pending)} onClick={() => perform('close')}>
+              {pending === 'close' ? actionMessages.close.pending : 'Đóng phiên'}
+            </button>
+          )}
+        </div>
+      </div>
+      {session?.status === 'STOPPED' && <p className="session-help">Tiếp tục gọi và xử lý phiếu cũ. Đóng phiên sau khi hết phiếu hoạt động.</p>}
+      {notice && <div className={`session-feedback mq-notice session-feedback--${notice.success ? 'success' : 'warning'}`}>
+        <p role={notice.success ? 'status' : 'alert'}>{notice.message}</p>
+        {notice.signIn && <Link className="session-sign-in" to="/login">Đăng nhập</Link>}
+      </div>}
     </section>
   );
 }

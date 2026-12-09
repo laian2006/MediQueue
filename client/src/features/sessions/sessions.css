@@ -1,0 +1,49 @@
+/* SessionPanel owns its layout only. Shared tokens/primitives are coordinated by Trực.
+   Fallbacks match the issued design and keep this feature usable before that handoff. */
+.session-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--mq-border, #dbe5e9);
+  border-radius: var(--mq-radius, 16px);
+  background: var(--mq-surface, #fff);
+  color: var(--mq-text, #152b35);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.session-panel *, .session-panel *::before, .session-panel *::after { box-sizing: border-box; }
+.session-panel .session-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px 24px; }
+.session-panel .session-summary { min-width: 0; flex: 1 1 320px; }
+.session-panel .session-label { margin: 0 0 8px; color: var(--mq-muted, #536873); font-size: 12px; line-height: 1.5; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.session-panel .session-state-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-height: 30px; }
+.session-panel .session-badge { display: inline-flex; max-width: 100%; align-items: center; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.session-panel .session-badge--success { color: var(--mq-success, #166534); background: var(--mq-success-bg, #ecfdf3); }
+.session-panel .session-badge--warning { color: var(--mq-warning, #92400e); background: var(--mq-warning-bg, #fff7e6); }
+.session-panel .session-badge--neutral { color: var(--mq-muted, #536873); background: var(--mq-bg, #f4f7f8); }
+.session-panel .session-issued, .session-panel .session-loading, .session-panel .session-unavailable { color: var(--mq-muted, #536873); font-size: 14px; overflow-wrap: anywhere; }
+.session-panel .session-loading { margin: 0; }
+.session-panel .session-issued b { color: var(--mq-text, #152b35); font-weight: 650; font-variant-numeric: tabular-nums; }
+.session-panel .session-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; max-width: 100%; }
+.session-panel .session-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; margin: 0; padding: 11px 18px; border: 1px solid var(--mq-border, #dbe5e9); border-radius: 10px; background: var(--mq-surface, #fff); color: var(--mq-text, #152b35); font: inherit; font-size: 14px; font-weight: 650; line-height: 1.45; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+.session-panel .session-button--primary { border-color: var(--mq-primary, #0f766e); background: var(--mq-primary, #0f766e); color: #fff; }
+.session-panel .session-button--warning { border-color: #e9d0a9; color: var(--mq-warning, #92400e); }
+.session-panel .session-button--secondary:hover:not(:disabled) { background: var(--mq-bg, #f4f7f8); }
+.session-panel .session-button--primary:hover:not(:disabled) { border-color: var(--mq-primary-hover, #115e59); background: var(--mq-primary-hover, #115e59); }
+.session-panel .session-button--warning:hover:not(:disabled) { background: var(--mq-warning-bg, #fff7e6); }
+.session-panel .session-button:disabled { border-color: var(--mq-border, #dbe5e9); background: #edf1f3; color: #667883; cursor: not-allowed; }
+.session-panel .session-button:focus-visible, .session-panel .session-sign-in:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.session-panel .session-help { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--mq-border, #dbe5e9); color: var(--mq-muted, #536873); font-size: 14px; overflow-wrap: anywhere; }
+.session-panel .session-feedback { margin-top: 16px; padding: 12px 16px; border: 1px solid #e9d0a9; border-radius: 10px; background: var(--mq-warning-bg, #fff7e6); color: var(--mq-warning, #92400e); font-size: 14px; overflow-wrap: anywhere; }
+.session-panel .session-feedback p { margin: 0; }
+.session-panel .session-feedback--success { border-color: #b4dcc4; background: var(--mq-success-bg, #ecfdf3); color: var(--mq-success, #166534); }
+.session-panel .session-sign-in { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: inherit; font-weight: 650; text-underline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .session-panel { padding: 20px; }
+  .session-panel .session-summary { flex-basis: 100%; }
+  .session-panel .session-actions { width: 100%; }
+  .session-panel .session-button { flex: 1 1 144px; }
+}
