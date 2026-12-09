@@ -2,7 +2,7 @@
 
 Tiêu chuẩn triển khai thống nhất cho nhóm 11
 
-**Phiên bản:** 1.0, ban hành ngày 01/11/2026.
+**Phiên bản hiện hành:** 1.1, cập nhật UI ngày 09/12/2026 theo chỉ đạo của An. Giữ đường dẫn cũ để cả nhóm dùng một nguồn; không đọc số phiên bản từ tên tệp.
 
 **Trạng thái:** ÁP DỤNG TRIỂN KHAI. Các thành viên thực hiện theo thiết kế, hợp đồng API và phân công trong tài liệu này.
 
@@ -28,7 +28,7 @@ MediQueue mô phỏng việc lấy số và vận hành hàng chờ tại một 
 
 Giờ dự kiến giữ 20 giờ/người/sprint. Thiết kế chi tiết nằm trong phần phân tích/tài liệu đã được phân công; không tự cộng thêm giờ. Mốc bắt đầu tuần 10 dự kiến 02/11/2026 cần đối chiếu lịch môn.
 
-**Cách đọc:** Trang 2–6: kiến trúc, dữ liệu, trạng thái, quyền. Trang 7–9: API. Trang 10–12: ghép màn hình, giao dịch, kiểm thử và WBS. Trang 13: quy định triển khai và quản lý thay đổi.
+**Cách đọc:** Các phần kiến trúc, dữ liệu, quyền và API tiếp tục là căn cứ nghiệp vụ. Phần **Thiết kế UI thống nhất** dưới đây thay các quy định trình bày và wireframe trước 09/12/2026. Bản Word cùng thư mục là bản xuất của tài liệu này; Markdown là nguồn chuẩn. Không thay lịch sử kiểm thử đã lưu thành ảnh giao diện mới.
 
 ## Kiến trúc và trách nhiệm từng thành viên
 
@@ -48,7 +48,7 @@ Luồng yêu cầu đi từ React tới API; các mô đun backend cùng chạy 
 
 ## Mô hình dữ liệu và quyền đại diện
 
-Sơ đồ các quan hệ nghiệp vụ chính. Đường nối Ticket–TicketEvent và QueueSession–Ticket đều là một–nhiều; khóa ngoại chi tiết ở trang 4.
+Sơ đồ các quan hệ nghiệp vụ chính. Đường nối Ticket–TicketEvent và QueueSession–Ticket đều là một–nhiều; khóa ngoại chi tiết ở phần Trường dữ liệu.
 
 ### Định danh phải dùng nhất quán
 
@@ -246,6 +246,84 @@ Client đọc mỗi 3 giây ở các màn hình cần cập nhật; lượt gọ
 - Mất mạng: giữ thông tin cũ cùng cảnh báo/thời điểm cập nhật. Khi kết nối lại, tải trạng thái server; hủy/gọi xung đột phải tải lại, không tự sửa trạng thái để che lỗi.
 Các màn hình đặt đúng feature trong cấu trúc đã chốt. Không cần cài thêm framework hoặc tạo app riêng cho từng người; Trực khóa công cụ/phiên bản và cách chạy ở 1.19.
 
+## Thiết kế UI thống nhất
+
+### Quyết định có hiệu lực từ 09 tháng 12 năm 2026
+
+An giao chuẩn hóa UI trên tất cả các trang để sản phẩm thống nhất trước nghiệm thu. Đây là thay đổi trình bày được giao công khai, không phải làm lại các tính năng đã được nhận hoặc chuyển chủ nhiệm. Giữ API, schema, quyền, trạng thái, FIFO, requestId và thời gian T hiện hành. Không thêm chọn khoa/quầy, thanh toán, đặt lịch, tự đăng ký tài khoản, ước lượng phút chờ hoặc dashboard thống kê.
+
+Theo dõi giao việc và phản hồi tại [Issue UI #47](https://github.com/laian2006/MediQueue/issues/47). Các ảnh là những trạng thái minh họa độc lập, không phải cùng một lần chạy đồng bộ.
+
+Mẫu chuẩn: [mở mẫu HTML cục bộ](../design/ui-reference.html). Tải cả `ui-reference.html` và `ui-reference.css` cùng thư mục rồi mở HTML; chọn năm màn hình và bốn trạng thái bằng thanh điều khiển. Đây là mẫu trình bày với dữ liệu minh họa, không phải web thật, không phải bằng chứng API/E2E. Ảnh chuẩn nằm tại [thư mục previews](../design/previews/). Bộ SVG tại các đường dẫn wireframe cũ được ghi đè từ cùng mẫu này; không giữ hai bộ thiết kế hiện hành.
+
+![Mẫu người bệnh](../design/previews/patient-desktop.png)
+
+![Mẫu vận hành quầy](../design/previews/staff-desktop.png)
+
+### Màu chữ khoảng cách và thành phần chung
+
+- Phong cách: nền sáng, mảng trắng, xanh teal làm điểm nhấn, chữ tối; không dùng gradient, ảnh bệnh viện trang trí, biểu đồ không có dữ liệu hoặc một màu riêng cho từng feature. Không dùng biểu tượng chữ thập đỏ làm logo.
+- Font: `"Segoe UI", Arial, sans-serif`, hỗ trợ tiếng Việt, không tải font từ mạng. Nội dung 16 px, line-height 1.55; nhãn phụ 14 px, kicker 12 px. H1 36 px desktop/28 px mobile; H2 21/20 px. Số phiếu 96/80 px, board 160/120 px và 192 px từ 1400 px. Số dùng tabular-nums; `padStart(3, '0')` chỉ đổi cách hiển thị, không đổi number và không cắt số lớn hơn 999.
+- Tokens chung: `--mq-bg: #f4f7f8`, `--mq-surface: #ffffff`, `--mq-text: #152b35`, `--mq-muted: #536873`, `--mq-border: #dbe5e9`, `--mq-primary: #0f766e`, `--mq-primary-hover: #115e59`, `--mq-tint: #eaf5f2`, `--mq-navy: #123e46`.
+- Trạng thái: info chữ `#1e40af`/nền `#eff6ff`; success `#166534`/`#ecfdf3`; warning `#92400e`/`#fff7e6`; danger `#b42318`/`#fef3f2`. Luôn có nhãn chữ, không chỉ đổi màu. WAITING/Đang chờ và CALLED/Đang gọi dùng info; REGISTERING/Đang tiếp nhận dùng teal; COMPLETED/Đã hoàn tất dùng success; CANCELLED/Đã hủy dùng neutral; NO_SHOW/Đã ghi vắng dùng warning. OPEN/Đang nhận số dùng success, STOPPED/Đã ngừng cấp số dùng warning; không có phiên là neutral.
+- Spacing: 4/8/12/16/20/24/28/32/40/48/64 px. Container tối đa 1248 px kể cả padding 24 px hai bên, vùng nội dung 1200 px; mobile padding 16 px. Khoảng cách cột 24 px desktop/20 px mobile; panel padding 28/20 px, radius 16 px, border 1 px. Không cố định chiều cao card/nội dung khiến chữ bị cắt.
+- Input/select tối thiểu 48 px, chữ 16 px; nút tối thiểu 44 px, radius 10 px. Primary teal cho thao tác chính, secondary nền trắng/viền xám, destructive viền/chữ đỏ. Không gom hủy/ghi vắng/đóng phiên thành nút chính màu xanh. Có hover, focus-visible viền 3 px `#2563eb`, disabled và nhãn đang gửi. Disabled không giảm opacity toàn vùng làm chữ khó đọc.
+- Dưới 768 px: tất cả hai cột về một cột; 768–1023 px giữ hai cột nếu đủ chỗ, cho nút/toolbar xuống dòng. Kiểm tra 360/390/768/1024/1440 px, không tràn ngang. Thứ tự đọc/Tab khớp thứ tự trên màn hình; tôn trọng reduced motion. Văn bản thường đạt tương phản 4.5:1, thành phần/focus đạt 3:1; đo các cặp màu thực tế khi ghép.
+
+### Một header chung cho cả ứng dụng
+
+Trực chủ trì `client/src/app/App.jsx`, `app.css`, phần trang chủ trong `routes.jsx` và các tệp style/component dùng chung. Header chỉ xuất hiện một lần: logo chữ M và MediQueue bên trái, mô tả Đăng ký ngoại trú; liên kết Trang chủ/Bảng gọi số và đăng nhập hoặc LogoutButton theo ngữ cảnh. Không tạo API lấy user/health mới chỉ phục vụ header. Giữ logic đồng bộ phiên của App, key remount và cleanup khi chuyển tài khoản. Không cho header hoặc footer làm lộ tài khoản trên board.
+
+Đạt/Trung bỏ header thương hiệu trùng trong feature, giữ H1 và nhãn vai trò trong phần nội dung. Link bỏ qua nội dung phải chuyển về một skip-link của app, không mất khả năng truy cập bàn phím. Trực thống nhất một footer gọn; board dùng cùng thương hiệu nhưng ưu tiên không gian hiển thị số.
+
+Trực tạo `client/src/shared/styles/tokens.css` (biến) và `ui.css` (primitives `.mq-button`, `.mq-panel`, `.mq-badge`, `.mq-notice`, `.mq-container`), import đúng một lần từ `app/main.jsx`. Có thể tách AppHeader thành `shared/components/AppHeader.jsx`. Không cài framework/icon/font mới, không sửa package/lockfile cho đợt này. Mẫu CSS trong docs chỉ là chuẩn tham khảo, không import nguyên vào runtime vì có selector toàn cục.
+
+Feature giữ layout trong CSS riêng và dùng primitives/tokens chung; không tự reset body, đặt font/màu toàn trang, viết selector `button`, `h1`, `header` không scope, hoặc ghi đè class của feature khác. An tạo `sessions.css` và class `session-*` cho SessionPanel, bỏ phụ thuộc hình thức vào `staff-*` nhưng giữ props/callback hiện có. Trung không sửa SessionPanel thay An.
+
+### Đặc tả từng màn hình
+
+**Trang chủ — Trực:** hero trái với tiêu đề Lấy số dễ dàng Theo dõi rõ ràng, một CTA đăng nhập và link board; bên phải minh họa phiếu có nhãn rõ không phải phiếu thật. Dưới là hai lối vào cho người đại diện/nhân viên, đều qua cùng đăng nhập và role server. Kết nối loading/ready/error lấy từ health thực tế; không dùng chấm xanh cố định trong sản phẩm. `/patient-demo` chỉ để link phụ có nhãn dữ liệu mô phỏng, không làm CTA chính.
+
+**Đăng nhập — Hưng:** desktop hai vùng, trái giải thích ba bước ngắn, phải form 420–480 px; mobile một cột. Nhãn Tên đăng nhập/Mật khẩu luôn hiện, giữ autocomplete, submit Enter, khóa gửi lặp, lỗi cạnh form và điều hướng theo role. Không thêm nút chọn vai trò, quên mật khẩu/tạo tài khoản khi chưa có chức năng. LogoutButton dùng cùng kiểu nút phụ và giữ thông báo lỗi/đồng bộ liên tab.
+
+**Người bệnh — Đạt:** một H1 Phiếu đăng ký của bạn; cột trái hồ sơ khoảng 38%, cột phải phiếu 62%; mobile hồ sơ trước, phiếu sau. Luôn hiện mã/tên hồ sơ đang chọn. Phiếu có số nổi bật, nhãn trạng thái, hướng dẫn một câu và waitingAhead chỉ khi WAITING; không suy ra phút chờ. Chưa có phiếu và phiên OPEN thì Lấy số đăng ký là CTA; có WAITING thì Hủy phiếu là secondary destructive. CALLED hướng dẫn đến quầy, REGISTERING ghi đang tiếp nhận, trạng thái cuối ghi rõ đã kết thúc đăng ký; không gọi COMPLETED là khám xong. Giữ đủ retry/unknown outcome, stale, đổi hồ sơ xóa phiếu, hủy/chuyển tài khoản và `/patient-demo` có banner mô phỏng.
+
+**Nhân viên — Trung, phần phiên do An:** H1 Vận hành quầy đăng ký; SessionPanel thành toolbar riêng phía trên với trạng thái, số cấp gần nhất và nhóm nút phiên. Hai cột khoảng 54% lượt hiện tại, 46% hàng chờ; mobile phiên → lượt hiện tại → hàng chờ. Một primary theo trạng thái: quầy rảnh có WAITING là Gọi số tiếp theo; CALLED là Bắt đầu tiếp nhận, Gọi lại secondary, Ghi vắng cảnh báo/khóa đến đủ T; REGISTERING là Hoàn tất đăng ký. Gọi tiếp khi bận hiện disabled kèm lý do, không giấu mất quy tắc. Hàng chờ dùng số và thời điểm từ DTO, không thêm tên/ngày sinh/hồ sơ. Giữ thông báo 409, countdown theo giờ server, polling/cleanup và trạng thái chưa nhận xác nhận; loading nền không làm giao diện nhấp nháy.
+
+**Phiên — An:** OPEN hiển thị Ngừng cấp số; STOPPED hiển thị Đóng phiên kèm giải thích còn phải xử lý phiếu, API từ chối khi còn active; chưa có phiên thì Mở phiên primary. Tải lại phiên là secondary. Giữ mọi rule/timeout/reconciliation hiện có; không thêm mở lại STOPPED và không lấy style redesign làm lý do bỏ kiểm tra API.
+
+**Board — Trực:** desktop số hiện tại nền navy khoảng 57%, danh sách chờ nền trắng 43%; mobile số hiện tại trước, hàng chờ sau. CALLED ghi Số đang được gọi; REGISTERING ghi Đang đăng ký tại quầy. Không có lượt ghi Chưa có số được gọi, không hiển thị 000 giả. Không có số chờ ghi danh sách trống bằng chữ. Chỉ dùng public DTO: number/status/waitingNumbers/updatedAt. Không thêm tên/mã hồ sơ, user, UUID, số quầy giả, tổng đã phục vụ hoặc nút riêng tư. Lỗi polling giữ last good snapshot với cảnh báo dữ liệu cũ và thời điểm; chưa có snapshot thì không dựng số. Không chớp/đọc aria-live toàn bảng mỗi 3 giây.
+
+### Các trạng thái không được bỏ khi làm đẹp
+
+Mỗi chủ UI phải thử: tải lần đầu; rỗng hợp lệ; đang gửi; thành công sau API; 401/403 xóa dữ liệu riêng; 409 tải lại và nêu lý do; offline với/không có snapshot; khôi phục kết nối; đổi hồ sơ; logout/account switch. Không hiển thị mock như dữ liệu thật, không báo thành công trước API, không tạo poll/request trùng hoặc reset requestId khi chỉ sửa UI.
+
+Mẫu HTML minh họa layout chính và tải/rỗng/mất mạng; không mô phỏng đủ quyền và state machine. Các rule trong tài liệu/API tiếp tục quyết định trạng thái, không sao chép dữ liệu fixture cố định vào runtime.
+
+### Giao việc và trình tự ghép
+
+- **An @laian2006:** chốt chuẩn này; cập nhật SessionPanel/sessions.css, phối hợp vị trí toolbar với Trung; nghiệm thu tổng thể. Phần chuẩn hóa UI là bổ sung công khai dưới 3.3, không mở lại trạng thái 2.1–2.3 hoặc 3.1/3.2 đã nghiệm thu.
+- **Trực @phantt194:** ưu tiên chốt tokens/primitives và hợp đồng class dùng chung trước; sau đó header/trang chủ/board, rồi tích hợp ở 3.20. Không gộp UI mới vào bằng chứng 2.20 cũ hoặc làm chậm báo cáo blocker hiện có.
+- **Hưng @ynud2502:** UI login/logout theo chuẩn, quyền/đồng bộ giữ nguyên; gắn phần bổ sung vào 3.5/3.6 và kiểm tra auth liên tab.
+- **Đạt @Datdang06:** patient UI và hướng dẫn/ảnh thật mới ở 3.14; liên kết kết quả 3.13/3.15, không làm lại backend cấp số.
+- **Trung @trunglaca89:** staff UI ở 3.17, ghép SessionPanel của An; bổ sung ảnh/hướng dẫn 3.17/3.18, không sửa rule queue.
+- **Đức Anh @lddasiucute:** kiểm tra tích hợp patient với cấp số/phiếu: retry giữ requestId, một phiếu hoạt động, hai đại diện chung P001, reload/đổi hồ sơ/terminal; review lỗi cụ thể cho Đạt/An, không giao làm CSS toàn app. 3.7/3.8 đã Done không mở lại; bằng chứng UI mới dẫn trong 3.9.
+- **Hoàng Anh @hohoanganh2605:** kiểm tra staff với API queue: rảnh/CALLED/REGISTERING, recall/T/no-show/409 và đủ nút theo trạng thái; review patient của Đạt theo vòng. Không giao làm CSS toàn app; ghi bằng chứng trong 3.12, không thay thế phần 3.10/3.11 đang phải bàn giao.
+
+Thứ tự tích hợp: chuẩn của An → Trực bàn giao primitives/tokens và class API → các chủ UI triển khai song song trên main mới → review theo vòng cũ → An merge từng phần → Trực hồi quy bản ghép → An nghiệm thu. Thành viên không chờ tokens để bắt đầu đọc mẫu/chuẩn bị markup, nhưng không tự tạo bộ token cạnh tranh. Hưng hỗ trợ review mã Đức Anh; Đức Anh review Hoàng Anh; Hoàng Anh review Đạt; Đạt review Trung; Trung review Trực. Giữ ngoại lệ leader đã ghi trong quy định nhánh.
+
+Nhánh giao mới cho phần chuẩn hóa, tạo từ main mới nhất: Hưng `task/3.5`; Đạt `task/3.14`; Trung `task/3.17`; Trực `task/3.20`; An `task/3.3`. Nếu đang có việc cùng nhánh chưa merge thì bổ sung cùng PR, không tạo PR thứ hai; không push lại nhánh đã merge. Đức Anh dùng `task/3.9`, Hoàng Anh dùng `task/3.12` chỉ khi có sửa tài liệu, review thuần chỉ comment. Nếu nhánh đã được dùng/merge trước khi bắt đầu, báo An cấp lượt tiếp. Không tự tăng hậu tố hoặc dùng `bug/` cho yêu cầu làm đẹp mới.
+
+Giữ lịch và giờ kế hoạch gốc trong Excel. Từng chủ phần báo estimate riêng cho UI, ảnh hưởng tới việc đang tồn và mốc đề xuất trên Issue giao việc; An chốt thứ tự/phương án nếu không kịp. Chưa đo thì không cộng giờ thực tế; không giấu phần việc mới vào 20 giờ cũ hoặc sửa Excel bằng số giả. Ưu tiên không còn lỗi chặn; không chốt release khi redesign còn chưa ghép/test.
+
+### Điều kiện nghiệm thu UI
+
+1. Một header; font/màu/nút/khoảng cách theo tokens; năm trang nhìn cùng một sản phẩm. Desktop cân cột, mobile không tràn ngang; không che nút/lỗi bằng cuộn ngang.
+2. Ảnh trước/sau ở 390 và 1440 px, kiểm layout ở 360/768/1024 px; screenshot mới có SHA và nhãn dữ liệu giả lập khi dùng fixture. Không ghi đè ảnh test lịch sử, chỉ ghi đè wireframe chuẩn.
+3. Bàn phím Tab/Enter, focus-visible, tên/label điều khiển, contrast và text zoom 200% đạt; trạng thái có chữ, screen reader không bị thông báo lặp do polling.
+4. Chạy client unit/build; chạy E2E bị ảnh hưởng với API/DB thử thật. Nếu đổi selector, giữ accessible name có nghĩa và giải thích trong PR; không xóa test để pass. Không yêu cầu chủ tài liệu chạy toàn bộ backend chỉ vì sửa ảnh/tài liệu.
+5. PR nêu WBS, Issue UI, tệp chung/chủ điều phối, SHA, ảnh responsive, kết quả pass/fail/skip và phần chưa xong. Sau merge kiểm tra trên main; không coi mockup này là giao diện đã triển khai.
+
 ## Giao dịch ràng buộc và thay đổi dùng chung
 
 ### Một quy trình khóa cho mọi thao tác cạnh tranh
@@ -307,12 +385,12 @@ Các quy định dưới đây có hiệu lực từ đầu tuần 10 và đư�
 
 | Quy định | Yêu cầu áp dụng | Phụ trách |
 | --- | --- | --- |
-| Kiến trúc và ranh giới | Một React, một Express, PostgreSQL; các chủ mô đun theo trang 2. | Cả nhóm; An điều phối |
+| Kiến trúc và ranh giới | Một React, một Express, PostgreSQL; các chủ mô đun theo phần Kiến trúc. | Cả nhóm; An điều phối |
 | Đăng nhập | Server session + cookie HttpOnly; store PostgreSQL; 8 giờ tuyệt đối, logout hủy server. | Hưng, Trực; An |
-| Định danh và dữ liệu | UUID chuỗi; DB snake_case/API camelCase; sáu thực thể và ràng buộc trang 4. | Hưng, An, Đức Anh, Trực |
+| Định danh và dữ liệu | UUID chuỗi; DB snake_case/API camelCase; sáu thực thể và ràng buộc phần Trường dữ liệu. | Hưng, An, Đức Anh, Trực |
 | Đóng phiên | Chỉ STOPPED hết phiếu mới CLOSED; không mở lại STOPPED; stop/close lặp hợp lệ trả 200. | An, Đức Anh, Hoàng Anh, Trung |
 | Thời gian ghi vắng | T=60 giây từ lần gọi gần nhất; máy chủ quyết định, nhân viên chủ động ghi vắng. | Hoàng Anh, Trung; An |
-| Hợp đồng API | 20 thao tác trang 7–9 và openapi.yaml; envelope/data/null/lỗi theo trang 6. | Chủ API và bên UI nhận |
+| Hợp đồng API | 20 thao tác phần API và openapi.yaml; envelope/data/null/lỗi theo phần phản hồi API. | Chủ API và bên UI nhận |
 | Gửi lại và phiếu hiện có | Khóa người gửi/requestId; giữ body khi retry; phiếu hoạt động khác khóa báo 409. | Đức Anh, Hưng, Đạt |
 | Công cụ và migration | Trực/Hưng ghi rõ thư viện, phiên bản, store auth và lệnh chạy/test trong task được giao; migration đúng thứ tự. | Trực, Hưng; An |
 | Khả năng hoàn thành | Báo sớm task bị chặn, thiếu phụ thuộc hoặc vượt giờ dự kiến để An xử lý và điều chỉnh kế hoạch. | Cả bảy thành viên |
@@ -323,7 +401,7 @@ Các quy định dưới đây có hiệu lực từ đầu tuần 10 và đư�
 
 Báo vướng mắc theo mẫu: Tên — WBS — vấn đề — ảnh hưởng — phương án xử lý. An quyết định hướng xử lý và ghi lại trên Issue hoặc PR liên quan. Mọi thay đổi thiết kế dùng chung phải được An duyệt trước khi triển khai và cập nhật tài liệu tương ứng.
 
-Phiên bản 1.0 là căn cứ triển khai hiện hành. Việc ban hành tài liệu không đồng nghĩa task 1.3 đã hoàn thành: review, phối hợp, cập nhật tài liệu và các sự kiện trong sprint vẫn phải được thực hiện, có bằng chứng.
+Phiên bản 1.1 tại chính đường dẫn này là căn cứ hiện hành; Git giữ lịch sử bản 1.0, không tạo tài liệu final/v2 cạnh tranh. Cập nhật UI không sửa hợp đồng nghiệp vụ và không tự xác nhận các task đã Done. Quyết định thay đổi 09/12/2026 và phân công bổ sung được theo dõi công khai qua Issue UI; nghiệm thu bằng code, review và bằng chứng thực tế.
 
 ### Tài liệu kỹ thuật đối chiếu
 

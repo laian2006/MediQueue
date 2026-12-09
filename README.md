@@ -79,6 +79,8 @@ Kiểm thử toàn luồng dùng một DB PostgreSQL thử mới đã migrate/se
 
 ## Đọc trước khi làm
 
+**Chuẩn UI hiện hành:** [thiết kế chung tại đường dẫn cũ, cập nhật 09/12/2026](docs/architecture/shared-design-v1.0.md#thiết-kế-ui-thống-nhất). Xem [mẫu năm màn hình](docs/design/ui-reference.html) cùng [CSS đi kèm](docs/design/ui-reference.css), hoặc [ảnh mẫu](docs/design/previews/). Mẫu chỉ để triển khai, không phải UI đã được ghép vào sản phẩm.
+
 1. Đọc [CONTRIBUTING.md](CONTRIBUTING.md) để thống nhất workflow và quyền sửa tệp.
 2. Tra task, giờ, phụ thuộc và vị trí làm tại [bảng WBS](docs/planning/task-map.md). Dùng WBS làm mã task; không thêm Work ID riêng.
 3. Đọc [hướng dẫn tổ chức thư mục và tích hợp](docs/team-guides/MediQueue_Quy_chuan_thu_muc_va_tich_hop_theo_tung_task.docx), nhất là trang 2–6.

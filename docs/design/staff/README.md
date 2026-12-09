@@ -2,6 +2,8 @@
 
 Chủ trì: Trần Quang Trung. Reviewer: Đặng Thành Đạt.
 
+**UI hiện hành từ 09/12/2026:** thực hiện theo [thiết kế chung](../../architecture/shared-design-v1.0.md#thiết-kế-ui-thống-nhất) và [mẫu UI](../ui-reference.html#staff) kèm CSS cùng thư mục. Hai tệp wireframe tại đây đã ghi đè theo chuẩn mới. Mô tả dưới đây là hợp đồng tích hợp/trạng thái, không phải chuẩn màu/layout cũ. Một header chung của App; không giữ thêm staff-header. SessionPanel vẫn do An phụ trách. Chuẩn mới chưa đồng nghĩa UI runtime đã được triển khai.
+
 Trạng thái: 1.16 (UI, mock), 1.17 (nối API 1.11, SessionPanel 1.2, PostgreSQL
 thật, PR #18) và 2.16 (gọi lại, bắt đầu, hoàn tất theo API 2.10, PR #34) đã
 merge. Task 2.17 thêm ghi vắng theo API 2.11, hiển thị thời gian T và xử lý xung
@@ -17,7 +19,7 @@ tại và hàng chờ → gọi số tiếp theo khi quầy rảnh → đọc l�
 
 - `wireframe-desktop.svg`: khu vực phiên ở trên, hai cột lượt hiện tại và hàng chờ.
 - `wireframe-mobile.svg`: cùng nội dung theo một cột, viewport 360 px.
-- Panel lượt hiện tại có viền đậm và số lớn; hàng chờ là danh sách số nhỏ hơn.
+- Panel lượt hiện tại có điểm nhấn teal và số lớn; hàng chờ là danh sách số nhỏ hơn. Dùng đúng tokens và responsive theo thiết kế chung.
 - CALLED và REGISTERING có nhãn chữ riêng, quầy bận/rảnh cũng ghi bằng chữ.
 
 ## Quy định hiển thị
