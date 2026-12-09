@@ -1,0 +1,5 @@
+2026-12-09 — main f5b40d998d8aac9eedc07c31515492db848cde3e
+Playwright 1.58.2 / Chrome 158.0.8127.108. DB thử 2.20 sau khi 001 hoàn tất.
+Mở /board trong context ẩn danh, đợi 002, dùng context.setOffline(true/false).
+PASS offline: hiện cảnh báo dữ liệu cũ, phiếu 002 vẫn hiển thị.
+PASS recovery: lần polling tiếp theo bỏ cảnh báo, giữ 002, không reload và không có cookie.
