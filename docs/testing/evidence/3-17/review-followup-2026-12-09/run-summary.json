@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Saigon",
+  "baseline": "92452bb",
+  "testCode": "deb7cbb",
+  "runtimeChange": false,
+  "environment": {
+    "node": "24.22.3",
+    "postgresql": "18.6",
+    "browser": "Chrome via Playwright, installed executable",
+    "dependencies": "Existing, not an independent clean installation"
+  },
+  "tests": {
+    "chrome-auth-logout.tap": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "chrome-public-board-flow.tap": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "chrome-staff-flow.tap": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "chrome-staff-lifecycle-flow.tap": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "client-tests.tap": {
+      "tests": 31,
+      "pass": 31,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  }
+}
