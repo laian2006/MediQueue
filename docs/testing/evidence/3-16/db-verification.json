@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "suite": "chrome-staff-conflict",
+      "tickets": 5,
+      "events": 16,
+      "uniqueNumbersPerSession": true,
+      "eventChainMatchesStoredStatus": true,
+      "actorAndTimestampPresent": true,
+      "singleTerminalEvent": true
+    },
+    {
+      "suite": "chrome-staff-conflict-T60-run1",
+      "tickets": 5,
+      "events": 16,
+      "uniqueNumbersPerSession": true,
+      "eventChainMatchesStoredStatus": true,
+      "actorAndTimestampPresent": true,
+      "singleTerminalEvent": true
+    },
+    {
+      "suite": "chrome-staff-conflict-T60",
+      "tickets": 5,
+      "events": 16,
+      "uniqueNumbersPerSession": true,
+      "eventChainMatchesStoredStatus": true,
+      "actorAndTimestampPresent": true,
+      "singleTerminalEvent": true
+    },
+    {
+      "suite": "chrome-staff-flow",
+      "tickets": 6,
+      "events": 12,
+      "uniqueNumbersPerSession": true,
+      "eventChainMatchesStoredStatus": true,
+      "actorAndTimestampPresent": true,
+      "singleTerminalEvent": true
+    },
+    {
+      "suite": "chrome-staff-lifecycle-flow",
+      "tickets": 2,
+      "events": 9,
+      "uniqueNumbersPerSession": true,
+      "eventChainMatchesStoredStatus": true,
+      "actorAndTimestampPresent": true,
+      "singleTerminalEvent": true
+    },
+    {
+      "suite": "msedge-staff-conflict",
+      "tickets": 5,
+      "events": 16,
+      "uniqueNumbersPerSession": true,
+      "eventChainMatchesStoredStatus": true,
+      "actorAndTimestampPresent": true,
+      "singleTerminalEvent": true
+    },
+    {
+      "suite": "msedge-staff-flow",
+      "tickets": 6,
+      "events": 12,
+      "uniqueNumbersPerSession": true,
+      "eventChainMatchesStoredStatus": true,
+      "actorAndTimestampPresent": true,
+      "singleTerminalEvent": true
+    },
+    {
+      "suite": "msedge-staff-lifecycle-flow",
+      "tickets": 2,
+      "events": 9,
+      "uniqueNumbersPerSession": true,
+      "eventChainMatchesStoredStatus": true,
+      "actorAndTimestampPresent": true,
+      "singleTerminalEvent": true
+    }
+  ],
+  "observedActions": [
+    "CALLED",
+    "CANCELLED",
+    "COMPLETED",
+    "ISSUED",
+    "NO_SHOW",
+    "RECALLED",
+    "STARTED"
+  ],
+  "result": "PASS"
+}

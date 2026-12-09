@@ -1,0 +1,19 @@
+# 3.8 manual check — PostgreSQL restarted while the real API (src/app/server.js) is running
+# 06/12/2026, PostgreSQL 16.15, Node v22.23.5. Throw-away schema, seed accounts, dropped afterwards.
+# Steps: start API -> login staff_01/rep_a -> open session -> issue -> pg_ctl stop -m fast ->
+#        issue -> pg_ctl start -> issue x4 (same patient P002, so 409 ACTIVE_TICKET_EXISTS is expected).
+# Run on main f484d69 (before the 3.8 fix) and on task/3.8: identical results.
+
+before restart: 201
+DB down, request: 401 | API alive: true
+after DB restart: 409,409,409,409 | API alive: true
+API log:
+MediQueue API listening on http://localhost:<port>/api/v1
+PostgreSQL background connection failed.
+PostgreSQL background connection failed.
+
+# Reading:
+# - With no transaction in flight, the pool's own 'error' handler (pool.js) already kept the API alive
+#   before 3.8. The crash fixed in 3.8 needs a connection dropped WHILE a transaction holds it (P-03).
+# - While the DB was down, POST /tickets answered 401 (not 5xx). That comes from the session/auth layer,
+#   not from tickets; reported to Hưng as an observation only, not changed in 3.8.

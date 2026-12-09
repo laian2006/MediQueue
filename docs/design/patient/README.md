@@ -1,10 +1,10 @@
-# Thiết kế UI người bệnh task 1.13
+# Thiết kế UI người bệnh
 
 Chủ trì: Đặng Thành Đạt. Reviewer: Hồ Sỹ Hoàng Anh.
 
-Trạng thái: bản nháp, dùng mock theo thiết kế v1.0. Chờ An xác nhận user
-stories/AC ở nhánh `task/1.15`, Hoàng Anh review và Trực bàn giao khung 1.19
-để ghép vào ứng dụng. Chưa có bằng chứng tích hợp API/PostgreSQL hoặc Done.
+**UI hiện hành từ 09/12/2026:** thực hiện theo [thiết kế chung](../../architecture/shared-design-v1.0.md#thiết-kế-ui-thống-nhất) và [mẫu UI](../ui-reference.html#patient) kèm CSS cùng thư mục. Hai tệp wireframe tại đây đã ghi đè theo chuẩn mới. Một header chung của App; không giữ thêm patient-header.
+
+Luồng thật 2.14 và hồ sơ 2.15 đã được bàn giao qua #16/#38; chuẩn hóa UI thuộc 3.14, không làm lại phần kỹ thuật đã nghiệm thu. Các mô tả harness/mock bên dưới ghi nhận cách dựng bản 1.13; không dùng chúng làm trạng thái tiến độ hiện hành hoặc thay README chạy app thật. Mẫu mới chưa đồng nghĩa UI runtime đã được triển khai.
 
 ## Luồng và wireframe
 

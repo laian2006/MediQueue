@@ -1,0 +1,98 @@
+TAP version 13
+# Subtest: WBS 2.8/3.7: concurrent ticket issuance, stop and retries on PostgreSQL
+    # Subtest: C-01 twenty patients at the same instant → 20 tickets numbered 1..20, 20 ISSUED events, counter 20
+    ok 1 - C-01 twenty patients at the same instant → 20 tickets numbered 1..20, 20 ISSUED events, counter 20
+      ---
+      duration_ms: 266.306676
+      type: 'test'
+      ...
+    # Subtest: C-02 two representatives, same patient, same instant (5 rounds) → always one active ticket, the other 409
+    ok 2 - C-02 two representatives, same patient, same instant (5 rounds) → always one active ticket, the other 409
+      ---
+      duration_ms: 187.562876
+      type: 'test'
+      ...
+    # Subtest: C-03a stop starts waiting before ten issues → any split; no issue after stop, data and events consistent
+    ok 3 - C-03a stop starts waiting before ten issues → any split; no issue after stop, data and events consistent
+      ---
+      duration_ms: 103.425138
+      type: 'test'
+      ...
+    # Subtest: C-03b ten issues start waiting before stop → any split; no issue after stop, data and events consistent
+    ok 4 - C-03b ten issues start waiting before stop → any split; no issue after stop, data and events consistent
+      ---
+      duration_ms: 123.027342
+      type: 'test'
+      ...
+    # Subtest: C-04 after STOPPED is committed, ten simultaneous requests issue nothing
+    ok 5 - C-04 after STOPPED is committed, ten simultaneous requests issue nothing
+      ---
+      duration_ms: 70.39428
+      type: 'test'
+      ...
+    # Subtest: C-05 retries and stop together: same-key retries all get the stored ticket, a new key is refused after stop
+    ok 6 - C-05 retries and stop together: same-key retries all get the stored ticket, a new key is refused after stop
+      ---
+      duration_ms: 67.682773
+      type: 'test'
+      ...
+# API request failed.
+    # Subtest: C-06 failed issue transaction leaves no ticket, counter or requestId behind; the same key succeeds later
+    ok 7 - C-06 failed issue transaction leaves no ticket, counter or requestId behind; the same key succeeds later
+      ---
+      duration_ms: 77.695227
+      type: 'test'
+      ...
+    # Subtest: 3.7-A 20 requests, two representatives, 20 different patients (repeated) → numbers 1..20, no error
+    ok 8 - 3.7-A 20 requests, two representatives, 20 different patients (repeated) → numbers 1..20, no error
+      ---
+      duration_ms: 459.43564
+      type: 'test'
+      ...
+    # Subtest: 3.7-B two representatives on 5 shared patients at once (repeated; also with the SAME requestId) → one ticket per patient
+    ok 9 - 3.7-B two representatives on 5 shared patients at once (repeated; also with the SAME requestId) → one ticket per patient
+      ---
+      duration_ms: 245.889448
+      type: 'test'
+      ...
+    # Subtest: 3.7-C same requestId sent 5 times at once (lost response) → one 201, four 200 with the same ticket
+    ok 10 - 3.7-C same requestId sent 5 times at once (lost response) → one 201, four 200 with the same ticket
+      ---
+      duration_ms: 171.842025
+      type: 'test'
+      ...
+    # Subtest: 3.7-D same requestId with different patients at once → one wins; the conflicting body is 409 IDEMPOTENCY_CONFLICT
+    ok 11 - 3.7-D same requestId with different patients at once → one wins; the conflicting body is 409 IDEMPOTENCY_CONFLICT
+      ---
+      duration_ms: 176.139416
+      type: 'test'
+      ...
+    # Subtest: 3.7-E mixed 20 at once (11 single, 2 shared × 2 reps, 3 same-key, 2 conflicting-key), then every request retried
+    ok 12 - 3.7-E mixed 20 at once (11 single, 2 shared × 2 reps, 3 same-key, 2 conflicting-key), then every request retried
+      ---
+      duration_ms: 708.518468
+      type: 'test'
+      ...
+    # Subtest: 3.7-F issue + call-next ×2 + cancel + re-issue of the cancelled patient at once → one called, numbers intact
+    ok 13 - 3.7-F issue + call-next ×2 + cancel + re-issue of the cancelled patient at once → one called, numbers intact
+      ---
+      duration_ms: 333.432313
+      type: 'test'
+      ...
+    1..13
+ok 1 - WBS 2.8/3.7: concurrent ticket issuance, stop and retries on PostgreSQL
+  ---
+  duration_ms: 3478.556415
+  type: 'test'
+  ...
+# C-03a: 0/10 issued before the stop (not asserted)
+# C-03b: 5/10 issued before the stop (not asserted)
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3553.590641

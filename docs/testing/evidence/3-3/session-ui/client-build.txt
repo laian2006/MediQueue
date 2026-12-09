@@ -1,0 +1,14 @@
+
+> mediqueue-client@0.1.0 build
+> vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 50 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-Bi5G8eLw.css   17.03 kB │ gzip:  3.41 kB
+dist/assets/index-inENFmB-.js   302.11 kB │ gzip: 93.67 kB
+
+✓ built in 209ms

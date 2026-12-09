@@ -5,7 +5,7 @@
 - requirements/: user stories và AC từng mô đun, chốt đầu tuần 10.
 - architecture/: system.md, erd.md, ticket-state-machine.md, ticket-event.md và quyết định đã thống nhất.
 - api/: hợp đồng API chính khi các chủ API thống nhất với An.
-- design/patient và design/staff: wireframe của Đạt/Trung.
+- [Chuẩn UI hiện hành](architecture/shared-design-v1.0.md#thiết-kế-ui-thống-nhất): một nguồn chung, cập nhật 09/12/2026 tại đường dẫn cũ. `design/ui-reference.html` và CSS đi kèm là mẫu năm màn hình; `design/previews/` là ảnh. Wireframe cũ tại `design/patient` và `design/staff` đã được thay bằng mẫu mới, không dùng lại thiết kế cũ.
 - modules/: cách dùng/chạy/test mỗi phần, xem README trong thư mục này.
 - testing/: cases, evidence, load-report.md và final-report.md.
 - sprints/: An tổng hợp planning/review/retro và việc chưa xong.

@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "state": "OPEN",
+      "width": 360,
+      "panelWidth": 328,
+      "client": 326,
+      "scroll": 326,
+      "viewport": 360,
+      "right": 344,
+      "buttons": [
+        {
+          "text": "Tải lại phiên",
+          "height": 44.296875,
+          "right": 323
+        },
+        {
+          "text": "Ngừng cấp số",
+          "height": 44.296875,
+          "right": 323
+        }
+      ],
+      "font": "\"Segoe UI\", Arial, sans-serif"
+    },
+    {
+      "state": "OPEN",
+      "width": 390,
+      "panelWidth": 358,
+      "client": 356,
+      "scroll": 356,
+      "viewport": 390,
+      "right": 374,
+      "buttons": [
+        {
+          "text": "Tải lại phiên",
+          "height": 44.296875,
+          "right": 191
+        },
+        {
+          "text": "Ngừng cấp số",
+          "height": 44.296875,
+          "right": 353
+        }
+      ],
+      "font": "\"Segoe UI\", Arial, sans-serif"
+    },
+    {
+      "state": "OPEN",
+      "width": 768,
+      "panelWidth": 720,
+      "client": 718,
+      "scroll": 718,
+      "viewport": 768,
+      "right": 744,
+      "buttons": [
+        {
+          "text": "Tải lại phiên",
+          "height": 44.296875,
+          "right": 581.390625
+        },
+        {
+          "text": "Ngừng cấp số",
+          "height": 44.296875,
+          "right": 719
+        }
+      ],
+      "font": "\"Segoe UI\", Arial, sans-serif"
+    },
+    {
+      "state": "OPEN",
+      "width": 1024,
+      "panelWidth": 976,
+      "client": 974,
+      "scroll": 974,
+      "viewport": 1024,
+      "right": 1000,
+      "buttons": [
+        {
+          "text": "Tải lại phiên",
+          "height": 44.296875,
+          "right": 837.390625
+        },
+        {
+          "text": "Ngừng cấp số",
+          "height": 44.296875,
+          "right": 975
+        }
+      ],
+      "font": "\"Segoe UI\", Arial, sans-serif"
+    },
+    {
+      "state": "OPEN",
+      "width": 1440,
+      "panelWidth": 1080,
+      "client": 1078,
+      "scroll": 1078,
+      "viewport": 1440,
+      "right": 1260,
+      "buttons": [
+        {
+          "text": "Tải lại phiên",
+          "height": 44.296875,
+          "right": 1097.390625
+        },
+        {
+          "text": "Ngừng cấp số",
+          "height": 44.296875,
+          "right": 1235
+        }
+      ],
+      "font": "\"Segoe UI\", Arial, sans-serif"
+    },
+    {
+      "sharedPrimitiveLoadedLater": "toolbar spacing retained"
+    },
+    {
+      "focus": "visible",
+      "keyboardOrder": "refresh then action"
+    },
+    {
+      "states": [
+        "OPEN",
+        "STOPPED",
+        "empty",
+        "pending",
+        "offline",
+        "recovered"
+      ],
+      "textScale": "200%",
+      "overflow": false
+    }
+  ],
+  "failures": []
+}

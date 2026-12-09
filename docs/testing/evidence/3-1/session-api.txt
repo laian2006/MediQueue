@@ -1,0 +1,51 @@
+▶ 2.1/3.1: session lifecycle with real authentication, locking and PostgreSQL
+  ✔ authentication, role, UUID and empty-body checks reject without writes (126.7542ms)
+  ✔ stop/close retries preserve timestamps, actors, history and the six-field DTO (132.8429ms)
+  ✔ STOPPED rejects new issuance, replays old keys and permits cancellation (97.0068ms)
+  ✔ WAITING, CALLED and REGISTERING each prevent close; calling still works after stop (89.3244ms)
+  ✔ four stop/issue races keep a coherent counter and no issuance after STOPPED (205.6822ms)
+  ✔ close/cancel race drains safely; concurrent close is repeatable (52.665ms)
+  ✔ 3.1 new session issues number 1 again while preserving the old ticket, events and session (109.3403ms)
+  ✔ 3.1 concurrent close/open admits at most one new session and retains the closed one (1013.7248ms)
+  ✔ 3.1 final completion racing close never closes over a REGISTERING ticket (129.3949ms)
+API request failed.
+API request failed.
+  ✔ 3.1 a failed stop/close update rolls back metadata and remains retryable (59.9549ms)
+✔ 2.1/3.1: session lifecycle with real authentication, locking and PostgreSQL (2729.8828ms)
+✔ DTO exposes only the six API fields, UTC and explicit null times (1.8204ms)
+✔ DTO converts stopped/closed timestamps to UTC (0.2406ms)
+✔ no current session returns null (0.3281ms)
+✔ both authenticated roles may read current session (0.3246ms)
+✔ missing/malformed actor cannot read or open, and never reaches the repository (1.212ms)
+✔ unknown roles are rejected before DB access (0.4828ms)
+✔ representative cannot open even if a route middleware is misconfigured (0.2617ms)
+✔ staff opens using the trusted actor ID and gets a DTO (0.2633ms)
+✔ the active-session unique violation becomes a business conflict (0.3139ms)
+✔ unrelated unique/FK/connection errors must not masquerade as an active session (0.71ms)
+✔ read failures propagate to the shared error handler (0.483ms)
+▶ WBS 1.1: Express + PostgreSQL integration
+  ✔ anonymous read/open is 401 and does not write (72.7203ms)
+  ✔ both roles get data=null when there is no active session (14.809ms)
+  ✔ representative cannot open; no write (4.827ms)
+  ✔ client cannot set actor/status/number or send non-object bodies (40.5505ms)
+  ✔ malformed JSON and raw text are rejected before writing (5.6045ms)
+  ✔ staff opens 201: UUID, OPEN, zero, UTC, null times and exact DTO (10.0425ms)
+  ✔ both roles read the same OPEN session (5.1554ms)
+  ✔ another OPEN request returns 409 without changing the existing session (65.3252ms)
+  ✔ STOPPED remains current and blocks a new OPEN (66.0492ms)
+  ✔ CLOSED is excluded; opening starts at zero and preserves history (15.4666ms)
+  ✔ 3 rounds of 20 concurrent opens: exactly 1 created, 19 conflicts and 1 DB row each (896.0603ms)
+  ✔ DB also rejects a direct second OPEN and mixed OPEN/STOPPED (271.4957ms)
+  ✔ DB protects status, counter, lifecycle, UUID FK and required audit actor (477.8627ms)
+  ✔ restart of the Express app preserves the same session in PostgreSQL (25.3128ms)
+  ✔ missing middleware fails closed at router creation (0.4615ms)
+  ✔ unexpected service errors reach the shared handler without leaking DB detail (9.4916ms)
+✔ WBS 1.1: Express + PostgreSQL integration (2770.3266ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3434.9806

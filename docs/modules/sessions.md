@@ -42,8 +42,8 @@ import { createSessionRepository } from '../modules/sessions/session.repository.
 import { createSessionService } from '../modules/sessions/session.service.js';
 import { createSessionRouter } from '../modules/sessions/session.routes.js';
 
-const repository = createSessionRepository(db);
-const sessionService = createSessionService({ repository });
+const repository = createSessionRepository(pool);
+const sessionService = createSessionService({ repository, pool });
 app.use('/api/v1/sessions', createSessionRouter({
   sessionService,
   authenticate,
@@ -51,7 +51,7 @@ app.use('/api/v1/sessions', createSessionRouter({
 }));
 ```
 
-Khi dùng vòng đời Sprint 2, khởi tạo service bằng `createSessionService({ repository: createSessionRepository(pool), pool })`. Đọc/mở dùng repository đã truyền; ngừng/đóng dùng `withTransaction` chung và repository trên đúng client được giữ trong giao dịch. Chữ ký đọc/mở của các caller cũ vẫn được hỗ trợ.
+Đọc/mở dùng repository đã truyền; ngừng/đóng dùng `withTransaction` chung và repository trên đúng client được giữ trong giao dịch. Chữ ký đọc/mở của các caller cũ vẫn được hỗ trợ.
 
 Đăng ký `express.json()` trước router và middleware lỗi sau router. Thiếu middleware xác thực/quyền làm router báo lỗi khởi tạo; không có chế độ bỏ qua auth. Lỗi hệ thống phải trả 500 với thông báo chung, không trả SQL, mật khẩu hoặc stack trace. Mã lỗi xác thực dùng UNAUTHENTICATED/FORBIDDEN; đầu vào sai dùng VALIDATION_ERROR.
 
@@ -86,18 +86,57 @@ Thay URL mẫu bằng DB test của máy. Tài khoản test cần quyền tạo 
 
 Kết quả kiểm thử lần này nằm tại `docs/testing/cases/1-1.md`.
 
-## Điều kiện bàn giao và nghiệm thu
+## Đối chiếu bàn giao và nghiệm thu ngày 23/11/2026
 
-Phần mã đã có và đã kiểm thử trong môi trường độc lập. Trước khi đánh dấu Done, cần:
+Mã phiên hiện có trên `main@d1e3210`. Các điểm tích hợp đã được kiểm tra trong hồ sơ 1.1/1.2 và 2.1/2.2:
 
-- Hưng ghép middleware thật và migration 001; kiểm tra với cookie đăng nhập, tài khoản STAFF/REPRESENTATIVE và trường hợp hết phiên đăng nhập.
-- Trực ghép router, pool, JSON parser, xử lý lỗi và Origin vào app chung; chạy lại test bằng dependency/lockfile đã chốt.
-- Chạy migration 001 → 002 trên DB test sạch; kiểm tra lại mở đồng thời trên app chung.
-- An/Trực kiểm tra các ca bắt buộc và phiên bản trên main; bàn giao sessionId/DTO cho Đức Anh, API cho Trung. Ghi link commit và kết quả thật trên Issue 1.1.
+- Middleware xác thực thật, migration 001 và các vai trò STAFF/REPRESENTATIVE đã tích hợp.
+- Router, pool, JSON parser, xử lý lỗi và Origin đã ghép vào app chung. API stop/close được kiểm tra qua cookie đăng nhập thật.
+- Migration/seed trên database thử mới và các ca mở/ngừng/đóng đồng thời đã có bằng chứng.
+- API 2.10/2.11 được dùng trong E2E phiên với thời gian chờ thật T=60 giây, gồm hoàn tất/ghi vắng/hủy hết phiếu rồi đóng/mở phiên mới.
+- Trực review phần An trên [Issue 2.1](https://github.com/laian2006/MediQueue/issues/23), [Issue 2.2](https://github.com/laian2006/MediQueue/issues/24) và [Issue 2.3](https://github.com/laian2006/MediQueue/issues/25). Trạng thái review tiếp tục cập nhật theo phản hồi thực tế.
 
-Không đóng task chỉ vì tài liệu hoặc test với auth double đã đạt. Giữ giờ thực tế do An tự ghi; không mặc định đã làm đủ 6 giờ dự kiến.
+Khi chốt Done, đối chiếu AC, bằng chứng trên main và phản hồi review. Giờ thực tế do An ghi theo công việc đã thực hiện; 6 giờ ở kế hoạch là ước lượng.
+
+## Bàn giao Sprint 3 — 3.1 và 3.2, ngày 07/12/2026
+
+3.1 đã ghép tại `a1c93a6`, mã kiểm thử `69e341f`: test phiên 39/39,
+backend đầy đủ 336/336 và session UI 9/9. Đã dùng API start/complete thật
+thay SQL fixture, thêm đóng/mở đồng thời, phiếu cuối hoàn tất đua đóng,
+rollback cập nhật và dãy số mới không làm mất lịch sử cũ.
+[Hồ sơ 3.1](../testing/cases/3-1.md).
+
+3.2 sửa [lỗi #45](https://github.com/laian2006/MediQueue/issues/45) tại
+`ff02856`, ghép `c5a09d1`: SessionPanel giới hạn chờ mỗi thao tác ghi và
+lượt đọc đối chiếu riêng 10 giây bằng AbortSignal; tín hiệu rời màn hình
+vẫn hủy cả hai. Hết chờ ghi không có nghĩa máy chủ chưa commit: giữ thông
+báo chưa xác nhận, đọc lại bằng deadline mới, không tự POST lại. Hết chờ
+đọc mở lại nút tải lại. Không đổi API/schema/server/dependency hoặc giao
+diện props với StaffPage của Trung.
+
+Ca hồi quy mới `tests/e2e/session-recovery.spec.js` giữ request thật không
+trả lời: trước sửa hai ca thất bại, sau sửa 3/3 đạt; luồng cũ vẫn 9/9,
+client 31/31 và build đạt. [Hồ sơ/bằng chứng 3.2](../testing/cases/3-2.md),
+[hướng dẫn vận hành](../demo/session-guide.md).
+
+Trực 3.20 nhận cùng commit main cho nguồn/seed/tài liệu/test; chạy theo
+tests/README với DB thử riêng. Giữ T=60 cho hồi quy mặc định; không dùng
+thời gian chờ mạng của panel để thay T ghi vắng của queue. Chưa chứng minh
+thử tải hoặc mọi trình duyệt từ những ca này. Không có migration mới.
+
+## UI SessionPanel cập nhật ngày 09 tháng 12 năm 2026
+
+Theo [Issue UI #47](https://github.com/laian2006/MediQueue/issues/47), An chuyển SessionPanel thành toolbar có CSS riêng `features/sessions/sessions.css`, dùng class `session-*`/`mq-*`, không phụ thuộc `staff-*`. Phần kiểm soát request, API, props `currentSession`/`onSessionChange` và quy tắc phiên giữ nguyên. Số đã cấp hiển thị tối thiểu ba chữ số; khi bộ đếm bằng 0 ghi Chưa cấp số trong phiên.
+
+Tokens chung do Trực điều phối; biến CSS có fallback đúng chuẩn trong phạm vi panel để chờ ghép style chung. Trung tiếp tục truyền SessionPanel như cũ, không sao chép component hoặc viết lại logic phiên. [Hồ sơ và ảnh kiểm tra](../testing/cases/3-3.md). Đây là bàn giao UI của An, chưa xác nhận tất cả UI hoặc toàn bộ 3.3/3.20 Done.
 
 ## Tài liệu kỹ thuật tham khảo
+
+Ghi nhận 07/12/2026: An áp dụng ngoại lệ phần leader đã chỉ đạo, tự kiểm tra/
+nghiệm thu qua Issue và commit, không mở PR; không ghi thành approval của Trực.
+Kết quả phiên hiện hành: API/DB 35/35, session E2E 7/7, session-queue E2E 4/4
+với T=60 thật. [Hồ sơ 2.1](../testing/cases/2-1.md),
+[2.2](../testing/cases/2-2.md), [tổng kết leader](../sprints/sprint-2.md).
 
 - [PostgreSQL: partial unique indexes](https://www.postgresql.org/docs/18/indexes-partial.html).
 - [node-postgres: parameterized queries](https://node-postgres.com/features/queries).

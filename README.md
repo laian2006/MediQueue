@@ -6,7 +6,7 @@ Mô phỏng một quầy đăng ký ngoại trú và một hàng chờ thông th
 
 ## Cài và chạy — task 1.19
 
-Ứng dụng chạy trên React, Express và PostgreSQL. Đăng nhập tại `/login`, lấy và xem phiếu tại `/patient`, mở/ngừng/đóng phiên và gọi số tại `/staff`. Bảng `/board` hiển thị số đang gọi và số đang chờ, không yêu cầu đăng nhập. `/patient-demo` dùng dữ liệu mô phỏng. API đã hỗ trợ hủy phiếu WAITING, gửi lại cùng requestId, gọi lại, bắt đầu/hoàn tất tiếp nhận và ghi vắng khi đủ thời gian. Các nút gọi lại/tiếp nhận/ghi vắng trên quầy tiếp tục do Trung làm trong 2.16/2.17.
+Ứng dụng chạy trên React, Express và PostgreSQL. Đăng nhập tại `/login`, lấy và xem phiếu tại `/patient`, mở/ngừng/đóng phiên và gọi số tại `/staff`. Bảng `/board` hiển thị số đang gọi và số đang chờ, không yêu cầu đăng nhập. `/patient-demo` dùng dữ liệu mô phỏng. API đã hỗ trợ hủy phiếu WAITING, gửi lại cùng requestId, gọi lại, bắt đầu/hoàn tất tiếp nhận và ghi vắng khi đủ thời gian. Các nút gọi lại/bắt đầu/hoàn tất/ghi vắng đã tích hợp trên quầy; người bệnh có hủy phiếu và theo dõi trạng thái. Header có đăng xuất và đồng bộ đổi tài khoản giữa các tab. Xem [hướng dẫn quản lý phiên](docs/demo/session-guide.md) để vận hành mở/ngừng/đóng và xử lý khi mất xác nhận.
 
 Yêu cầu: **Node.js 22.12+ (khuyến nghị 24 LTS), npm 10+, PostgreSQL 18**. Dùng npm, giữ một `package-lock.json` trong mỗi package. Các phiên bản thư viện được khóa chính xác; máy mới dùng `npm ci`, không tạo lockfile của yarn/pnpm.
 
@@ -78,6 +78,8 @@ UI tải ngay khi mở rồi đọc lại sau mỗi 3 giây kể từ khi yêu c
 Kiểm thử toàn luồng dùng một DB PostgreSQL thử mới đã migrate/seed. Lấy hai số tại `/patient`, gọi số đầu tại `/staff` và đối chiếu số đang gọi, hàng chờ và JSON ẩn danh tại `/board`. Xem [cách chạy E2E](tests/README.md) và [kết quả 1.20](docs/testing/cases/1-20.md).
 
 ## Đọc trước khi làm
+
+**Chuẩn UI hiện hành:** [thiết kế chung tại đường dẫn cũ, cập nhật 09/12/2026](docs/architecture/shared-design-v1.0.md#thiết-kế-ui-thống-nhất). Xem [mẫu năm màn hình](docs/design/ui-reference.html) cùng [CSS đi kèm](docs/design/ui-reference.css), hoặc [ảnh mẫu](docs/design/previews/). Mẫu chỉ để triển khai, không phải UI đã được ghép vào sản phẩm.
 
 1. Đọc [CONTRIBUTING.md](CONTRIBUTING.md) để thống nhất workflow và quyền sửa tệp.
 2. Tra task, giờ, phụ thuộc và vị trí làm tại [bảng WBS](docs/planning/task-map.md). Dùng WBS làm mã task; không thêm Work ID riêng.

@@ -1,0 +1,96 @@
+TAP version 13
+# Browser: chrome 158.0.8127.89
+# Subtest: 2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy
+    # Subtest: chuẩn bị: mở phiên, ba số, cửa sổ A gọi số 1
+    not ok 1 - chuẩn bị: mở phiên, ba số, cửa sổ A gọi số 1
+      ---
+      duration_ms: 3591.8486
+      type: 'test'
+      location: 'C:\\Users\\trung\\Desktop\\A++\\2026.1 A++\\IT4082E Software Engineering\\MediQueue\\tests\\e2e\\staff-conflict.spec.js:87:11'
+      failureType: 'testCodeFailure'
+      error: 'Đặt NO_SHOW_TIMEOUT_SECONDS nhỏ cho E2E, hiện 60'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Users/trung/Desktop/A++/2026.1%20A++/IT4082E%20Software%20Engineering/MediQueue/tests/e2e/staff-conflict.spec.js:102:12)
+        async Test.run (node:internal/test_runner/test:1409:7)
+        async TestContext.<anonymous> (file:///C:/Users/trung/Desktop/A++/2026.1%20A++/IT4082E%20Software%20Engineering/MediQueue/tests/e2e/staff-conflict.spec.js:87:3)
+        async Test.run (node:internal/test_runner/test:1409:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: trước T: Ghi vắng bị khóa, hiện đếm ngược; API cũng từ chối NO_SHOW_TOO_EARLY
+    ok 2 - trước T: Ghi vắng bị khóa, hiện đếm ngược; API cũng từ chối NO_SHOW_TOO_EARLY
+      ---
+      duration_ms: 428.587
+      type: 'test'
+      ...
+    # Subtest: đủ T: nút mở; cửa sổ B gọi lại thì cửa sổ A cũ bấm Ghi vắng bị từ chối, T tính lại
+    ok 3 - đủ T: nút mở; cửa sổ B gọi lại thì cửa sổ A cũ bấm Ghi vắng bị từ chối, T tính lại
+      ---
+      duration_ms: 62115.626
+      type: 'test'
+      ...
+    # Subtest: đủ T mới: ghi vắng thành công, quầy rảnh ở cả hai cửa sổ
+    ok 4 - đủ T mới: ghi vắng thành công, quầy rảnh ở cả hai cửa sổ
+      ---
+      duration_ms: 60913.0822
+      type: 'test'
+      ...
+    # Subtest: cửa sổ cũ bấm Hoàn tất sau khi cửa sổ khác đã hoàn tất: 409, không báo hoàn tất giả
+    ok 5 - cửa sổ cũ bấm Hoàn tất sau khi cửa sổ khác đã hoàn tất: 409, không báo hoàn tất giả
+      ---
+      duration_ms: 6159.7871
+      type: 'test'
+      ...
+    # Subtest: hai cửa sổ bấm cùng lúc Ghi vắng và Bắt đầu: đúng một thao tác được nhận, hai màn hình khớp máy chủ
+    ok 6 - hai cửa sổ bấm cùng lúc Ghi vắng và Bắt đầu: đúng một thao tác được nhận, hai màn hình khớp máy chủ
+      ---
+      duration_ms: 60955.9749
+      type: 'test'
+      ...
+    # Subtest: phiên STOPPED: đóng khi còn phiếu bị báo rõ, vẫn gọi và ghi vắng phiếu cũ, xử lý hết mới đóng được
+    ok 7 - phiên STOPPED: đóng khi còn phiếu bị báo rõ, vẫn gọi và ghi vắng phiếu cũ, xử lý hết mới đóng được
+      ---
+      duration_ms: 62239.8429
+      type: 'test'
+      ...
+    # Subtest: mất phản hồi khi ghi vắng: báo chưa có xác nhận, không báo ghi vắng
+    ok 8 - mất phản hồi khi ghi vắng: báo chưa có xác nhận, không báo ghi vắng
+      ---
+      duration_ms: 82.6438
+      type: 'test'
+      ...
+    # Subtest: ghi vắng trong STOPPED rồi đóng phiên thành công
+    ok 9 - ghi vắng trong STOPPED rồi đóng phiên thành công
+      ---
+      duration_ms: 152.809
+      type: 'test'
+      ...
+    # Subtest: 360 px khi đang đếm ngược: không tràn ngang
+    ok 10 - 360 px khi đang đếm ngược: không tràn ngang
+      ---
+      duration_ms: 495.4239
+      type: 'test'
+      ...
+    1..10
+not ok 1 - 2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy
+  ---
+  duration_ms: 260100.0157
+  type: 'test'
+  location: 'C:\\Users\\trung\\Desktop\\A++\\2026.1 A++\\IT4082E Software Engineering\\MediQueue\\tests\\e2e\\staff-conflict.spec.js:19:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 9
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 260192.9276

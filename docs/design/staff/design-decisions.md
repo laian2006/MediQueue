@@ -1,5 +1,7 @@
 # MediQueue · Chốt thiết kế màn hình quầy
 
+**Cập nhật 09/12/2026:** các quyết định nghiệp vụ dưới đây tiếp tục áp dụng; hình thức/layout dùng [chuẩn UI hiện hành](../../architecture/shared-design-v1.0.md#thiết-kế-ui-thống-nhất), thay mẫu cũ tại cùng đường dẫn. Trung làm staff, An làm SessionPanel, Trực làm App/header/tokens chung.
+
 ## 1. Thông tin phiếu
 
 Màn hình quầy dùng số thứ tự để nhận diện phiếu. Giữ nguyên `TicketView` v1.0. `patientId` dùng nội bộ và không hiển thị. Tên người bệnh và mã hồ sơ nằm ngoài phạm vi Sprint 1.

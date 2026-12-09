@@ -1,0 +1,32 @@
+
+> mediqueue-client@0.1.0 test
+> node --test
+
+✔ each role goes to its own area; unknown role goes home (0.9678ms)
+✔ form validation asks for both fields; the password is not trimmed (1.5549ms)
+✔ error messages: wrong credentials, bad input, forbidden origin, network (0.4773ms)
+✔ only 401 counts as unauthenticated (0.2935ms)
+✔ board uses the public endpoint, preserves cancellation and validates successful responses (1.9805ms)
+✔ slow request never overlaps; next successful snapshot replaces old numbers (4.3031ms)
+✔ failure reports an error, retries and recovers without synthesizing data (2.4814ms)
+✔ cleanup aborts pending fetch and ignores late completion (1.0609ms)
+✔ 2.17 counts down T from the last call and reaches 0 exactly at T (1.4692ms)
+✔ 2.17 uses the server clock offset, not the browser clock (1.5061ms)
+✔ 2.17 recall restarts T because lastCalledAt moves (0.2916ms)
+✔ 2.17 no countdown without a CALLED ticket or server T (0.3208ms)
+✔ staff API uses the 1.11 endpoints through http.js with cookies (27.1743ms)
+✔ server rejections keep error.code for StaffPage (0.9529ms)
+✔ 2.16 ticket actions post to the 2.10 endpoints without body or query (0.6342ms)
+✔ 2.16 ticket action rejections keep error.code (0.9172ms)
+✔ 2.17 NO_SHOW_TOO_EARLY keeps details.remainingSeconds for the message (0.2693ms)
+✔ JSON, session credentials and AbortSignal are preserved (30.3709ms)
+✔ structured API failures and invalid JSON are errors, never success (1.9235ms)
+✔ network errors propagate and 204 has no body (0.4603ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.3735

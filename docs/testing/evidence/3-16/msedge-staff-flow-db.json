@@ -1,0 +1,134 @@
+[
+  {
+    "ticket_id": "ef463899-fd23-4538-80a8-ebdb6a0555f5",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 1,
+    "status": "CANCELLED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-04T17:05:14.413Z"
+  },
+  {
+    "ticket_id": "ef463899-fd23-4538-80a8-ebdb6a0555f5",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 1,
+    "status": "CANCELLED",
+    "action": "CANCELLED",
+    "from_status": "WAITING",
+    "to_status": "CANCELLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-04T17:05:29.901Z"
+  },
+  {
+    "ticket_id": "97d780d7-57d1-4546-8458-09196127f1bc",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 2,
+    "status": "CANCELLED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-04T17:05:14.447Z"
+  },
+  {
+    "ticket_id": "97d780d7-57d1-4546-8458-09196127f1bc",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 2,
+    "status": "CANCELLED",
+    "action": "CANCELLED",
+    "from_status": "WAITING",
+    "to_status": "CANCELLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-04T17:05:29.912Z"
+  },
+  {
+    "ticket_id": "c56c347d-39d8-4deb-9d9f-1063fbba3d03",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 3,
+    "status": "CANCELLED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000003",
+    "occurred_at": "2026-12-04T17:05:14.464Z"
+  },
+  {
+    "ticket_id": "c56c347d-39d8-4deb-9d9f-1063fbba3d03",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 3,
+    "status": "CANCELLED",
+    "action": "CANCELLED",
+    "from_status": "WAITING",
+    "to_status": "CANCELLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000003",
+    "occurred_at": "2026-12-04T17:05:29.922Z"
+  },
+  {
+    "ticket_id": "090378fe-1302-4ee7-a9bb-114cb6d97e47",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 4,
+    "status": "CALLED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-04T17:05:30.069Z"
+  },
+  {
+    "ticket_id": "090378fe-1302-4ee7-a9bb-114cb6d97e47",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 4,
+    "status": "CALLED",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:05:31.734Z"
+  },
+  {
+    "ticket_id": "090378fe-1302-4ee7-a9bb-114cb6d97e47",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 4,
+    "status": "CALLED",
+    "action": "RECALLED",
+    "from_status": "CALLED",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:05:31.868Z"
+  },
+  {
+    "ticket_id": "090378fe-1302-4ee7-a9bb-114cb6d97e47",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 4,
+    "status": "CALLED",
+    "action": "RECALLED",
+    "from_status": "CALLED",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-04T17:05:31.951Z"
+  },
+  {
+    "ticket_id": "91f17381-4af4-4d07-b778-a59254b88287",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 5,
+    "status": "WAITING",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-04T17:05:30.088Z"
+  },
+  {
+    "ticket_id": "c515af59-26dd-4821-9a45-c4e78e303f9e",
+    "session_id": "eeff293d-f00b-4c3a-8724-717f4937d974",
+    "number": 6,
+    "status": "WAITING",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000003",
+    "occurred_at": "2026-12-04T17:05:30.125Z"
+  }
+]
