@@ -1,6 +1,6 @@
 /* SessionPanel owns its layout only. Shared tokens/primitives are coordinated by Trực.
    Fallbacks match the issued design and keep this feature usable before that handoff. */
-.session-panel {
+.session-panel.mq-panel {
   box-sizing: border-box;
   min-width: 0;
   margin-bottom: 24px;
@@ -42,7 +42,7 @@
 .session-panel .session-sign-in { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: inherit; font-weight: 650; text-underline-offset: 3px; }
 
 @media (max-width: 767px) {
-  .session-panel { padding: 20px; }
+  .session-panel.mq-panel { padding: 20px; }
   .session-panel .session-summary { flex-basis: 100%; }
   .session-panel .session-actions { width: 100%; }
   .session-panel .session-button { flex: 1 1 144px; }
