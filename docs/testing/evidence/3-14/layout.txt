@@ -1,0 +1,11 @@
+Tab, focus-visible 3px, chọn hồ sơ bằng bàn phím, Enter cấp số 201, API number=1, UI 001, nút hủy ≥44px: đạt.
+360px: hồ sơ trước phiếu, không tràn ngang.
+390px: hồ sơ trước phiếu, không tràn ngang.
+768px: 38/62, không tràn ngang.
+1024px: 38/62, không tràn ngang.
+1440px: 38/62, không tràn ngang.
+.patient-ticket-number: contrast 5.47:1
+.patient-status: contrast 8.01:1
+.patient-button--danger: contrast 6.57:1
+.patient-session-badge: contrast 6.76:1
+Chữ 200% ở 390px: nội dung patient không tràn, nút hủy thấy được. Toàn trang: header App hiện hành tràn ở LogoutButton, chờ ghép header mới.

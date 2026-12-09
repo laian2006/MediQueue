@@ -1,0 +1,12 @@
+▶ 3.13: hồ sơ, lỗi và phản hồi muộn không vượt qua lần đổi hồ sơ/tài khoản
+  ✔ đổi hồ sơ bỏ qua phản hồi thật của hồ sơ cũ về trễ (3437.8697ms)
+  ✔ logout liên tab xóa phiếu, lỗi, đọc muộn và dừng polling; rep_b không lấy lại P002 (7496.2782ms)
+✔ 3.13: hồ sơ, lỗi và phản hồi muộn không vượt qua lần đổi hồ sơ/tài khoản (15238.4546ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15474.9207
