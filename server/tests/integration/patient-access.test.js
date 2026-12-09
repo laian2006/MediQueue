@@ -388,4 +388,296 @@ test('WBS 2.5: multi-representative access and logout on the shared app with Pos
     assert.ok(Date.parse(fresh.body.data.expiresAt) > Date.now() + SESSION_TTL_MS - 60_000);
     await request('POST', '/auth/logout', { cookie: fresh.cookie });
   });
+
+  // ---------------------------------------------------------------------------------------------
+  // WBS 3.4 (Hưng): ma trận truy cập trái quyền trên các API tích hợp. Mở rộng MX/LO/SW/EX ở trên.
+  // Quyền kỳ vọng lấy từ docs/api/openapi.yaml (x-access): PUBLIC, AUTH, REP, STAFF.
+  // Mỗi ca trái quyền kiểm tra cả mã trả về lẫn việc CSDL không đổi; mỗi ca có bước đối chứng cho
+  // thấy yêu cầu hợp lệ thì chạy được, để loại trường hợp "bị từ chối chỉ vì trạng thái sai".
+  // ---------------------------------------------------------------------------------------------
+  const FOREIGN = ['rep_b', 'rep_c']; // không có quyền với P002
+  // DỮ LIỆU THỬ: đưa phiếu về trạng thái cần thử bằng SQL; thời gian lùi để hợp ràng buộc và quá hạn no-show.
+  async function ticketIn(code, status) {
+    await cancelAllActive();
+    const id = await waitingTicketFor(code);
+    if (status !== 'WAITING') {
+      await pool.query(`UPDATE tickets SET status = $2::text,
+        created_at = created_at - interval '10 minutes',
+        last_called_at = CASE WHEN $2::text IN ('CALLED', 'REGISTERING') THEN statement_timestamp() - interval '5 minutes' ELSE last_called_at END,
+        updated_at = statement_timestamp() WHERE ticket_id = $1`, [id, status]);
+    }
+    return id;
+  }
+  const ticketStatus = async (id) => (await one('SELECT status FROM tickets WHERE ticket_id = $1', [id])).status;
+  const sessionRow = () => one(`SELECT status, last_issued_number, stopped_at, closed_at,
+    (SELECT count(*)::int FROM queue_sessions) AS sessions FROM queue_sessions WHERE session_id = $1`, [sessionId]);
+  const TICKET_KEYS = ['createdAt', 'lastCalledAt', 'number', 'patientId', 'sessionId', 'status', 'ticketId', 'updatedAt'];
+
+  await t.test('AM-01 queue operations are STAFF-only: no other caller changes a ticket (write endpoints)', async () => {
+    const writes = [
+      ['call-next', 'WAITING', () => ['POST', '/queue/call-next', { sessionId }], 'CALLED'],
+      ['recall', 'CALLED', (id) => ['POST', `/queue/tickets/${id}/recall`], 'CALLED'],
+      ['start', 'CALLED', (id) => ['POST', `/queue/tickets/${id}/start`], 'REGISTERING'],
+      ['complete', 'REGISTERING', (id) => ['POST', `/queue/tickets/${id}/complete`], 'COMPLETED'],
+      ['no-show', 'CALLED', (id) => ['POST', `/queue/tickets/${id}/no-show`], 'NO_SHOW'],
+    ];
+    for (const [name, state, build, after] of writes) {
+      const ticketId = await ticketIn('P002', state);
+      for (const who of [null, 'rep_a', 'rep_b', 'rep_c']) {
+        const [method, path, json] = build(ticketId);
+        const label = `${who ?? 'anon'} ${name}`;
+        await denied(label, () => as(who, method, path, json), who ? 403 : 401, who ? 'FORBIDDEN' : 'UNAUTHENTICATED');
+        assert.equal(await ticketStatus(ticketId), state, `${label}: phiếu vẫn ở ${state}`);
+      }
+      // Đối chứng: cùng yêu cầu do STAFF gửi thì chạy được, nên các lần từ chối ở trên là do quyền.
+      const [method, path, json] = build(ticketId);
+      const ok = await as('staff_01', method, path, json);
+      assert.equal(ok.status, 200, `staff ${name}: ${JSON.stringify(ok.body)}`);
+      assert.equal(await ticketStatus(ticketId), after, `staff ${name}: phiếu sang ${after}`);
+    }
+    await cancelAllActive();
+  });
+
+  await t.test('AM-02 ticket in any status: a foreign caller gets 403 for view and cancel, never a status-based answer', async () => {
+    for (const status of ['WAITING', 'CALLED', 'REGISTERING', 'COMPLETED', 'CANCELLED', 'NO_SHOW']) {
+      const ticketId = await ticketIn('P002', status);
+      for (const who of [...FOREIGN, 'staff_01', null]) {
+        const code = who === null ? 401 : 403;
+        const err = who === null ? 'UNAUTHENTICATED' : 'FORBIDDEN';
+        // 403 phải đến trước kiểm tra trạng thái: không được trả 409 INVALID_STATE (lộ trạng thái phiếu của người khác).
+        await denied(`${who ?? 'anon'} xem phiếu ${status}`, () => as(who, 'GET', `/tickets/${ticketId}`), code, err);
+        await denied(`${who ?? 'anon'} hủy phiếu ${status}`, () => as(who, 'POST', `/tickets/${ticketId}/cancel`), code, err);
+      }
+      assert.equal(await ticketStatus(ticketId), status, `phiếu ${status} không đổi`);
+      const own = await as('rep_a', 'GET', `/tickets/${ticketId}`);
+      assert.equal(own.status, 200, `chủ hồ sơ xem phiếu ${status}`);
+      assert.equal(own.body.data.ticket.status, status);
+      assert.equal(own.body.data.waitingAhead === null, status !== 'WAITING', 'waitingAhead chỉ có khi WAITING');
+    }
+    await cancelAllActive();
+  });
+
+  await t.test('AM-03 tickets of an earlier (closed) session keep the same rules', async () => {
+    // DỮ LIỆU THỬ: một phiên đã đóng (đúng ràng buộc vòng đời) có một phiếu COMPLETED của P002.
+    const old = await one(`INSERT INTO queue_sessions (status, opened_by, stopped_by, stopped_at, closed_by, closed_at, last_issued_number)
+      VALUES ('CLOSED', $1, $1, statement_timestamp(), $1, statement_timestamp(), 1) RETURNING session_id`, [ID.staff]);
+    assert.ok(old?.session_id, 'tạo được phiên đã đóng để thử');
+    const row = await one(`INSERT INTO tickets (session_id, patient_id, issued_by_user_id, request_id, number, status)
+      VALUES ($1, $2, $3, $4, 1, 'COMPLETED') RETURNING ticket_id`, [old.session_id, patient.P002, ID.staff, randomUUID()]);
+    assert.equal((await as('rep_a', 'GET', `/tickets/${row.ticket_id}`)).status, 200, 'chủ hồ sơ vẫn xem được phiếu phiên cũ');
+    for (const who of [...FOREIGN, 'staff_01']) {
+      await denied(`${who} xem phiếu phiên cũ`, () => as(who, 'GET', `/tickets/${row.ticket_id}`), 403, 'FORBIDDEN');
+      await denied(`${who} hủy phiếu phiên cũ`, () => as(who, 'POST', `/tickets/${row.ticket_id}/cancel`), 403, 'FORBIDDEN');
+    }
+    await denied('rep_b lấy số vào phiên cũ cho hồ sơ P002',
+      () => as('rep_b', 'POST', '/tickets', { patientId: patient.P002, sessionId: old.session_id, requestId: randomUUID() }), 403, 'FORBIDDEN');
+  });
+
+  await t.test('AM-04 rights are read from the database on every request, not cached in the session', async () => {
+    await cancelAllActive();
+    const mine = (await as('rep_b', 'POST', '/tickets', issueBody(patient.P003))).body.data.ticket.ticketId;
+    assert.equal((await as('rep_b', 'GET', `/tickets/${mine}`)).status, 200);
+
+    // Thu hồi quyền khi phiên vẫn còn: bị từ chối ngay, không cần đăng nhập lại.
+    await pool.query('DELETE FROM patient_access WHERE user_id = $1 AND patient_id = $2', [ID.repB, patient.P003]);
+    await denied('rep_b xem phiếu sau khi bị thu hồi P003', () => as('rep_b', 'GET', `/tickets/${mine}`), 403, 'FORBIDDEN');
+    await denied('rep_b hủy phiếu sau khi bị thu hồi P003', () => as('rep_b', 'POST', `/tickets/${mine}/cancel`), 403, 'FORBIDDEN');
+    await denied('rep_b lấy số cho P003 sau khi bị thu hồi', () => as('rep_b', 'POST', '/tickets', issueBody(patient.P003)), 403, 'FORBIDDEN');
+    assert.deepEqual((await as('rep_b', 'GET', '/patients')).body.data.map((p) => p.code), ['P001']);
+    await pool.query('INSERT INTO patient_access (user_id, patient_id) VALUES ($1, $2)', [ID.repB, patient.P003]);
+    assert.equal((await as('rep_b', 'GET', `/tickets/${mine}`)).status, 200, 'cấp lại quyền thì dùng lại được');
+
+    // Cấp quyền mới có hiệu lực ngay, và thu hồi thì mất ngay.
+    const p002 = await ticketIn('P002', 'WAITING');
+    await denied('rep_c chưa có quyền P002', () => as('rep_c', 'GET', `/tickets/${p002}`), 403, 'FORBIDDEN');
+    const rep_c = (await one('SELECT user_id FROM users WHERE username = $1', ['rep_c'])).user_id;
+    await pool.query('INSERT INTO patient_access (user_id, patient_id) VALUES ($1, $2)', [rep_c, patient.P002]);
+    assert.equal((await as('rep_c', 'GET', `/tickets/${p002}`)).status, 200, 'được cấp P002 thì xem được');
+    await pool.query('DELETE FROM patient_access WHERE user_id = $1 AND patient_id = $2', [rep_c, patient.P002]);
+    await denied('rep_c bị thu hồi P002', () => as('rep_c', 'GET', `/tickets/${p002}`), 403, 'FORBIDDEN');
+
+    // Vai trò cũng đọc từ CSDL: đổi vai trò thì quyền theo vai trò đổi ngay; người dùng bị xóa thì 401.
+    const temp = randomUUID();
+    await pool.query(`INSERT INTO users (user_id, username, display_name, password_hash, role)
+      SELECT $1, 'rep_tmp', 'Tài khoản tạm', password_hash, 'REPRESENTATIVE' FROM users WHERE username = 'rep_a'`, [temp]);
+    const tmp = (await login('rep_tmp')).cookie;
+    assert.equal((await request('GET', '/patients', { cookie: tmp })).status, 200);
+    const waiting = `/queue/waiting?sessionId=${sessionId}`;
+    await denied('đại diện chưa là nhân viên gọi API quầy', () => request('GET', waiting, { cookie: tmp }), 403, 'FORBIDDEN');
+    await pool.query(`UPDATE users SET role = 'STAFF' WHERE user_id = $1`, [temp]);
+    await denied('đổi sang STAFF: API hồ sơ bị từ chối ngay', () => request('GET', '/patients', { cookie: tmp }), 403, 'FORBIDDEN');
+    assert.equal((await request('GET', waiting, { cookie: tmp })).status, 200, 'đổi sang STAFF: API quầy mở ngay');
+    await pool.query('DELETE FROM users WHERE user_id = $1', [temp]);
+    await denied('người dùng bị xóa: phiên cũ bị từ chối', () => request('GET', '/auth/me', { cookie: tmp }), 401, 'UNAUTHENTICATED');
+    assert.equal(await hasSession(tmp), false, 'phiên của người dùng đã xóa bị hủy khỏi store');
+    await cancelAllActive();
+  });
+
+  await t.test('AM-05 identity comes only from the server session: forged cookies, headers, query and body fields are ignored', async () => {
+    const ticketId = await ticketIn('P002', 'WAITING');
+    const own = await login('rep_b');
+    const sid = sidOf(own.cookie);
+    const forged = [
+      `${SESSION_COOKIE_NAME}=s%3A${sid}.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`, // đúng sid, sai chữ ký
+      `${SESSION_COOKIE_NAME}=${sid}`, // sid trần, không ký
+      `${SESSION_COOKIE_NAME}=s%3A${randomUUID()}.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`, // sid không tồn tại
+    ];
+    for (const cookie of forged) {
+      for (const [method, path] of [['GET', '/auth/me'], ['GET', '/patients'], ['GET', `/tickets/${ticketId}`], ['GET', '/queue/waiting'], ['GET', '/sessions/current']]) {
+        await denied(`cookie giả ${method} ${path}`, () => request(method, path, { cookie }), 401, 'UNAUTHENTICATED');
+      }
+    }
+    // Tự khai vai trò/người dùng qua header, query hoặc thân yêu cầu không đổi người gọi.
+    const claim = { 'X-User-Id': ID.staff, 'X-Role': 'STAFF', 'X-Forwarded-User': 'staff_01', Authorization: `Bearer ${ID.staff}` };
+    await denied('rep_b tự khai STAFF qua header gọi API quầy',
+      () => request('GET', `/queue/waiting?role=STAFF&userId=${ID.staff}`, { cookie: own.cookie, headers: claim }), 403, 'FORBIDDEN');
+    await denied('người chưa đăng nhập tự khai STAFF',
+      () => request('GET', '/queue/waiting', { headers: claim }), 401, 'UNAUTHENTICATED');
+    await denied('rep_b tự khai là rep_a qua header xem phiếu P002',
+      () => request('GET', `/tickets/${ticketId}`, { cookie: own.cookie, headers: { 'X-User-Id': ID.repA } }), 403, 'FORBIDDEN');
+    const list = await request('GET', `/patients?userId=${ID.repA}`, { cookie: own.cookie, headers: { 'X-User-Id': ID.repA } });
+    assert.equal(list.status, 200);
+    assert.deepEqual(list.body.data.map((p) => p.code).sort(), ['P001', 'P003'], 'danh sách vẫn theo phiên, không theo userId tự khai');
+    await request('POST', '/auth/logout', { cookie: own.cookie });
+    await cancelAllActive();
+  });
+
+  await t.test('AM-06 hostile identifiers and origins are rejected without changing data or failing with 5xx', async () => {
+    const ticketId = await ticketIn('P002', 'WAITING');
+    const lower = ticketId.toLowerCase();
+    const bad = ["' OR '1'='1", '1; DROP TABLE tickets;--', '../../etc/passwd', '%00', 'x'.repeat(400), '00000000-0000-0000-0000-00000000000g'];
+    for (const value of bad) {
+      for (const who of ['rep_a', 'rep_b']) {
+        const label = `${who} id=${value.slice(0, 20)}`;
+        await denied(`${label} xem`, () => as(who, 'GET', `/tickets/${encodeURIComponent(value)}`), 400, 'VALIDATION_ERROR');
+        await denied(`${label} hủy`, () => as(who, 'POST', `/tickets/${encodeURIComponent(value)}/cancel`), 400, 'VALIDATION_ERROR');
+        await denied(`${label} patientId`, () => as(who, 'GET', `/tickets/active?patientId=${encodeURIComponent(value)}&sessionId=${sessionId}`), 400, 'VALIDATION_ERROR');
+        await denied(`${label} lấy số`, () => as(who, 'POST', '/tickets', { patientId: value, sessionId, requestId: randomUUID() }), 400, 'VALIDATION_ERROR');
+      }
+      await denied(`staff id=${value.slice(0, 20)} quầy`, () => as('staff_01', 'POST', `/queue/tickets/${encodeURIComponent(value)}/start`), 400, 'VALIDATION_ERROR');
+    }
+    // Chữ HOA của cùng UUID vẫn là cùng một phiếu: không được vượt qua kiểm tra quyền, cũng không bị khóa oan chủ phiếu.
+    await denied('rep_b xem phiếu P002 bằng UUID viết hoa', () => as('rep_b', 'GET', `/tickets/${lower.toUpperCase()}`), 403, 'FORBIDDEN');
+    assert.equal((await as('rep_a', 'GET', `/tickets/${lower.toUpperCase()}`)).status, 200, 'chủ hồ sơ dùng UUID viết hoa');
+    // Tham số lặp hoặc dạng mảng: không được hiểu thành "mọi hồ sơ" hay lấy hồ sơ đầu tiên của người khác.
+    const arrayQueries = [
+      `patientId=${patient.P003}&patientId=${patient.P002}&sessionId=${sessionId}`,
+      `patientId[]=${patient.P002}&sessionId=${sessionId}`,
+      `patientId=${patient.P002}&patientId=${patient.P003}&sessionId=${sessionId}`,
+    ];
+    for (const query of arrayQueries) {
+      const before = await snapshot();
+      const res = await as('rep_b', 'GET', `/tickets/active?${query}`);
+      assert.ok([400, 403].includes(res.status), `rep_b ?${query.slice(0, 30)}: status ${res.status}`);
+      assert.equal(res.body?.data, undefined, 'không trả dữ liệu');
+      assert.deepEqual(await snapshot(), before);
+    }
+    // Nguồn yêu cầu: ghi từ Origin lạ hoặc trình duyệt thiếu Origin bị chặn trước mọi nghiệp vụ, kể cả với chủ hồ sơ hợp lệ.
+    const own = await ticketIn('P003', 'WAITING');
+    await cancelAllActive();
+    for (const [label, headers] of [['Origin lạ', { Origin: 'https://evil.example' }], ['Origin null', { Origin: 'null' }]]) {
+      await denied(`rep_b lấy số với ${label}`, () => request('POST', '/tickets',
+        { cookie: jar.rep_b, json: issueBody(patient.P003), headers }), 403, 'FORBIDDEN');
+      await denied(`rep_b hủy với ${label}`, () => request('POST', `/tickets/${own}/cancel`, { cookie: jar.rep_b, headers }), 403, 'FORBIDDEN');
+      await denied(`staff gọi quầy với ${label}`, () => request('POST', '/queue/call-next', { cookie: jar.staff_01, json: { sessionId }, headers }), 403, 'FORBIDDEN');
+    }
+    const noOrigin = await fetch(`${base}/tickets`, { method: 'POST', headers: { Cookie: jar.rep_b, 'Content-Type': 'application/json', 'Sec-Fetch-Site': 'cross-site' },
+      body: JSON.stringify(issueBody(patient.P003)) });
+    assert.equal(noOrigin.status, 403, 'trình duyệt thiếu Origin');
+    await cancelAllActive();
+  });
+
+  await t.test('AM-07 no existence oracle for profiles: unknown and out-of-grant patientId answer identically', async () => {
+    const unknown = randomUUID();
+    const pair = async (build) => {
+      const a = await build(patient.P002);
+      const b = await build(unknown);
+      assert.equal(a.status, b.status, 'cùng mã trạng thái');
+      assert.deepEqual(a.body, b.body, 'cùng nội dung lỗi');
+      assert.equal(a.status, 403);
+    };
+    await pair((id) => as('rep_b', 'POST', '/tickets', { patientId: id, sessionId, requestId: randomUUID() }));
+    await pair((id) => as('rep_b', 'GET', `/tickets/active?patientId=${id}&sessionId=${sessionId}`));
+  });
+
+  await t.test('AM-08 JSON exposure: private fields stay out of responses to every role, and /public/board is a fixed allowlist', async () => {
+    const ticketId = await ticketIn('P002', 'CALLED');
+    // Phiếu: đúng tám trường, không có issued_by_user_id, request_id hay định danh người dùng.
+    const view = await as('rep_a', 'GET', `/tickets/${ticketId}`);
+    assert.deepEqual(Object.keys(view.body.data).sort(), ['ticket', 'waitingAhead']);
+    assert.deepEqual(Object.keys(view.body.data.ticket).sort(), TICKET_KEYS);
+    for (const secret of [ID.staff, ID.repA, ID.repB, 'issued', 'request', 'username', 'password', 'scrypt']) {
+      assert.equal(JSON.stringify(view.body).includes(secret), false, `phiếu không lộ ${secret}`);
+    }
+    // Đăng nhập, /auth/me, /patients, /sessions/current: đúng trường, không có hash hay thông tin người khác.
+    const loginRes = await request('POST', '/auth/login', { json: { username: 'rep_a', password: 'Demo@12345' } });
+    assert.deepEqual(Object.keys(loginRes.body.data).sort(), ['expiresAt', 'user']);
+    assert.deepEqual(Object.keys(loginRes.body.data.user).sort(), ['displayName', 'role', 'userId']);
+    assert.equal(/scrypt|password|hash/i.test(JSON.stringify(loginRes.body)), false, 'đăng nhập không lộ mật khẩu hay hash');
+    const me = await as('rep_a', 'GET', '/auth/me');
+    assert.deepEqual(Object.keys(me.body.data).sort(), ['displayName', 'role', 'userId']);
+    const own = await as('rep_a', 'GET', '/patients');
+    for (const p of own.body.data) assert.deepEqual(Object.keys(p).sort(), ['code', 'displayName', 'patientId']);
+    for (const who of ['rep_a', 'rep_b', 'rep_c', 'staff_01']) {
+      const res = await as(who, 'GET', '/sessions/current');
+      assert.equal(res.status, 200, `${who} đọc phiên hiện tại (AUTH)`);
+      assert.deepEqual(Object.keys(res.body.data).sort(), ['closedAt', 'lastIssuedNumber', 'openedAt', 'sessionId', 'status', 'stoppedAt']);
+    }
+    await denied('chưa đăng nhập đọc phiên hiện tại', () => as(null, 'GET', '/sessions/current'), 401, 'UNAUTHENTICATED');
+    // Lỗi: chỉ { error: { code, message[, details] } }, không nhắc mã phiếu, hồ sơ hay người dùng của người khác.
+    const errors = [
+      await as('rep_b', 'GET', `/tickets/${ticketId}`),
+      await as('rep_b', 'POST', `/tickets/${ticketId}/cancel`),
+      await as('rep_b', 'GET', '/queue/waiting'),
+      await as(null, 'GET', `/tickets/${ticketId}`),
+    ];
+    for (const res of errors) {
+      assert.deepEqual(Object.keys(res.body), ['error']);
+      assert.ok(Object.keys(res.body.error).every((k) => ['code', 'message', 'details'].includes(k)));
+      for (const secret of [ticketId, patient.P002, 'P002', ID.repA, ID.staff, 'rep_a', 'staff_01']) {
+        assert.equal(JSON.stringify(res.body).includes(secret), false, `lỗi không lộ ${secret}`);
+      }
+    }
+    // Bảng công khai: allowlist cố định; tham số tự thêm không lọc hay lộ dữ liệu riêng; không phụ thuộc người gọi.
+    const plain = await as(null, 'GET', '/public/board');
+    assert.deepEqual(Object.keys(plain.body.data).sort(), ['currentTicket', 'updatedAt', 'waitingNumbers']);
+    assert.deepEqual(Object.keys(plain.body.data.currentTicket).sort(), ['number', 'status'], 'phiếu đang gọi chỉ có số và trạng thái');
+    for (const who of [null, 'rep_a', 'rep_b', 'rep_c', 'staff_01']) {
+      const probe = await as(who, 'GET', `/public/board?patientId=${patient.P002}&ticketId=${ticketId}&userId=${ID.repA}&sessionId=${sessionId}`);
+      assert.equal(probe.status, 200);
+      assert.deepEqual({ ...probe.body.data, updatedAt: null }, { ...plain.body.data, updatedAt: null }, `${who ?? 'anon'}: tham số thêm không đổi bảng`);
+      const text = JSON.stringify(probe.body);
+      for (const secret of [ticketId, sessionId, ...Object.values(patient), ...PROFILES, ID.repA, ID.repB, ID.staff, 'rep_a', 'issued', 'requestId']) {
+        assert.equal(text.includes(secret), false, `bảng công khai (${who ?? 'anon'}) không lộ ${secret}`);
+      }
+    }
+    await cancelAllActive();
+  });
+
+  // Chạy CUỐI: ca này đóng phiên dùng chung để có đối chứng cho thao tác STAFF.
+  await t.test('AM-09 session lifecycle writes are STAFF-only: open, stop and close change nothing for other callers', async () => {
+    await cancelAllActive();
+    const before = await sessionRow();
+    for (const who of [null, 'rep_a', 'rep_b', 'rep_c']) {
+      const err = who ? 403 : 401;
+      const code = who ? 'FORBIDDEN' : 'UNAUTHENTICATED';
+      await denied(`${who ?? 'anon'} mở phiên`, () => as(who, 'POST', '/sessions', {}), err, code);
+      await denied(`${who ?? 'anon'} dừng phiên`, () => as(who, 'POST', `/sessions/${sessionId}/stop`, {}), err, code);
+      await denied(`${who ?? 'anon'} đóng phiên`, () => as(who, 'POST', `/sessions/${sessionId}/close`, {}), err, code);
+      assert.deepEqual(await sessionRow(), before, `${who ?? 'anon'}: phiên không đổi`);
+    }
+    // Đối chứng: STAFF dừng rồi đóng được; sau đó đại diện vẫn không mở được phiên mới, STAFF mở được.
+    assert.equal((await as('staff_01', 'POST', `/sessions/${sessionId}/stop`, {})).body.data.status, 'STOPPED');
+    for (const who of ['rep_a', 'rep_b']) {
+      await denied(`${who} đóng phiên đã dừng`, () => as(who, 'POST', `/sessions/${sessionId}/close`, {}), 403, 'FORBIDDEN');
+    }
+    assert.equal((await sessionRow()).status, 'STOPPED', 'phiên vẫn STOPPED sau các lần đóng trái quyền');
+    assert.equal((await as('staff_01', 'POST', `/sessions/${sessionId}/close`, {})).body.data.status, 'CLOSED');
+    const sessionsAfterClose = (await sessionRow()).sessions;
+    for (const who of [null, 'rep_a', 'rep_b', 'rep_c']) {
+      await denied(`${who ?? 'anon'} mở phiên mới khi chưa có phiên`, () => as(who, 'POST', '/sessions', {}), who ? 403 : 401, who ? 'FORBIDDEN' : 'UNAUTHENTICATED');
+    }
+    assert.equal((await sessionRow()).sessions, sessionsAfterClose, 'không có phiên mới do người không có quyền');
+    assert.equal((await as('staff_01', 'POST', '/sessions', {})).status, 201, 'STAFF mở được phiên mới');
+  });
 });

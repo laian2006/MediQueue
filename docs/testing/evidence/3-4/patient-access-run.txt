@@ -1,0 +1,29 @@
+# Lần chạy ngày 2026-12-09 (UTC), container Ubuntu 24.04
+# node v22.23.5, psql (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1), npm ci theo package-lock.json
+# Lệnh: TEST_DATABASE_URL=... node --test tests/integration/patient-access.test.js
+    ok 1 - MX-01 matrix: account × profile × operation (list, issue, active, view, cancel)
+    ok 2 - MX-02 two representatives of the same profile: rights follow the patient, not who issued
+    ok 3 - MX-03 swapping ticketId, patientId or extra fields for data outside the grant changes nothing
+    ok 4 - LO-01 logout destroys the server session, clears the cookie and the old cookie gets 401
+    ok 5 - LO-02 logout needs a session and takes no body; a bad request keeps the session alive
+    ok 6 - LO-03 logout only ends the caller's own session; other users and other browsers stay signed in
+    ok 7 - LO-04 new login after logout gets a NEW session id; the old one stays dead
+    ok 8 - SW-01 switching account in the same browser keeps nothing of the previous account
+    ok 9 - EX-01 absolute 8h expiry is fixed at login, never extended by activity, and expired sessions are destroyed
+    ok 10 - AM-01 queue operations are STAFF-only: no other caller changes a ticket (write endpoints)
+    ok 11 - AM-02 ticket in any status: a foreign caller gets 403 for view and cancel, never a status-based answer
+    ok 12 - AM-03 tickets of an earlier (closed) session keep the same rules
+    ok 13 - AM-04 rights are read from the database on every request, not cached in the session
+    ok 14 - AM-05 identity comes only from the server session: forged cookies, headers, query and body fields are ignored
+    ok 15 - AM-06 hostile identifiers and origins are rejected without changing data or failing with 5xx
+    ok 16 - AM-07 no existence oracle for profiles: unknown and out-of-grant patientId answer identically
+    ok 17 - AM-08 JSON exposure: private fields stay out of responses to every role, and /public/board is a fixed allowlist
+    ok 18 - AM-09 session lifecycle writes are STAFF-only: open, stop and close change nothing for other callers
+ok 1 - WBS 2.5: multi-representative access and logout on the shared app with PostgreSQL
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
