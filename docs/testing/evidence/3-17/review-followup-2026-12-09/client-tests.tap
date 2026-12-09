@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: each role goes to its own area; unknown role goes home
+ok 1 - each role goes to its own area; unknown role goes home
+  ---
+  duration_ms: 1.9941
+  type: 'test'
+  ...
+# Subtest: form validation asks for both fields; the password is not trimmed
+ok 2 - form validation asks for both fields; the password is not trimmed
+  ---
+  duration_ms: 0.8141
+  type: 'test'
+  ...
+# Subtest: error messages: wrong credentials, bad input, forbidden origin, network
+ok 3 - error messages: wrong credentials, bad input, forbidden origin, network
+  ---
+  duration_ms: 1.425
+  type: 'test'
+  ...
+# Subtest: only 401 counts as unauthenticated
+ok 4 - only 401 counts as unauthenticated
+  ---
+  duration_ms: 0.2613
+  type: 'test'
+  ...
+# Subtest: WBS 2.5: logout succeeds when the server confirms
+ok 5 - WBS 2.5: logout succeeds when the server confirms
+  ---
+  duration_ms: 2.2578
+  type: 'test'
+  ...
+# Subtest: WBS 2.5: a 401 on logout means the session is already gone, so it counts as done
+ok 6 - WBS 2.5: a 401 on logout means the session is already gone, so it counts as done
+  ---
+  duration_ms: 0.3497
+  type: 'test'
+  ...
+# Subtest: WBS 2.5: network, 5xx and 403 errors are NOT reported as logged out
+ok 7 - WBS 2.5: network, 5xx and 403 errors are NOT reported as logged out
+  ---
+  duration_ms: 0.6026
+  type: 'test'
+  ...
+# Subtest: WBS 2.5: authApi.logout posts to /auth/logout with no body and credentials
+ok 8 - WBS 2.5: authApi.logout posts to /auth/logout with no body and credentials
+  ---
+  duration_ms: 38.4709
+  type: 'test'
+  ...
+# Subtest: WBS 2.5 r2: a login/logout in tab B invalidates tab A through the storage event
+ok 9 - WBS 2.5 r2: a login/logout in tab B invalidates tab A through the storage event
+  ---
+  duration_ms: 1.4189
+  type: 'test'
+  ...
+# Subtest: WBS 2.5 r2: the tab that announced does not invalidate itself
+ok 10 - WBS 2.5 r2: the tab that announced does not invalidate itself
+  ---
+  duration_ms: 1.0633
+  type: 'test'
+  ...
+# Subtest: WBS 2.5 r2: a missed storage event is caught when the tab regains focus or becomes visible
+ok 11 - WBS 2.5 r2: a missed storage event is caught when the tab regains focus or becomes visible
+  ---
+  duration_ms: 0.8998
+  type: 'test'
+  ...
+# Subtest: WBS 2.5 r2: a tab opened before any announce still detects the first change
+ok 12 - WBS 2.5 r2: a tab opened before any announce still detects the first change
+  ---
+  duration_ms: 0.2678
+  type: 'test'
+  ...
+# Subtest: WBS 2.5 r2: unrelated storage keys, cleared values and unsubscribed tabs are ignored
+ok 13 - WBS 2.5 r2: unrelated storage keys, cleared values and unsubscribed tabs are ignored
+  ---
+  duration_ms: 0.5114
+  type: 'test'
+  ...
+# Subtest: WBS 2.5 r2: blocked or missing storage never throws
+ok 14 - WBS 2.5 r2: blocked or missing storage never throws
+  ---
+  duration_ms: 0.8269
+  type: 'test'
+  ...
+# Subtest: WBS 2.5 r2: a successful login announces a session change, a failed login does not
+ok 15 - WBS 2.5 r2: a successful login announces a session change, a failed login does not
+  ---
+  duration_ms: 2.5336
+  type: 'test'
+  ...
+# Subtest: board uses the public endpoint, preserves cancellation and validates successful responses
+ok 16 - board uses the public endpoint, preserves cancellation and validates successful responses
+  ---
+  duration_ms: 3.0551
+  type: 'test'
+  ...
+# Subtest: slow request never overlaps; next successful snapshot replaces old numbers
+ok 17 - slow request never overlaps; next successful snapshot replaces old numbers
+  ---
+  duration_ms: 3.215
+  type: 'test'
+  ...
+# Subtest: failure reports an error, retries and recovers without synthesizing data
+ok 18 - failure reports an error, retries and recovers without synthesizing data
+  ---
+  duration_ms: 1.5743
+  type: 'test'
+  ...
+# Subtest: cleanup aborts pending fetch and ignores late completion
+ok 19 - cleanup aborts pending fetch and ignores late completion
+  ---
+  duration_ms: 2.2819
+  type: 'test'
+  ...
+# Subtest: 2.17 counts down T from the last call and reaches 0 exactly at T
+ok 20 - 2.17 counts down T from the last call and reaches 0 exactly at T
+  ---
+  duration_ms: 2.443
+  type: 'test'
+  ...
+# Subtest: 2.17 uses the server clock offset, not the browser clock
+ok 21 - 2.17 uses the server clock offset, not the browser clock
+  ---
+  duration_ms: 2.3439
+  type: 'test'
+  ...
+# Subtest: 2.17 recall restarts T because lastCalledAt moves
+ok 22 - 2.17 recall restarts T because lastCalledAt moves
+  ---
+  duration_ms: 0.2251
+  type: 'test'
+  ...
+# Subtest: 2.17 no countdown without a CALLED ticket or server T
+ok 23 - 2.17 no countdown without a CALLED ticket or server T
+  ---
+  duration_ms: 0.1809
+  type: 'test'
+  ...
+# Subtest: staff API uses the 1.11 endpoints through http.js with cookies
+ok 24 - staff API uses the 1.11 endpoints through http.js with cookies
+  ---
+  duration_ms: 33.9425
+  type: 'test'
+  ...
+# Subtest: server rejections keep error.code for StaffPage
+ok 25 - server rejections keep error.code for StaffPage
+  ---
+  duration_ms: 2.2344
+  type: 'test'
+  ...
+# Subtest: 2.16 ticket actions post to the 2.10 endpoints without body or query
+ok 26 - 2.16 ticket actions post to the 2.10 endpoints without body or query
+  ---
+  duration_ms: 1.1998
+  type: 'test'
+  ...
+# Subtest: 2.16 ticket action rejections keep error.code
+ok 27 - 2.16 ticket action rejections keep error.code
+  ---
+  duration_ms: 1.2826
+  type: 'test'
+  ...
+# Subtest: 2.17 NO_SHOW_TOO_EARLY keeps details.remainingSeconds for the message
+ok 28 - 2.17 NO_SHOW_TOO_EARLY keeps details.remainingSeconds for the message
+  ---
+  duration_ms: 0.4242
+  type: 'test'
+  ...
+# Subtest: JSON, session credentials and AbortSignal are preserved
+ok 29 - JSON, session credentials and AbortSignal are preserved
+  ---
+  duration_ms: 36.9248
+  type: 'test'
+  ...
+# Subtest: structured API failures and invalid JSON are errors, never success
+ok 30 - structured API failures and invalid JSON are errors, never success
+  ---
+  duration_ms: 1.8214
+  type: 'test'
+  ...
+# Subtest: network errors propagate and 204 has no body
+ok 31 - network errors propagate and 204 has no body
+  ---
+  duration_ms: 0.5181
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 266.6808
