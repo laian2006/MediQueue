@@ -57,7 +57,7 @@ test('1.20: số lấy ở /patient và gọi ở /staff tự đồng bộ lên 
   assert.equal((await called).status(), 200);
   const staffCurrent = staffPage.getByRole('region', { name: 'Lượt hiện tại' });
   await staffCurrent.getByText('Quầy bận', { exact: true }).waitFor();
-  await staffCurrent.getByText('1', { exact: true }).waitFor();
+  await staffCurrent.getByText('001', { exact: true }).waitFor();
   await boardPage.getByRole('region', { name: 'Số đang được gọi' }).getByText('001', { exact: true }).waitFor();
   await staffWaiting.filter({ hasText: /^1$/ }).waitFor({ state: 'detached' });
   await boardWaiting.filter({ hasText: /^001$/ }).waitFor({ state: 'detached' });

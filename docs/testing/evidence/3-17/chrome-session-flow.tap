@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: 2.2/3.1: session controls and full UI round trip
+    # Subtest: opens once, syncs another window, stops and closes an empty session
+    ok 1 - opens once, syncs another window, stops and closes an empty session
+      ---
+      duration_ms: 9764.597
+      type: 'test'
+      ...
+    # Subtest: new session starts at zero; real tickets arrive in both windows
+    ok 2 - new session starts at zero; real tickets arrive in both windows
+      ---
+      duration_ms: 2666.2612
+      type: 'test'
+      ...
+    # Subtest: double stop sends once; STOPPED rejects new tickets and keeps old tickets
+    ok 3 - double stop sends once; STOPPED rejects new tickets and keeps old tickets
+      ---
+      duration_ms: 3453.5203
+      type: 'test'
+      ...
+    # Subtest: close refuses active tickets; real cancellations allow close and clear the other window
+    ok 4 - close refuses active tickets; real cancellations allow close and clear the other window
+      ---
+      duration_ms: 2556.7981
+      type: 'test'
+      ...
+    # Subtest: lost stop response shows uncertainty and reloads the committed state
+    ok 5 - lost stop response shows uncertainty and reloads the committed state
+      ---
+      duration_ms: 174.2651
+      type: 'test'
+      ...
+    # Subtest: 360px layout remains within the viewport
+    ok 6 - 360px layout remains within the viewport
+      ---
+      duration_ms: 129.1849
+      type: 'test'
+      ...
+    # Subtest: 3.1 UI-only lifecycle: login, open, issue, stop, call, start, complete and close
+    ok 7 - 3.1 UI-only lifecycle: login, open, issue, stop, call, start, complete and close
+      ---
+      duration_ms: 1085.0337
+      type: 'test'
+      ...
+    # Subtest: 3.1 next UI session issues number 1 with a different ID and preserves completed history
+    ok 8 - 3.1 next UI session issues number 1 with a different ID and preserves completed history
+      ---
+      duration_ms: 3240.7356
+      type: 'test'
+      ...
+    1..8
+ok 1 - 2.2/3.1: session controls and full UI round trip
+  ---
+  duration_ms: 25747.5056
+  type: 'test'
+  ...
+1..1
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25926.8493

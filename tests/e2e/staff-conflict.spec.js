@@ -176,7 +176,7 @@ test('2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm
     // Hai cửa sổ cùng khớp máy chủ: quầy rảnh, còn số 3 chờ.
     for (const page of [pageA, pageB]) {
       await message(page, 'Chưa có lượt nào đang được gọi.').waitFor();
-      assert.deepEqual(await page.locator('.staff-queue strong').allInnerTexts(), ['3']);
+      assert.deepEqual(await page.locator('.staff-queue strong').allInnerTexts(), ['003']);
     }
   });
 

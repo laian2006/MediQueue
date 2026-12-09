@@ -83,7 +83,7 @@ test('2.2/3.1: session controls and full UI round trip', { timeout: 150_000 }, a
       patientId: tickets[0].patientId, requestId: randomUUID() } });
     assert.equal(response.status(), 409);
     assert.equal((await response.json()).error.code, 'INVALID_STATE');
-    assert.deepEqual(await page.locator('.staff-queue strong').allInnerTexts(), ['1', '2']);
+    assert.deepEqual(await page.locator('.staff-queue strong').allInnerTexts(), ['001', '002']);
   });
 
   await t.test('close refuses active tickets; real cancellations allow close and clear the other window', async () => {

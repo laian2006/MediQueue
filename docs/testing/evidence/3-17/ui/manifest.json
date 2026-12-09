@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Saigon",
+  "beforeApplicationSHA": "f5b40d998d8aac9eedc07c31515492db848cde3e",
+  "afterCodeSHA": "6122da127b5d148f67a47ffc537fcc6c677a3667",
+  "data": "Simulated seeded patients/tickets in isolated PostgreSQL 18.6 databases; actual Express/React UI, not HTML mockups",
+  "screenshots": "before/after at 360,390,768,1024,1440; further states after",
+  "limitations": [
+    "shared tokens/header handoff pending",
+    "200% text enlargement tested; browser zoom not tested"
+  ]
+}

@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: 2.5: đăng xuất và chuyển tài khoản trên giao diện thật
+    # Subtest: UI-01 nút đăng xuất chỉ hiện ở khu vực cần đăng nhập
+    ok 1 - UI-01 nút đăng xuất chỉ hiện ở khu vực cần đăng nhập
+      ---
+      duration_ms: 1135.9575
+      type: 'test'
+      ...
+    # Subtest: UI-02 đăng xuất: về /login, cookie bị xóa, cookie cũ bị từ chối 401
+    ok 2 - UI-02 đăng xuất: về /login, cookie bị xóa, cookie cũ bị từ chối 401
+      ---
+      duration_ms: 79.1753
+      type: 'test'
+      ...
+    # Subtest: UI-03 chuyển sang rep_b: không còn hồ sơ P002 của rep_a
+    ok 3 - UI-03 chuyển sang rep_b: không còn hồ sơ P002 của rep_a
+      ---
+      duration_ms: 199.1472
+      type: 'test'
+      ...
+    # Subtest: UI-04 tab cũ không tải lại: đăng xuất ở tab khác thì tab cũ tự về /login, không hiện dữ liệu cũ
+    ok 4 - UI-04 tab cũ không tải lại: đăng xuất ở tab khác thì tab cũ tự về /login, không hiện dữ liệu cũ
+      ---
+      duration_ms: 241.2304
+      type: 'test'
+      ...
+    # Subtest: UI-05 mất mạng khi đăng xuất: không báo đã đăng xuất, thử lại được
+    ok 5 - UI-05 mất mạng khi đăng xuất: không báo đã đăng xuất, thử lại được
+      ---
+      duration_ms: 246.6838
+      type: 'test'
+      ...
+    # Subtest: UI-06 hai tab không tải lại: tab cũ đang mở P002 và phiếu của rep_a bị xóa khi tab kia đổi sang rep_b
+    ok 6 - UI-06 hai tab không tải lại: tab cũ đang mở P002 và phiếu của rep_a bị xóa khi tab kia đổi sang rep_b
+      ---
+      duration_ms: 823.4717
+      type: 'test'
+      ...
+    # Subtest: UI-07 màn hình quầy: đăng xuất gỡ màn hình, dừng polling; rep_b không gọi được API quầy
+    ok 7 - UI-07 màn hình quầy: đăng xuất gỡ màn hình, dừng polling; rep_b không gọi được API quầy
+      ---
+      duration_ms: 4173.5468
+      type: 'test'
+      ...
+    1..7
+ok 1 - 2.5: đăng xuất và chuyển tài khoản trên giao diện thật
+  ---
+  duration_ms: 8381.0332
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8598.9554

@@ -2,6 +2,13 @@
 
 Chủ trì: Trần Quang Trung. Reviewer: Đặng Thành Đạt.
 
+UI 3.17 trên nhánh `task/3.17` được cập nhật ngày 09/12 theo #47 và thiết kế
+chung hiện hành: một header của App, toolbar phiên, current/waiting 54%/46%,
+mobile một cột, số ba chữ số và primary theo trạng thái. Dùng primitive/var
+mq-* với fallback scoped; chưa có tokens/header mới của Trực trên main tại
+lần kiểm tra. Xem `docs/testing/cases/3-17.md`, ảnh thật ở evidence/3-17 và
+`docs/demo/staff-guide.md`. Các mục dưới giữ lịch sử thiết kế/ghép từ Sprint 1–2.
+
 **UI hiện hành từ 09/12/2026:** thực hiện theo [thiết kế chung](../../architecture/shared-design-v1.0.md#thiết-kế-ui-thống-nhất) và [mẫu UI](../ui-reference.html#staff) kèm CSS cùng thư mục. Hai tệp wireframe tại đây đã ghi đè theo chuẩn mới. Mô tả dưới đây là hợp đồng tích hợp/trạng thái, không phải chuẩn màu/layout cũ. Một header chung của App; không giữ thêm staff-header. SessionPanel vẫn do An phụ trách. Chuẩn mới chưa đồng nghĩa UI runtime đã được triển khai.
 
 Trạng thái: 1.16 (UI, mock), 1.17 (nối API 1.11, SessionPanel 1.2, PostgreSQL

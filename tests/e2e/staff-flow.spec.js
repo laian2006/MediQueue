@@ -33,7 +33,7 @@ test('1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
     page.setDefaultTimeout(6000);
     return page;
   };
-  const queue = (page) => page.locator('.staff-queue strong').allInnerTexts();
+  const queue = async (page) => (await page.locator('.staff-queue strong').allInnerTexts()).map((n) => String(Number(n)));
   const queueLength = (page, n, timeout) => page.waitForFunction((count) => document.querySelectorAll('.staff-queue strong').length === count, n, { timeout });
   const callButton = (page) => page.getByRole('button', { name: /Gọi số tiếp theo|Đang gọi…/ });
   const callResponse = (page) => page.waitForResponse((r) => r.url().endsWith('/queue/call-next'));
@@ -169,7 +169,7 @@ test('1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
     await issueAll();
     // Cửa sổ A vẫn có thể đang hiện 1, 2, 3 cũ: chờ đúng số mới, không chỉ đủ độ dài.
     await pageA.waitForFunction(() => [...document.querySelectorAll('.staff-queue strong')]
-      .map((node) => node.textContent).join(',') === '4,5,6', null, { timeout: 7000 });
+      .map((node) => String(Number(node.textContent))).join(',') === '4,5,6', null, { timeout: 7000 });
     pageB = await frozenStaffPage(3);
   });
 
@@ -217,7 +217,7 @@ test('1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
       const b = [...document.querySelectorAll('button')].find((el) => el.textContent === 'Gọi lại');
       return b && !b.disabled;
     });
-    assert.equal(await pageA.locator('.staff-ticket-number').innerText(), '4');
+    assert.equal(await pageA.locator('.staff-ticket-number').innerText(), '004');
     assert.deepEqual(await waitingNumbers(), [5, 6]);
     // Thao tác tiếp vẫn thực hiện được sau khi đã đọc lại, không cấp số mới.
     await pageA.getByRole('button', { name: 'Gọi lại', exact: true }).click();
@@ -230,7 +230,7 @@ test('1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
     await staff.setOffline(true);
     try {
       await pageA.getByText('Dữ liệu bên dưới có thể đã cũ', { exact: false }).waitFor({ timeout: 8000 });
-      assert.equal(await pageA.locator('.staff-ticket-number').innerText(), '4');
+      assert.equal(await pageA.locator('.staff-ticket-number').innerText(), '004');
       assert.deepEqual(await queue(pageA), before.map(String));
       for (const name of ['Gọi số tiếp theo', 'Gọi lại', 'Bắt đầu tiếp nhận', 'Ghi vắng']) {
         assert.equal(await pageA.getByRole('button', { name, exact: true }).isDisabled(), true);
@@ -254,7 +254,7 @@ test('1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
     assert.equal((await response).status(), 409);
     await pageB.getByText('quầy đang có lượt khác', { exact: false }).waitFor();
     await queueLength(pageB, 2);
-    assert.equal(await pageB.locator('.staff-ticket-number').innerText(), '4');
+    assert.equal(await pageB.locator('.staff-ticket-number').innerText(), '004');
     assert.equal(await pageB.getByText('Máy chủ đã xác nhận', { exact: false }).count(), 0);
     assert.deepEqual(await waitingNumbers(), [5, 6]);
   });
