@@ -1,0 +1,17 @@
+▶ 2.5: đăng xuất và chuyển tài khoản trên giao diện thật
+  ✔ UI-01 nút đăng xuất chỉ hiện ở khu vực cần đăng nhập (1228.4243ms)
+  ✔ UI-02 đăng xuất: về /login, cookie bị xóa, cookie cũ bị từ chối 401 (207.0925ms)
+  ✔ UI-03 chuyển sang rep_b: không còn hồ sơ P002 của rep_a (457.6599ms)
+  ✔ UI-04 tab cũ không tải lại: đăng xuất ở tab khác thì tab cũ tự về /login, không hiện dữ liệu cũ (700.2788ms)
+  ✔ UI-05 mất mạng khi đăng xuất: không báo đã đăng xuất, thử lại được (550.8868ms)
+  ✔ UI-06 hai tab không tải lại: tab cũ đang mở P002 và phiếu của rep_a bị xóa khi tab kia đổi sang rep_b (1937.2949ms)
+  ✔ UI-07 màn hình quầy: đăng xuất gỡ màn hình, dừng polling; rep_b không gọi được API quầy (5125.3018ms)
+✔ 2.5: đăng xuất và chuyển tài khoản trên giao diện thật (13875.995ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14124.2538
