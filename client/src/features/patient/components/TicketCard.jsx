@@ -14,8 +14,8 @@ export default function TicketCard({ patient, ticketView }) {
   return (
     <div className="patient-ticket">
       <p className="patient-kicker">Số thứ tự của bạn</p>
-      <p className="patient-ticket-number" aria-label={`Số thứ tự ${ticket.number}`}>{ticket.number}</p>
-      <p className={`patient-status patient-status--${ticket.status.toLowerCase()}`}>{status.label}</p>
+      <p className="patient-ticket-number" aria-label={`Số thứ tự ${ticket.number}`}>{String(ticket.number).padStart(3, '0')}</p>
+      <p className={`patient-status mq-badge patient-status--${ticket.status.toLowerCase()}`}>{status.label}</p>
       <p className="patient-ticket-message">{status.message}</p>
       <dl className="patient-ticket-details">
         <div><dt>Hồ sơ</dt><dd>{patient.displayName}</dd></div>

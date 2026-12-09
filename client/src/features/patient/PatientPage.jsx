@@ -154,17 +154,18 @@ export default function PatientPage({ api = patientApi, demo = false }) {
     && !(ticketError.action === 'cancel' && ticket?.status === 'CANCELLED');
 
   return (
-    <main className="patient-page">
-      <header className="patient-header">
-        <a className="patient-brand" href="#patient-content" aria-label="MediQueue, đến nội dung chính">MediQueue<span>Đăng ký ngoại trú</span></a>
-        {demo && <span className="patient-demo-label">Bản xem thử · Dữ liệu mô phỏng</span>}
-      </header>
-
-      <div className="patient-content" id="patient-content">
+    <main className="patient-page" id="main-content" tabIndex={-1}>
+      <div className="patient-content mq-container" id="patient-content">
+        {demo && <p className="patient-notice patient-demo-label">Bản xem thử · Dữ liệu mô phỏng, không lưu vào hệ thống.</p>}
         <div className="patient-intro">
-          <p className="patient-kicker">Dành cho người bệnh và người đại diện</p>
-          <h1>Lấy số và theo dõi lượt đăng ký</h1>
-          <p>Chọn đúng hồ sơ để xem số thứ tự và trạng thái tại quầy.</p>
+          <div>
+            <p className="patient-kicker">Khu vực người bệnh</p>
+            <h1>Phiếu đăng ký của bạn</h1>
+            <p>Chọn đúng hồ sơ và theo dõi lượt đăng ký tại quầy.</p>
+          </div>
+          {!loading && !pageError && !accessError && <span className={`patient-session-badge mq-badge patient-session-badge--${session?.status.toLowerCase() ?? 'none'}`}>
+            {!session ? 'Chưa có phiên đăng ký' : session.status === 'OPEN' ? 'Đang nhận số' : 'Đã ngừng nhận số mới'}
+          </span>}
         </div>
 
         {loading ? <p className="patient-notice" role="status">Đang tải hồ sơ và phiên đăng ký…</p> : accessError ? (
@@ -180,9 +181,10 @@ export default function PatientPage({ api = patientApi, demo = false }) {
           </div>
         ) : (
           <div className="patient-layout">
-            <section className="patient-panel" aria-labelledby="patient-profile-heading">
-              <p className="patient-step">Bước 1</p>
-              <h2 id="patient-profile-heading">Chọn hồ sơ người bệnh</h2>
+            <section className="patient-panel mq-panel" aria-labelledby="patient-profile-heading">
+              <div className="patient-section-title"><span className="patient-step" aria-hidden="true">01</span>
+                <h2 id="patient-profile-heading">Chọn hồ sơ người bệnh</h2>
+              </div>
               <p className="patient-muted">Chỉ sử dụng các hồ sơ đã được cấp quyền đại diện.</p>
               {patients.length === 0 ? (
                 <p className="patient-notice" role="status">Bạn chưa có hồ sơ được cấp quyền. Vui lòng liên hệ người phụ trách tài khoản.</p>
@@ -198,14 +200,14 @@ export default function PatientPage({ api = patientApi, demo = false }) {
               )}
               <div className="patient-session">
                 <span className="patient-label">Phiên đăng ký</span>
-                <strong>{!session ? 'Chưa có phiên đăng ký' : session.status === 'OPEN' ? 'Đang nhận số' : 'Đã ngừng nhận số mới'}</strong>
                 <p className="patient-muted">{session?.status === 'OPEN' ? 'Bạn có thể lấy số cho hồ sơ chưa có phiếu hoạt động.' : 'Hiện chưa thể lấy số mới. Phiếu đã có vẫn được hiển thị khi phiên chưa đóng.'}</p>
               </div>
             </section>
 
-            <section className="patient-panel" aria-labelledby="patient-ticket-heading" aria-busy={ticketLoading || checking || Boolean(action)}>
-              <p className="patient-step">Bước 2</p>
-              <h2 id="patient-ticket-heading">Phiếu đăng ký</h2>
+            <section className="patient-panel mq-panel" aria-labelledby="patient-ticket-heading" aria-busy={ticketLoading || checking || Boolean(action)}>
+              <div className="patient-section-title"><span className="patient-step" aria-hidden="true">02</span>
+                <h2 id="patient-ticket-heading">Phiếu đăng ký</h2>
+              </div>
               {!selectedPatient ? <p className="patient-empty">Chọn hồ sơ ở bước 1 để xem phiếu hoặc lấy số.</p>
                 : ticketLoading ? <p className="patient-empty" role="status">Đang tải phiếu của {selectedPatient.code}…</p>
                   : visibleTicket ? <TicketCard patient={selectedPatient} ticketView={visibleTicket} />
@@ -219,11 +221,14 @@ export default function PatientPage({ api = patientApi, demo = false }) {
                 </div>
               )}
               {visibleError && <p className="patient-notice patient-notice--error" role="alert">{ticketError.message}</p>}
-              {showCancel && <button className="patient-button patient-button--secondary" onClick={cancelTicket} disabled={!canCancel}>
-                {action === 'cancel' ? 'Đang hủy phiếu…' : 'Hủy phiếu'}
-              </button>}
+              {showCancel && <div className="patient-cancel-row">
+                <p className="patient-muted">Chỉ hủy được khi phiếu còn đang chờ.</p>
+                <button className="patient-button mq-button patient-button--danger" onClick={cancelTicket} disabled={!canCancel}>
+                  {action === 'cancel' ? 'Đang hủy phiếu…' : 'Hủy phiếu'}
+                </button>
+              </div>}
               {selectedPatient && !hasActiveTicket && (
-                <button className="patient-button" onClick={issueTicket} disabled={!canIssue}>
+                <button className="patient-button mq-button" onClick={issueTicket} disabled={!canIssue}>
                   {action === 'issue' ? 'Đang lấy số…' : retryingIssue ? 'Thử lại lấy số' : 'Lấy số đăng ký'}
                 </button>
               )}
@@ -231,7 +236,9 @@ export default function PatientPage({ api = patientApi, demo = false }) {
           </div>
         )}
 
-        {demo && <p className="patient-demo-note">Dữ liệu xem thử không được lưu vào hệ thống.</p>}
+        {selectedPatient && syncedAt && !stale && !accessError && !pageError && !demo &&
+          <p className="patient-sync">Đồng bộ từ máy chủ · Cập nhật gần nhất {new Date(syncedAt).toLocaleTimeString('vi-VN')}.</p>}
+
       </div>
     </main>
   );
