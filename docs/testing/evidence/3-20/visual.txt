@@ -1,0 +1,17 @@
+Chrome 158.0.8127.108
+PASS Tab/Enter, focus-visible và skip-link chuyển điểm Tab vào nội dung.
+PASS 360px, trang chủ và board; không tràn ở cỡ chữ 100%/200%.
+PASS 390px, trang chủ và board; không tràn ở cỡ chữ 100%/200%.
+PASS 768px, trang chủ và board; không tràn ở cỡ chữ 100%/200%.
+PASS 1024px, trang chủ và board; không tràn ở cỡ chữ 100%/200%.
+PASS 1440px, trang chủ và board; không tràn ở cỡ chữ 100%/200%.
+PASS contrast chữ/nền: 13.65:1.
+PASS contrast chữ phụ/nền: 5.43:1.
+PASS contrast primary: 5.47:1.
+PASS contrast số/board: 13.97:1.
+PASS contrast heading/board: 9.99:1.
+PASS contrast cảnh báo: 6.65:1.
+PASS contrast focus/nền: 8.10:1.
+PASS health loading → lỗi mạng mô phỏng → thử lại với API/DB thật.
+PASS board offline giữ 002, polling phục hồi không tải lại, không có cookie.
+PASS lưu 8 ảnh trước/sau tại 390 và 1440 px (PostgreSQL thử, phiếu 002).

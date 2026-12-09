@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: 1.14: luồng phiếu người bệnh qua trình duyệt và API thật
+    # Subtest: đăng nhập và chỉ thấy hồ sơ được cấp quyền, phiên rỗng không cấp số
+    ok 1 - đăng nhập và chỉ thấy hồ sơ được cấp quyền, phiên rỗng không cấp số
+      ---
+      duration_ms: 1162.5503
+      type: 'test'
+      ...
+    # Subtest: mất phản hồi sau khi ghi DB, gửi lại cùng body và đọc lại cùng phiếu
+    ok 2 - mất phản hồi sau khi ghi DB, gửi lại cùng body và đọc lại cùng phiếu
+      ---
+      duration_ms: 485.3934
+      type: 'test'
+      ...
+    # Subtest: đổi hồ sơ ẩn phiếu cũ, khi cấp đồng thời đọc lại phiếu đúng quyền
+    ok 3 - đổi hồ sơ ẩn phiếu cũ, khi cấp đồng thời đọc lại phiếu đúng quyền
+      ---
+      duration_ms: 227.522
+      type: 'test'
+      ...
+    # Subtest: phản hồi cấp số 201 hiện đúng phiếu của hồ sơ đang chọn
+    ok 4 - phản hồi cấp số 201 hiện đúng phiếu của hồ sơ đang chọn
+      ---
+      duration_ms: 556.1835
+      type: 'test'
+      ...
+    1..4
+ok 1 - 1.14: luồng phiếu người bệnh qua trình duyệt và API thật
+  ---
+  duration_ms: 9948.9778
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10075.1998
