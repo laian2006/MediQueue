@@ -23,7 +23,8 @@ export default function CurrentTicket({ ticket, noShowRemaining = null, noShowTi
 
   return (
     <div className="staff-ticket">
-      <p className="staff-ticket-number" aria-label={`Số đang xử lý ${ticket.number}`}>{ticket.number}</p>
+      <p className="staff-label">{ticket.status === 'REGISTERING' ? 'Số đang tiếp nhận' : 'Số đang được gọi'}</p>
+      <p className="staff-ticket-number" aria-label={`Số đang xử lý ${ticket.number}`}>{String(ticket.number).padStart(3, '0')}</p>
       <p className={`staff-status staff-status--${ticket.status.toLowerCase()}`}>{status.label}</p>
       <p className="staff-ticket-message">{status.message}</p>
       <dl className="staff-ticket-details">

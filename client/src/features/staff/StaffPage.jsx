@@ -255,14 +255,17 @@ export default function StaffPage({ api = staffApi, sessionPanel = null, demo = 
     : sessionPanel;
 
   return (
-    <main className="staff-page">
-      <header className="staff-header">
-        <a className="staff-brand" href="#staff-content" aria-label="MediQueue, đến nội dung chính">MediQueue<span>Vận hành quầy đăng ký</span></a>
-        {demo && <span className="staff-demo-label">Bản xem thử · Dữ liệu mô phỏng</span>}
-      </header>
-
+    <main className="staff-page mq-container" aria-labelledby="staff-title">
       <div className="staff-content" id="staff-content">
-        <h1>Vận hành quầy</h1>
+        <div className="staff-intro">
+          <div>
+            <p className="staff-eyebrow">Không gian nhân viên</p>
+            <h1 id="staff-title">Vận hành quầy đăng ký</h1>
+            <p className="staff-subtitle">Quản lý phiên và xử lý từng lượt theo thứ tự.</p>
+          </div>
+          <a className="staff-link" href="/board" target="_blank" rel="noreferrer">Mở bảng gọi số ↗</a>
+        </div>
+        {demo && <p className="staff-notice staff-notice--warning">Bản xem thử · Dữ liệu mô phỏng</p>}
 
         {!snapshot && refreshing && <p className="staff-notice" role="status">Đang tải trạng thái quầy…</p>}
         {!snapshot && !refreshing && accessError && (
@@ -300,7 +303,7 @@ export default function StaffPage({ api = staffApi, sessionPanel = null, demo = 
             )}
 
             <div className="staff-layout">
-              <section className="staff-panel staff-panel--current" aria-labelledby="staff-current-heading" aria-busy={refreshing || Boolean(submitting)}>
+              <section className="staff-panel staff-panel--current mq-panel" aria-labelledby="staff-current-heading" aria-busy={refreshing || Boolean(submitting)}>
                 <div className="staff-panel-heading">
                   <h2 id="staff-current-heading">Lượt hiện tại</h2>
                   <span className={`staff-counter staff-counter--${snapshot.current ? 'busy' : 'free'}`}>{snapshot.current ? 'Quầy bận' : 'Quầy rảnh'}</span>
@@ -311,7 +314,7 @@ export default function StaffPage({ api = staffApi, sessionPanel = null, demo = 
                     {ticketActions.map((name, index) => (
                       <button
                         key={name}
-                        className={`staff-button${index > 0 ? ' staff-button--secondary' : ''}`}
+                        className={`staff-button mq-button${index > 0 ? ' staff-button--secondary' : ''}${name === 'noShow' ? ' staff-button--warning' : ''}`}
                         onClick={() => run(name)}
                         disabled={!isEnabled(name)}
                       >
@@ -326,7 +329,7 @@ export default function StaffPage({ api = staffApi, sessionPanel = null, demo = 
                 {blockedReason && <p className="staff-hint">{blockedReason}</p>}
               </section>
 
-              <section className="staff-panel" aria-labelledby="staff-waiting-heading" aria-busy={refreshing || Boolean(submitting)}>
+              <section className="staff-panel mq-panel" aria-labelledby="staff-waiting-heading" aria-busy={refreshing || Boolean(submitting)}>
                 <div className="staff-panel-heading">
                   <h2 id="staff-waiting-heading">Hàng chờ</h2>
                   <span className="staff-count">{snapshot.waiting.length} số đang chờ</span>
@@ -334,6 +337,7 @@ export default function StaffPage({ api = staffApi, sessionPanel = null, demo = 
                 {snapshot.session
                   ? <WaitingList tickets={snapshot.waiting} />
                   : <p className="staff-empty">Chưa có phiên nên chưa có hàng chờ.</p>}
+                <p className="staff-queue-note">Hoàn tất đăng ký chỉ là kết thúc tiếp nhận tại quầy.</p>
               </section>
             </div>
 
