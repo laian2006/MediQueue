@@ -1,0 +1,12 @@
+▶ 3.2: stalled session requests recover without reloading the application
+  ✔ a stalled staff identity read releases the panel and can be retried (11432.659ms)
+  ✔ a stalled stop has no fake success, reconciles with a fresh read, then permits a deliberate retry (11499.522ms)
+✔ 3.2: stalled session requests recover without reloading the application (23477.9569ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23585.9884

@@ -1,0 +1,115 @@
+{
+  "checks": [
+    {
+      "state": "OPEN",
+      "width": 360,
+      "panelWidth": 328,
+      "client": 326,
+      "scroll": 326,
+      "viewport": 360,
+      "right": 344,
+      "buttons": [
+        {
+          "text": "Ngừng cấp số",
+          "height": 40,
+          "right": 174.59375
+        },
+        {
+          "text": "Tải lại phiên",
+          "height": 40,
+          "right": 313.0625
+        }
+      ],
+      "font": "Arial, sans-serif"
+    },
+    {
+      "state": "OPEN",
+      "width": 390,
+      "panelWidth": 358,
+      "client": 356,
+      "scroll": 356,
+      "viewport": 390,
+      "right": 374,
+      "buttons": [
+        {
+          "text": "Ngừng cấp số",
+          "height": 40,
+          "right": 327.609375
+        },
+        {
+          "text": "Tải lại phiên",
+          "height": 40,
+          "right": 159.46875
+        }
+      ],
+      "font": "Arial, sans-serif"
+    },
+    {
+      "state": "OPEN",
+      "width": 768,
+      "panelWidth": 720,
+      "client": 718,
+      "scroll": 718,
+      "viewport": 768,
+      "right": 744,
+      "buttons": [
+        {
+          "text": "Ngừng cấp số",
+          "height": 40,
+          "right": 568.3125
+        },
+        {
+          "text": "Tải lại phiên",
+          "height": 40,
+          "right": 706.78125
+        }
+      ],
+      "font": "Arial, sans-serif"
+    },
+    {
+      "state": "OPEN",
+      "width": 1024,
+      "panelWidth": 976,
+      "client": 974,
+      "scroll": 974,
+      "viewport": 1024,
+      "right": 1000,
+      "buttons": [
+        {
+          "text": "Ngừng cấp số",
+          "height": 40,
+          "right": 568.3125
+        },
+        {
+          "text": "Tải lại phiên",
+          "height": 40,
+          "right": 706.78125
+        }
+      ],
+      "font": "Arial, sans-serif"
+    },
+    {
+      "state": "OPEN",
+      "width": 1440,
+      "panelWidth": 1080,
+      "client": 1078,
+      "scroll": 1078,
+      "viewport": 1440,
+      "right": 1260,
+      "buttons": [
+        {
+          "text": "Ngừng cấp số",
+          "height": 40,
+          "right": 724.3125
+        },
+        {
+          "text": "Tải lại phiên",
+          "height": 40,
+          "right": 862.78125
+        }
+      ],
+      "font": "Arial, sans-serif"
+    }
+  ],
+  "failures": []
+}

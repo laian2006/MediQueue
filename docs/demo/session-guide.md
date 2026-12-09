@@ -4,6 +4,14 @@
 Chạy ứng dụng theo [README](../../README.md). Dùng cửa sổ riêng tư cho người
 đại diện khi thử song song để không dùng chung cookie với nhân viên.
 
+## Khu vực phiên theo UI ngày 09 tháng 12 năm 2026
+
+Trong `/staff`, **Phiên đăng ký** là toolbar riêng: trạng thái và số đã cấp ở bên trái, nút **Tải lại phiên** và thao tác phù hợp ở bên phải. Trên điện thoại nhóm nút xuống dòng. Chưa cấp số thì ghi rõ bằng chữ; nhãn số như 001 chỉ là cách hiển thị số 1. Nút mở phiên màu teal, ngừng/đóng là nút cảnh báo. Thông báo xác nhận hoặc lỗi hiện bên dưới toolbar.
+
+![Toolbar phiên](../testing/evidence/3-3/session-ui/after-1440.png)
+
+## Các bước vận hành
+
 1. Đăng nhập nhân viên, xem khu vực **Phiên đăng ký**. Chỉ bấm **Mở phiên**
    khi không có phiên chưa đóng. Phiên mới bắt đầu bộ đếm 0; phiếu đầu là số 1.
 2. Người đại diện đăng nhập ở cửa sổ riêng, chọn hồ sơ và lấy số tại `/patient`.

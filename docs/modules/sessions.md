@@ -124,6 +124,12 @@ tests/README với DB thử riêng. Giữ T=60 cho hồi quy mặc định; khô
 thời gian chờ mạng của panel để thay T ghi vắng của queue. Chưa chứng minh
 thử tải hoặc mọi trình duyệt từ những ca này. Không có migration mới.
 
+## UI SessionPanel cập nhật ngày 09 tháng 12 năm 2026
+
+Theo [Issue UI #47](https://github.com/laian2006/MediQueue/issues/47), An chuyển SessionPanel thành toolbar có CSS riêng `features/sessions/sessions.css`, dùng class `session-*`/`mq-*`, không phụ thuộc `staff-*`. Phần kiểm soát request, API, props `currentSession`/`onSessionChange` và quy tắc phiên giữ nguyên. Số đã cấp hiển thị tối thiểu ba chữ số; khi bộ đếm bằng 0 ghi Chưa cấp số trong phiên.
+
+Tokens chung do Trực điều phối; biến CSS có fallback đúng chuẩn trong phạm vi panel để chờ ghép style chung. Trung tiếp tục truyền SessionPanel như cũ, không sao chép component hoặc viết lại logic phiên. [Hồ sơ và ảnh kiểm tra](../testing/cases/3-3.md). Đây là bàn giao UI của An, chưa xác nhận tất cả UI hoặc toàn bộ 3.3/3.20 Done.
+
 ## Tài liệu kỹ thuật tham khảo
 
 Ghi nhận 07/12/2026: An áp dụng ngoại lệ phần leader đã chỉ đạo, tự kiểm tra/
