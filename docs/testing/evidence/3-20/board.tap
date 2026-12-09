@@ -1,0 +1,25 @@
+TAP version 13
+# Subtest: 2.20: mở phiên, lấy hai phiếu và hoàn tất phiếu đầu qua UI
+ok 1 - 2.20: mở phiên, lấy hai phiếu và hoàn tất phiếu đầu qua UI
+  ---
+  duration_ms: 20639.7396
+  type: 'test'
+  ...
+# Chromium 158.0.8127.108
+# 01-initial: {"currentTicket":null,"waitingNumbers":[],"updatedAt":"2026-12-09T14:53:30.939Z"}
+# Nhân viên mở phiên qua /staff.
+# Đại diện lấy phiếu 1 qua /patient (201).
+# Đại diện lấy phiếu 2 qua /patient (201).
+# 02-two-waiting: {"currentTicket":null,"waitingNumbers":[1,2],"updatedAt":"2026-12-09T14:53:34.171Z"}
+# 03-called: {"currentTicket":{"number":1,"status":"CALLED"},"waitingNumbers":[2],"updatedAt":"2026-12-09T14:53:37.313Z"}
+# 04-registering: {"currentTicket":{"number":1,"status":"REGISTERING"},"waitingNumbers":[2],"updatedAt":"2026-12-09T14:53:40.222Z"}
+# 05-completed: {"currentTicket":null,"waitingNumbers":[2],"updatedAt":"2026-12-09T14:53:43.188Z"}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20744.7767

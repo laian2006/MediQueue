@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import AppRoutes from './routes.jsx';
 import LogoutButton from '../features/auth/LogoutButton.jsx';
 import { sessionSync } from '../features/auth/authSession.js';
@@ -30,10 +30,28 @@ export default function App({ sync = sessionSync }) {
   useEffect(() => { if (pathname !== '/login') setNotice(''); }, [pathname]);
 
   return <>
-    <header className="app-header"><Link to="/">MediQueue</Link><span>Đăng ký ngoại trú</span>
-      {AUTHENTICATED_AREAS.includes(pathname) && <LogoutButton />}
+    <a className="app-skip-link" href="#app-content">Bỏ qua điều hướng</a>
+    <header className="app-header">
+      <div className="app-header-inner mq-container">
+        <Link className="app-brand" to="/">
+          <span className="app-brand-mark" aria-hidden="true">M</span>
+          <span>MediQueue<small>Đăng ký ngoại trú</small></span>
+        </Link>
+        <nav className="app-nav" aria-label="Điều hướng chính">
+          <NavLink to="/" end>Trang chủ</NavLink>
+          <NavLink to="/board">Bảng gọi số</NavLink>
+          {AUTHENTICATED_AREAS.includes(pathname)
+            ? <LogoutButton />
+            : <NavLink className="mq-button mq-button--secondary" to="/login">Đăng nhập</NavLink>}
+        </nav>
+      </div>
     </header>
-    {notice && <p className="session-notice" role="status">{notice}</p>}
-    <AppRoutes key={epoch} />
+    <div className="app-content" id="app-content" tabIndex={-1}>
+      {notice && <div className="mq-container"><p className="session-notice" role="status">{notice}</p></div>}
+      <AppRoutes key={epoch} />
+    </div>
+    <footer className="app-footer">
+      <div className="mq-container">MediQueue · Nhóm 11 <span>Mô phỏng đăng ký ngoại trú</span></div>
+    </footer>
   </>;
 }
