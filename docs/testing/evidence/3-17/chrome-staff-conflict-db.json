@@ -1,0 +1,146 @@
+[
+  {
+    "number": 1,
+    "status": "NO_SHOW",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-09T04:41:29.111Z"
+  },
+  {
+    "number": 1,
+    "status": "NO_SHOW",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:41:31.649Z"
+  },
+  {
+    "number": 1,
+    "status": "NO_SHOW",
+    "action": "RECALLED",
+    "from_status": "CALLED",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:41:43.742Z"
+  },
+  {
+    "number": 1,
+    "status": "NO_SHOW",
+    "action": "NO_SHOW",
+    "from_status": "CALLED",
+    "to_status": "NO_SHOW",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:41:52.693Z"
+  },
+  {
+    "number": 1,
+    "status": "CALLED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-09T04:42:20.187Z"
+  },
+  {
+    "number": 1,
+    "status": "CALLED",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:42:20.201Z"
+  },
+  {
+    "number": 2,
+    "status": "COMPLETED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-09T04:41:29.126Z"
+  },
+  {
+    "number": 2,
+    "status": "COMPLETED",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:41:53.587Z"
+  },
+  {
+    "number": 2,
+    "status": "COMPLETED",
+    "action": "STARTED",
+    "from_status": "CALLED",
+    "to_status": "REGISTERING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:41:53.684Z"
+  },
+  {
+    "number": 2,
+    "status": "COMPLETED",
+    "action": "COMPLETED",
+    "from_status": "REGISTERING",
+    "to_status": "COMPLETED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:41:59.287Z"
+  },
+  {
+    "number": 3,
+    "status": "NO_SHOW",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000003",
+    "occurred_at": "2026-12-09T04:41:29.139Z"
+  },
+  {
+    "number": 3,
+    "status": "NO_SHOW",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:41:59.407Z"
+  },
+  {
+    "number": 3,
+    "status": "NO_SHOW",
+    "action": "NO_SHOW",
+    "from_status": "CALLED",
+    "to_status": "NO_SHOW",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:42:08.302Z"
+  },
+  {
+    "number": 4,
+    "status": "NO_SHOW",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-09T04:42:08.507Z"
+  },
+  {
+    "number": 4,
+    "status": "NO_SHOW",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:42:10.817Z"
+  },
+  {
+    "number": 4,
+    "status": "NO_SHOW",
+    "action": "NO_SHOW",
+    "from_status": "CALLED",
+    "to_status": "NO_SHOW",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-09T04:42:20.018Z"
+  }
+]

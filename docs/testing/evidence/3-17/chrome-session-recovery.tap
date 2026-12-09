@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: 3.2: stalled session requests recover without reloading the application
+    # Subtest: a stalled staff identity read releases the panel and can be retried
+    ok 1 - a stalled staff identity read releases the panel and can be retried
+      ---
+      duration_ms: 11457.2828
+      type: 'test'
+      ...
+    # Subtest: a stalled stop has no fake success, reconciles with a fresh read, then permits a deliberate retry
+    ok 2 - a stalled stop has no fake success, reconciles with a fresh read, then permits a deliberate retry
+      ---
+      duration_ms: 11265.634
+      type: 'test'
+      ...
+    1..2
+ok 1 - 3.2: stalled session requests recover without reloading the application
+  ---
+  duration_ms: 23512.0815
+  type: 'test'
+  ...
+1..1
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23794.7805

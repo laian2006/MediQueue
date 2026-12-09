@@ -3,6 +3,20 @@
 Chủ trì: Trần Quang Trung (TV5). Reviewer: Đặng Thành Đạt.
 Cập nhật 05/12/2026 cho WBS 2.18 trên `main@f484d69`.
 
+## Cập nhật UI 3.17 — 09/12/2026
+
+Nhánh 3.17 lấy từ `main@f5b40d9`, mã UI `6122da1`, theo giao việc #47.
+Bỏ header staff lặp; toolbar SessionPanel của An giữ nguyên, current/waiting
+54%/46% và mobile một cột; số hiển thị tối thiểu ba chữ số, không đổi DTO.
+Màu/spacing/font dùng `--mq-*` với fallback có scope theo chuẩn, chờ Trực
+bàn giao shared tokens/primitives/header rồi kiểm lại bản ghép. Không tạo
+token :root, không sửa App/routes, SessionPanel hoặc rule queue.
+
+[Báo cáo và giới hạn kiểm tra 3.17](../testing/cases/3-17.md),
+[hướng dẫn vận hành](../demo/staff-guide.md). 3.16 đã merge qua #40 và được
+An nghiệm thu ngày 07/12; logout #37 cũng đã vào main. Nội dung 05/12 bên
+dưới là lịch sử mô đun, các câu PR #37 còn mở không phải trạng thái hiện hành.
+
 ## Phiên bản đã tích hợp
 
 - UI nền 1.16/1.17, [PR #18](https://github.com/laian2006/MediQueue/pull/18).

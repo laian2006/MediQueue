@@ -1,0 +1,232 @@
+{
+  "browser": "158.0.8127.108",
+  "phase": "after",
+  "checks": [
+    {
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "h1": [
+        "Vận hành quầy đăng ký"
+      ],
+      "headers": 1,
+      "buttons": [
+        {
+          "text": "Tải lại phiên",
+          "height": 44.296875
+        },
+        {
+          "text": "Ngừng cấp số",
+          "height": 44.296875
+        },
+        {
+          "text": "Bắt đầu tiếp nhận",
+          "height": 44.296875
+        },
+        {
+          "text": "Gọi lại",
+          "height": 44.296875
+        },
+        {
+          "text": "Ghi vắng",
+          "height": 44.296875
+        },
+        {
+          "text": "Gọi số tiếp theo",
+          "height": 44.296875
+        },
+        {
+          "text": "Tải lại",
+          "height": 44.296875
+        }
+      ]
+    },
+    {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "h1": [
+        "Vận hành quầy đăng ký"
+      ],
+      "headers": 1,
+      "buttons": [
+        {
+          "text": "Tải lại phiên",
+          "height": 44.296875
+        },
+        {
+          "text": "Ngừng cấp số",
+          "height": 44.296875
+        },
+        {
+          "text": "Bắt đầu tiếp nhận",
+          "height": 44.296875
+        },
+        {
+          "text": "Gọi lại",
+          "height": 44.296875
+        },
+        {
+          "text": "Ghi vắng",
+          "height": 44.296875
+        },
+        {
+          "text": "Gọi số tiếp theo",
+          "height": 44.296875
+        },
+        {
+          "text": "Tải lại",
+          "height": 44.296875
+        }
+      ]
+    },
+    {
+      "viewport": 360,
+      "scrollWidth": 360,
+      "h1": [
+        "Vận hành quầy đăng ký"
+      ],
+      "headers": 1,
+      "buttons": [
+        {
+          "text": "Tải lại phiên",
+          "height": 44.296875
+        },
+        {
+          "text": "Ngừng cấp số",
+          "height": 44.296875
+        },
+        {
+          "text": "Bắt đầu tiếp nhận",
+          "height": 44.296875
+        },
+        {
+          "text": "Gọi lại",
+          "height": 44.296875
+        },
+        {
+          "text": "Ghi vắng",
+          "height": 44.296875
+        },
+        {
+          "text": "Gọi số tiếp theo",
+          "height": 44.296875
+        },
+        {
+          "text": "Tải lại",
+          "height": 44.296875
+        }
+      ]
+    },
+    {
+      "viewport": 768,
+      "scrollWidth": 768,
+      "h1": [
+        "Vận hành quầy đăng ký"
+      ],
+      "headers": 1,
+      "buttons": [
+        {
+          "text": "Tải lại phiên",
+          "height": 44.296875
+        },
+        {
+          "text": "Ngừng cấp số",
+          "height": 44.296875
+        },
+        {
+          "text": "Bắt đầu tiếp nhận",
+          "height": 44.296875
+        },
+        {
+          "text": "Gọi lại",
+          "height": 44.296875
+        },
+        {
+          "text": "Ghi vắng",
+          "height": 44.296875
+        },
+        {
+          "text": "Gọi số tiếp theo",
+          "height": 44.296875
+        },
+        {
+          "text": "Tải lại",
+          "height": 44.296875
+        }
+      ]
+    },
+    {
+      "viewport": 1024,
+      "scrollWidth": 1024,
+      "h1": [
+        "Vận hành quầy đăng ký"
+      ],
+      "headers": 1,
+      "buttons": [
+        {
+          "text": "Tải lại phiên",
+          "height": 44.296875
+        },
+        {
+          "text": "Ngừng cấp số",
+          "height": 44.296875
+        },
+        {
+          "text": "Bắt đầu tiếp nhận",
+          "height": 44.296875
+        },
+        {
+          "text": "Gọi lại",
+          "height": 44.296875
+        },
+        {
+          "text": "Ghi vắng",
+          "height": 44.296875
+        },
+        {
+          "text": "Gọi số tiếp theo",
+          "height": 44.296875
+        },
+        {
+          "text": "Tải lại",
+          "height": 44.296875
+        }
+      ]
+    },
+    {
+      "keyboardFocus": {
+        "tag": "A",
+        "text": "Mở bảng gọi số ↗",
+        "outline": "solid",
+        "width": "3px"
+      }
+    },
+    {
+      "contrast": [
+        {
+          "selector": ".staff-actions button:first-child",
+          "foreground": "rgb(255, 255, 255)",
+          "background": "rgb(15, 118, 110)",
+          "ratio": 5.473250081210842
+        },
+        {
+          "selector": ".staff-link",
+          "foreground": "rgb(15, 118, 110)",
+          "background": "rgb(244, 247, 248)",
+          "ratio": 5.08396835503495
+        },
+        {
+          "selector": ".staff-hint",
+          "foreground": "rgb(83, 104, 115)",
+          "background": "rgb(255, 255, 255)",
+          "ratio": 5.840655673369578
+        },
+        {
+          "selector": ".staff-counter",
+          "foreground": "rgb(146, 64, 14)",
+          "background": "rgb(255, 247, 230)",
+          "ratio": 6.650782650735964
+        }
+      ]
+    }
+  ]
+}

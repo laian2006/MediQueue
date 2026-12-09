@@ -1,0 +1,78 @@
+TAP version 13
+# Browser: chrome 158.0.8127.108
+# Subtest: 2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy
+    # Subtest: chuẩn bị: mở phiên, ba số, cửa sổ A gọi số 1
+    ok 1 - chuẩn bị: mở phiên, ba số, cửa sổ A gọi số 1
+      ---
+      duration_ms: 3373.3465
+      type: 'test'
+      ...
+    # Subtest: trước T: Ghi vắng bị khóa, hiện đếm ngược; API cũng từ chối NO_SHOW_TOO_EARLY
+    ok 2 - trước T: Ghi vắng bị khóa, hiện đếm ngược; API cũng từ chối NO_SHOW_TOO_EARLY
+      ---
+      duration_ms: 118.7607
+      type: 'test'
+      ...
+    # Subtest: đủ T: nút mở; cửa sổ B gọi lại thì cửa sổ A cũ bấm Ghi vắng bị từ chối, T tính lại
+    ok 3 - đủ T: nút mở; cửa sổ B gọi lại thì cửa sổ A cũ bấm Ghi vắng bị từ chối, T tính lại
+      ---
+      duration_ms: 11926.4617
+      type: 'test'
+      ...
+    # Subtest: đủ T mới: ghi vắng thành công, quầy rảnh ở cả hai cửa sổ
+    ok 4 - đủ T mới: ghi vắng thành công, quầy rảnh ở cả hai cửa sổ
+      ---
+      duration_ms: 9421.7093
+      type: 'test'
+      ...
+    # Subtest: cửa sổ cũ bấm Hoàn tất sau khi cửa sổ khác đã hoàn tất: 409, không báo hoàn tất giả
+    ok 5 - cửa sổ cũ bấm Hoàn tất sau khi cửa sổ khác đã hoàn tất: 409, không báo hoàn tất giả
+      ---
+      duration_ms: 5823.3125
+      type: 'test'
+      ...
+    # Subtest: hai cửa sổ bấm cùng lúc Ghi vắng và Bắt đầu: đúng một thao tác được nhận, hai màn hình khớp máy chủ
+    ok 6 - hai cửa sổ bấm cùng lúc Ghi vắng và Bắt đầu: đúng một thao tác được nhận, hai màn hình khớp máy chủ
+      ---
+      duration_ms: 9098.5144
+      type: 'test'
+      ...
+    # Subtest: phiên STOPPED: đóng khi còn phiếu bị báo rõ, vẫn gọi và ghi vắng phiếu cũ, xử lý hết mới đóng được
+    ok 7 - phiên STOPPED: đóng khi còn phiếu bị báo rõ, vẫn gọi và ghi vắng phiếu cũ, xử lý hết mới đóng được
+      ---
+      duration_ms: 11369.4647
+      type: 'test'
+      ...
+    # Subtest: mất phản hồi khi ghi vắng: báo chưa có xác nhận, không báo ghi vắng
+    ok 8 - mất phản hồi khi ghi vắng: báo chưa có xác nhận, không báo ghi vắng
+      ---
+      duration_ms: 105.2206
+      type: 'test'
+      ...
+    # Subtest: ghi vắng trong STOPPED rồi đóng phiên thành công
+    ok 9 - ghi vắng trong STOPPED rồi đóng phiên thành công
+      ---
+      duration_ms: 201.8795
+      type: 'test'
+      ...
+    # Subtest: 360 px khi đang đếm ngược: không tràn ngang
+    ok 10 - 360 px khi đang đếm ngược: không tràn ngang
+      ---
+      duration_ms: 864.1671
+      type: 'test'
+      ...
+    1..10
+ok 1 - 2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy
+  ---
+  duration_ms: 54857.7612
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54974.0275
