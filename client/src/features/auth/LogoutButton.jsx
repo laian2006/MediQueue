@@ -32,7 +32,7 @@ export default function LogoutButton({ api = authApi, onLoggedOut }) {
   }
 
   return <span className="logout-control">
-    <button type="button" className="logout-button" onClick={handleClick} disabled={busy}>
+    <button type="button" className="logout-button" onClick={handleClick} disabled={busy} aria-busy={busy || undefined}>
       {busy ? 'Đang đăng xuất…' : 'Đăng xuất'}
     </button>
     {error && <span className="logout-error" role="alert">{error}</span>}

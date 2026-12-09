@@ -1,0 +1,94 @@
+{
+  "truoc-1440-overflow": {
+    "scrollW": 1440,
+    "clientW": 1440
+  },
+  "truoc-390-overflow": {
+    "scrollW": 390,
+    "clientW": 390
+  },
+  "sau-1440-overflow": {
+    "scrollW": 1440,
+    "clientW": 1440
+  },
+  "sau-390-overflow": {
+    "scrollW": 390,
+    "clientW": 390
+  },
+  "sau-360": {
+    "scrollW": 360,
+    "clientW": 360,
+    "noHorizontalScroll": true,
+    "inputHeights": [
+      48,
+      48
+    ],
+    "gridColumns": 1
+  },
+  "sau-768": {
+    "scrollW": 768,
+    "clientW": 768,
+    "noHorizontalScroll": true,
+    "inputHeights": [
+      48,
+      48
+    ],
+    "gridColumns": 2
+  },
+  "sau-1024": {
+    "scrollW": 1024,
+    "clientW": 1024,
+    "noHorizontalScroll": true,
+    "inputHeights": [
+      48,
+      48
+    ],
+    "gridColumns": 2
+  },
+  "sau-zoom200-1440": {
+    "scrollW": 720,
+    "clientW": 720,
+    "noHorizontalScroll": true,
+    "inputHeights": [
+      48,
+      48
+    ],
+    "gridColumns": 1
+  },
+  "tab-order": [
+    "input#login-username",
+    "input#login-password",
+    "button#.login-submit",
+    "a#.login-link"
+  ],
+  "focus-outline-input": {
+    "style": "solid",
+    "width": "3px",
+    "color": "rgb(37, 99, 235)"
+  },
+  "loi-rong": "Vui lòng nhập tên đăng nhập.",
+  "loi-401": {
+    "alert": "Tên đăng nhập hoặc mật khẩu không đúng.",
+    "passwordCleared": true,
+    "invalid": "true",
+    "describedBy": "login-error"
+  },
+  "mat-mang": "Không đăng nhập được. Vui lòng kiểm tra kết nối và thử lại.",
+  "dang-tai": {
+    "buttonDisabled": true,
+    "inputDisabled": true
+  },
+  "enter-dang-nhap-chuyen-trang": {
+    "url": "http://localhost:5173/patient",
+    "loginRequests": 1
+  },
+  "logout-loi": {
+    "stillOnPatient": true,
+    "buttonEnabled": true
+  },
+  "logout-dang-cho": {
+    "disabled": true,
+    "ariaBusy": "true"
+  },
+  "staff-sau-dang-nhap": "http://localhost:5173/staff"
+}
