@@ -1,10 +1,51 @@
 # Yêu cầu mô đun phiếu (tickets)
 
-WBS: 1.9. Chủ trì: Lê Đức Anh (TV2). Reviewer: Lê Gia Hưng.
+WBS: 1.9, cập nhật ở 3.9. Chủ trì: Lê Đức Anh (TV2). Reviewer: Lê Gia Hưng.
 
-Trạng thái: bản nháp để An duyệt user stories/AC. Chưa được duyệt và chưa đủ
-điều kiện đóng task 1.9. Đây là phần phân tích đầu Sprint 1, viết trước khi code.
-Tài liệu không thay thế review chéo, kiểm tra tích hợp hoặc sự kiện sprint.
+Trạng thái: phần user stories/AC dưới đây được viết đầu Sprint 1, trước khi có
+code. Lần cập nhật 3.9 (11/12/2026, theo main `7cf6d5a`) bổ sung mục "Trạng
+thái triển khai" và chốt các câu hỏi đã có quyết định. AC giữ nguyên, không sửa
+lại cho khớp với code. Tài liệu không thay thế review chéo, kiểm tra tích hợp
+hay sự kiện sprint; các mục đó ghi trên Issue/PR.
+
+## Trạng thái triển khai (cập nhật 3.9)
+
+Mọi mục dưới đây đã có trên main. "Bằng chứng" là báo cáo kiểm thử trong
+`docs/testing/cases/`, ghi môi trường và kết quả thực tế của từng lần chạy.
+
+| Story | Task | Mã và test chính | Bằng chứng | Còn lại |
+| --- | --- | --- | --- | --- |
+| TIC-01 Lấy số | 1.7, 1.8 | `ticket-issue.service.js`, `tickets.test.js`, `tickets.api.test.js` | `1-7.md`, `1-8.md` | — |
+| TIC-02 Một phiếu hoạt động | 1.7, 2.8, 3.7 | `uq_tickets_active_patient`; C-02 (2.8); 3.7-B, 3.7-E, 3.7-F | `1-7.md`, `2-8.md`, `3-7.md` | — |
+| TIC-03 Xem theo ticketId | 1.8 | `ticket-query.service.js`, `tickets.api.test.js` | `1-8.md` | — |
+| TIC-04 Phiếu đang hoạt động | 1.8 | `GET /tickets/active` | `1-8.md` | — |
+| TIC-05 `waitingAhead` | 1.8 | Tính trong cùng câu SQL với phiếu | `1-8.md` | — |
+| TIC-06 Gửi lại | 2.7, 3.7 | Tra khóa trước và trong giao dịch; 3.7-C, 3.7-D, 3.7-E | `2-7.md`, `3-7.md` | — |
+| TIC-07 Đồng thời, ngừng nhận số, lưu bền | 2.8, 3.7, 3.8 | `ticket-concurrency.test.js`, `ticket-persistence.test.js` | `2-8.md`, `3-7.md`, `3-8.md` | Xem "Theo dõi" |
+
+Những điểm khác hoặc chi tiết hơn so với bản phân tích ban đầu:
+
+- Phiên không OPEN trả 409 `INVALID_STATE` (An chốt 04/11; câu hỏi 1 bên dưới).
+- Ràng buộc một phiếu ở quầy (`uq_tickets_counter_slot`) đã đặt trong
+  `003_tickets.sql`, không làm migration riêng.
+- 3.8 tìm và sửa một lỗi ngoài mô đun phiếu nhưng ảnh hưởng tới cấp số: kết nối
+  DB bị ngắt giữa giao dịch từng làm sập cả API. Bản sửa nằm ở
+  `server/src/shared/db/transaction.js`, tệp của Trực (`3-8.md`).
+- Lỗi DB hoặc kết nối giữa giao dịch trả 500 `INTERNAL_ERROR`. Dữ liệu đã được
+  rollback nên gửi lại cùng `requestId` là an toàn (`docs/modules/tickets.md`).
+
+### Theo dõi
+
+- Bộ đồng thời và lưu bền đã chạy trên PostgreSQL 18.6 và Windows 11 trong lượt
+  cài sạch 2.20 ngày 11/12 (backend 336/336, log ở #33). An và Hưng đã chạy bộ
+  2.8 trên PostgreSQL 18.6.
+- Chưa có ca chung giữa cấp số và `recall`/`start`/`complete`/`no-show`. Các
+  thao tác đó cũng khóa phiên trước (`queue.repository.js`).
+- `cancelWaiting` (hủy phiếu, 2.13 của Đạt) vẫn ghi
+  `updated_at = CURRENT_TIMESTAMP`, tức thời điểm bắt đầu giao dịch. Đây là góp
+  ý đồng nhất với 2.8, không phải lỗi đã tái hiện; Đạt quyết định có sửa hay không.
+- Khi DB tắt, `POST /tickets` trả 401 từ tầng phiên đăng nhập (ghi nhận ở 3.8,
+  đã báo Hưng).
 
 ## Căn cứ và phạm vi
 
@@ -135,6 +176,7 @@ phiên vừa ngừng nhận số.
   WAITING/CALLED/REGISTERING; unique (`issued_by_user_id`, `request_id`).
 - Ràng buộc một phiếu CALLED/REGISTERING mỗi phiên thuộc quy tắc của Hoàng Anh.
   Hai bên cần thống nhất đặt index này ở 003 hay ở migration riêng.
+  *(Đã chốt: đặt ở 003 với tên `uq_tickets_counter_slot`.)*
 - `004_ticket_events.sql` ghép theo thiết kế `ticket-event.md` của Trực (1.19).
 - API trả camelCase qua DTO thống nhất; DB dùng snake_case.
 
@@ -153,16 +195,25 @@ phiên vừa ngừng nhận số.
 
 ## Câu hỏi cần An chốt
 
+*(Cập nhật 3.9: cả hai câu hỏi đã có kết quả, xem ghi chú dưới mỗi câu. Nội dung
+câu hỏi giữ nguyên để tiện tra lại.)*
+
 1. **Mã lỗi khi lấy số mới lúc phiên STOPPED hoặc CLOSED.** v1.0 quy định 409
    nhưng chưa nêu `code`. Đề xuất dùng `INVALID_STATE`, giống các API phiên.
    Cũng có thể dùng mã riêng như `SESSION_NOT_OPEN` để Đạt hiển thị thông báo
    rõ hơn.
+   *Kết quả: An chốt `INVALID_STATE` ngày 04/11.*
 2. **Thứ tự kiểm tra của `POST /tickets`.** Đề xuất: 400 đầu vào, 401, 403 vai
    trò, 403 PatientAccess, tra khóa gửi lại, 404 phiên, 409 phiên không OPEN,
    rồi 409 `ACTIVE_TICKET_EXISTS`. Cách này giữ đúng nguyên tắc kiểm tra quyền
    trước khi trả dữ liệu và tra yêu cầu cũ trước điều kiện OPEN.
+   *Kết quả: đã triển khai đúng thứ tự này ở 1.7, 1.8 và 2.7. Kiểm tra vai trò
+   do `requireRepresentative` của Hưng (2.4) làm. Các PR đó đã được review và
+   merge.*
 
-## Phần còn lại của task 1.9
+## Phần còn lại của task 1.9 (ghi chép Sprint 1)
+
+*(Giữ lại để tra cứu. Phần còn lại hiện hành nằm ở mục "Theo dõi" phía trên.)*
 
 - An duyệt user stories/AC.
 - Cập nhật `docs/modules/tickets.md` theo phần đã tích hợp sau 1.7 và 1.8.
