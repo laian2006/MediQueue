@@ -79,6 +79,8 @@ Kiểm thử toàn luồng dùng một DB PostgreSQL thử mới đã migrate/se
 
 ## Đọc trước khi làm
 
+**Điều phối/nghiệm thu hiện hành:** [checklist Sprint 3, đối chiếu 12/12/2026](docs/sprints/sprint-3.md). Phân biệt các phần đã nhận với đầu vào còn thiếu; không coi UI đã merge là bản phát hành cuối đã được duyệt.
+
 **Chuẩn UI hiện hành:** [thiết kế chung tại đường dẫn cũ, cập nhật 09/12/2026](docs/architecture/shared-design-v1.0.md#thiết-kế-ui-thống-nhất). Xem [mẫu năm màn hình](docs/design/ui-reference.html) cùng [CSS đi kèm](docs/design/ui-reference.css), hoặc [ảnh mẫu](docs/design/previews/). Mẫu chỉ để triển khai, không phải UI đã được ghép vào sản phẩm.
 
 1. Đọc [CONTRIBUTING.md](CONTRIBUTING.md) để thống nhất workflow và quyền sửa tệp.

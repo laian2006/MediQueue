@@ -1,0 +1,22 @@
+[
+  {
+    "name": "anonymous-valid-JSON-invalid-fields",
+    "status": 401,
+    "code": "UNAUTHENTICATED"
+  },
+  {
+    "name": "staff-valid-JSON-invalid-fields",
+    "status": 403,
+    "code": "FORBIDDEN"
+  },
+  {
+    "name": "representative-invalid-fields",
+    "status": 400,
+    "code": "VALIDATION_ERROR"
+  },
+  {
+    "name": "anonymous-malformed-JSON",
+    "status": 400,
+    "code": "VALIDATION_ERROR"
+  }
+]

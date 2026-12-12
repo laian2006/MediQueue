@@ -15,6 +15,19 @@
 
 ## Danh sách tên nhánh đã giao
 
+Ngày 12/12/2026, An chốt các lượt tiếp sau merge:
+
+- `task/3.3-r2`: An cập nhật điều phối, checklist và bằng chứng checkpoint.
+- `task/3.20-r2`: Trực sửa góp ý token control chung và cập nhật hồ sơ tích hợp;
+  phần UI bổ sung theo #47 không thay điều kiện FS của nghiệm thu cuối 3.20.
+- `task/3.5-r2`: Hưng nối input login với token control đã chốt cùng Trực và
+  cập nhật bằng chứng. Không sửa token root thay Trực.
+- `task/3.9` và `task/2.20` đang có PR #64/#49: tiếp tục sửa trên chính nhánh
+  đang mở; chưa cấp nhánh r2 hoặc push lại nhánh đã merge cho các task này.
+
+Các nhánh lượt tiếp lấy từ main mới nhất khi bắt đầu, giữ chủ task/hạn/giờ gốc;
+quyết định phối hợp và điều kiện còn thiếu ở `docs/sprints/sprint-3.md`.
+
 Ngoại lệ phần leader do An đã chỉ đạo, ghi nhận 07/12/2026: không mở PR cho
 phần An; tự kiểm tra/nghiệm thu bằng Issue, commit và kết quả trên main trước
 khi chốt. Không ghi thay Trực đã approve. Thành viên khác giữ vòng review/PR

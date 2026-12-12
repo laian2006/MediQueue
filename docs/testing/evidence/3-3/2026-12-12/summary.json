@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "owner": "Lai Quoc Binh An",
+  "baseline": "7cf6d5a3aff0f2ff142329c5cb1d6fa493aab278",
+  "environment": {
+    "os": "Windows",
+    "node": "v26.13.1",
+    "postgresql": "18.6",
+    "browser": "Chromium 159.0.8154.6 via Playwright",
+    "appTimeoutSeconds": 60,
+    "dependencyInstall": "npm ci in new Git worktree, no dependency junctions"
+  },
+  "tests": {
+    "backend": {
+      "tests": 345,
+      "pass": 345,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "client-tests": {
+      "tests": 31,
+      "pass": 31,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "session-flow": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "session-recovery": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "session-queue-flow": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "auth-logout": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "patient-isolation": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "public-board-flow": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "files": {
+    "server-npm-ci.txt": "399508faf31458a690025783cf1b0079be66f7dd486a5c60c3b4dfa9f6f3bbbd",
+    "client-npm-ci.txt": "39e3073717c75c938d744334782a4f46a26f1364ad78d53bb3ae843e55f88592",
+    "backend.txt": "e27c588a7aa46d5b1e0196c8be5e267f15da2cfbc7b8ba401acca6aed9185571",
+    "client-tests.txt": "f74179823946f5519bcd4cf1ed000e3be5b7ebcd0c00d3e5ec96a62ad5c70018",
+    "client-build.txt": "55779cd58e4a9907a264601e5f344590acb7d9305b82cd062b768835e61073f6",
+    "contract-order.json": "edf42b2f47efbf1760a8bad9600bca699fb4b124947d138acffe4d524e298853",
+    "session-flow.txt": "c56065c720609448bfabc2aeae11994a64282ffb7454bda10473401571a5c6a9",
+    "session-recovery.txt": "26758f0063a4e07a02376c25129f395f3a449772607a5beb98ba347c11a3466f",
+    "session-queue-flow.txt": "6e214fa036ac8d9071b7065da81fc5c1d639c060059120bd2f5f0f935f9c8059",
+    "auth-logout.txt": "d92d6c873e78ca188223757fdf896e1114756cd6e10ac2cbacab2db48d1e55de",
+    "patient-isolation.txt": "9fe32ac4c01ec3846f2c22e3bac4bcb7ee4f6d0575e01efe55b532283fa7b85e",
+    "public-board-flow.txt": "9a006f57068e34ad839174242d6cf71438d67b987c75492f6bf641d6bd96d93f"
+  },
+  "e2eTotal": 28,
+  "limits": [
+    "Not final 3.20 release acceptance",
+    "No load/p95 result",
+    "No claim of a second-machine clean install",
+    "No fabricated meetings or actual hours",
+    "Independent 2.20 baseline log remains authored by Duc Anh at issue33 comment 7625300991"
+  ]
+}

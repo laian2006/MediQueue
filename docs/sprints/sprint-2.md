@@ -1,5 +1,25 @@
 # Sprint 2 — Tổng kết và bàn giao của leader
 
+## Trạng thái đối chiếu 12/12/2026
+
+Các mục từ 07/12 bên dưới được giữ làm lịch sử. Từ đó, bàn giao 2.19 (#50),
+hồ sơ 2.21 (#51), review platform/xác nhận staff 2.18 (#52), xác nhận patient
+(#55/#56) và tổng hợp logout 2.6 (#60) đã được An nhận/merge. Không tiếp tục
+kết luận các phần này chưa được bàn giao từ bảng theo dõi cũ.
+
+Đức Anh đã gửi [log cài sạch độc lập 2.20](https://github.com/laian2006/MediQueue/issues/33#issuecomment-7625300991)
+ngày 11/12, đúng baseline `f5b40d9`: clone và DB mới, npm ci, migrate/seed,
+backend 336/336, client 31/31 và build đạt. Log không bao gồm E2E hoặc chạy
+dev/preview thủ công. Phần UI liên tục có nguồn riêng tại #49/#52.
+
+2.20 vẫn chưa chốt: Trực tổng hợp log mới vào #49 (đang Draft), Trung review
+bản cập nhật, An nghiệm thu. Không yêu cầu Đức Anh làm lại chỉ vì chưa cập
+nhật hồ sơ. Baseline cài sạch Sprint 2 khác bản UI mới ở main `7cf6d5a`;
+không tính lại các lượt kiểm Sprint 3 thành hoàn thành Sprint 2 đúng hạn.
+Hạn gốc và giờ chưa xác nhận giữ nguyên. Chưa đóng toàn bộ Sprint 2.
+
+## Hồ sơ tổng kết ngày 07/12/2026
+
 Lại Quốc Bình An, cập nhật 07/12/2026 trên nền main@df5ccdb.
 Sprint 2: tuần 12–13, 16–29/11; giữ nguyên hạn gốc và 20 giờ dự kiến/người
 trong [Sprint Plan EN](../planning/MediQueue_Group11_Sprint_Plan.xlsx).
