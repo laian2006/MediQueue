@@ -70,11 +70,11 @@
     }
   },
   "files": {
-    "server-npm-ci.txt": "399508faf31458a690025783cf1b0079be66f7dd486a5c60c3b4dfa9f6f3bbbd",
-    "client-npm-ci.txt": "39e3073717c75c938d744334782a4f46a26f1364ad78d53bb3ae843e55f88592",
-    "backend.txt": "e27c588a7aa46d5b1e0196c8be5e267f15da2cfbc7b8ba401acca6aed9185571",
-    "client-tests.txt": "f74179823946f5519bcd4cf1ed000e3be5b7ebcd0c00d3e5ec96a62ad5c70018",
-    "client-build.txt": "55779cd58e4a9907a264601e5f344590acb7d9305b82cd062b768835e61073f6",
+    "server-npm-ci.txt": "c9f459b153caa1ab8e898dd136f4129935daee4359523d2089f4f7f3f99e9fea",
+    "client-npm-ci.txt": "9c040b82717cc0e66255c7155e4785b6423d66f33f642ff37611dd1fbdbba720",
+    "backend.txt": "4b82acc57f1dfd25ed5d0779671f448f35c943d517fcc71bd3b51fad18e120ea",
+    "client-tests.txt": "14f38309a6e45fe783e2a0edf77d199cb22eab3b4e021660e9c01fcbe08ebd4c",
+    "client-build.txt": "d529654ee725e117e4383fb4f6d00aca262a70bcab2f2874a0c6a5c1219c0a4b",
     "contract-order.json": "edf42b2f47efbf1760a8bad9600bca699fb4b124947d138acffe4d524e298853",
     "session-flow.txt": "c56065c720609448bfabc2aeae11994a64282ffb7454bda10473401571a5c6a9",
     "session-recovery.txt": "26758f0063a4e07a02376c25129f395f3a449772607a5beb98ba347c11a3466f",
@@ -90,5 +90,6 @@
     "No claim of a second-machine clean install",
     "No fabricated meetings or actual hours",
     "Independent 2.20 baseline log remains authored by Duc Anh at issue33 comment 7625300991"
-  ]
+  ],
+  "hashFormat": "SHA-256 of canonical Git blob bytes (UTF-8/LF); use git show, not raw CRLF working-tree bytes."
 }

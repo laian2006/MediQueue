@@ -41,6 +41,8 @@ tạm; không chiếm cổng web người dùng.
   patient-isolation 3/3 và public-board-flow 1/1.
 - [Log và summary có SHA-256](../evidence/3-3/2026-12-12/) gồm npm ci,
   backend/client/build, từng bộ E2E và bốn đối chứng validation/auth.
+  Checksum tính trên Git blob (UTF-8/LF); không so trực tiếp với bytes CRLF
+  của working tree Windows vì Git có thể tự đổi cách xuống dòng khi checkout.
 - Đây là các kết quả trên cùng baseline có đầy đủ UI mới. Không nhận 28 ca
   này thành toàn bộ mọi bộ E2E trong repo, thử tải hoặc cài sạch máy khác.
 
