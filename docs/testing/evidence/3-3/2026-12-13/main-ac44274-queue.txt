@@ -1,0 +1,36 @@
+▶ Task 3.10: queue concurrency and exceptions
+  ✔ Fixture uses real login, issue, waiting and current APIs (211.3569ms)
+  ✔ Call/call: one FIFO winner, round 1 (300.7911ms)
+  ✔ Call/cancel: exactly one valid outcome, round 1 (148.2792ms)
+  ✔ Call/call: one FIFO winner, round 2 (190.367ms)
+  ✔ Call/cancel: exactly one valid outcome, round 2 (157.4413ms)
+  ✔ Call/call: one FIFO winner, round 3 (166.1139ms)
+  ✔ Call/cancel: exactly one valid outcome, round 3 (148.9366ms)
+  ✔ Call/call: one FIFO winner, round 4 (205.5364ms)
+  ✔ Call/cancel: exactly one valid outcome, round 4 (159.9036ms)
+  ✔ Start/no-show: no reverse transition, round 1 (135.7008ms)
+  ✔ Recall/no-show: timeout is rechecked under the lock, round 1 (139.1677ms)
+  ✔ Start/no-show: no reverse transition, round 2 (148.6551ms)
+  ✔ Recall/no-show: timeout is rechecked under the lock, round 2 (177.3116ms)
+  ✔ Start/no-show: no reverse transition, round 3 (148.7353ms)
+  ✔ Recall/no-show: timeout is rechecked under the lock, round 3 (138.6726ms)
+  ✔ Start/no-show: no reverse transition, round 4 (143.2057ms)
+  ✔ Recall/no-show: timeout is rechecked under the lock, round 4 (146.1001ms)
+  ✔ Empty queue returns QUEUE_EMPTY without changing history (54.8612ms)
+  ✔ CALLED and REGISTERING occupy the slot; completion releases it (100.8132ms)
+  ✔ STOPPED permits calling; CLOSED rejects calling without writes (168.534ms)
+  ✔ CANCELLED cannot return to an active state (119.9543ms)
+  ✔ COMPLETED cannot return to an active state (136.0292ms)
+  ✔ NO_SHOW cannot return to an active state (127.5266ms)
+  ✔ Authentication, role, UUID and missing session failures do not write (119.7884ms)
+API request failed.
+  ✔ Audit failure rolls back Ticket and TicketEvent; retry calls once (118.5228ms)
+✔ Task 3.10: queue concurrency and exceptions (4846.0152ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7581.2817

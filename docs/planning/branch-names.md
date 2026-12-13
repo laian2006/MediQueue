@@ -19,6 +19,7 @@ Ngày 12/12/2026, An chốt các lượt tiếp sau merge:
 
 - `task/3.3-r2`: An cập nhật điều phối, checklist và bằng chứng checkpoint.
 - `task/3.3-r3`: An làm rõ checksum log theo Git blob để không lệch do LF/CRLF.
+- `task/3.3-r4` (13/12): An ghi review #69–#72, log và trạng thái bản ghép mới.
 - `task/3.20-r2`: Trực sửa góp ý token control chung và cập nhật hồ sơ tích hợp;
   phần UI bổ sung theo #47 không thay điều kiện FS của nghiệm thu cuối 3.20.
 - `task/3.5-r2`: Hưng nối input login với token control đã chốt cùng Trực và

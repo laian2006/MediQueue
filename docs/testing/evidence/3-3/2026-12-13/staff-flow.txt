@@ -1,0 +1,24 @@
+Browser: chromium 159.0.8154.6
+▶ 1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
+  ✔ chưa đăng nhập: không hiện dữ liệu quầy (836.6036ms)
+  ✔ mở phiên bằng SessionPanel, StaffPage đọc lại qua onSessionChange (510.0102ms)
+  ✔ phiếu thật lấy từ tài khoản đại diện tự hiện trên quầy nhờ polling (2762.7752ms)
+  ✔ hết phiên đăng nhập khi bấm gọi: 401, bỏ dữ liệu quầy, không đổi DB (521.6877ms)
+  ✔ polling: /queue/current 500 khi /queue/waiting còn treo không gửi lượt chồng (12471.9376ms)
+  ✔ hàng chờ vừa hết ở máy chủ: 409 QUEUE_EMPTY, tải lại thấy hàng rỗng (492.3287ms)
+  ✔ phiếu mới sau khi hủy hiện lại nhờ polling (1815.7147ms)
+  ✔ bấm hai lần nhanh: một yêu cầu, Ticket thành CALLED trong cơ sở dữ liệu (112.782ms)
+  ✔ 3.16: máy chủ đã gọi lại nhưng mất phản hồi, không báo thành công giả và đọc lại được (182.7281ms)
+  ✔ 3.16: mất mạng giữ dữ liệu có cảnh báo, khóa thao tác rồi phục hồi không tải lại trang (2385.5532ms)
+  ✔ hai cửa sổ: cửa sổ dữ liệu cũ bị từ chối COUNTER_BUSY và tải lại theo máy chủ (102.2382ms)
+  ✔ tài khoản thường không vận hành được quầy (301.1255ms)
+  ✔ 360 px không tràn ngang (12.0758ms)
+✔ 1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật (24533.8806ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24680.1431

@@ -1,7 +1,8 @@
 # Sprint 3 — Điều phối và điều kiện nghiệm thu của leader
 
-Cập nhật 12/12/2026. Chủ trì Lại Quốc Bình An, WBS 3.3, nhánh `task/3.3-r2`.
-Nền kiểm chứng `main@7cf6d5a`. Giữ lịch tuần 14–15 (30/11–13/12), demo tuần 16;
+Cập nhật 13/12/2026. Chủ trì Lại Quốc Bình An, WBS 3.3, nhánh `task/3.3-r4`.
+Nền bản ghép mới `main@e00f919`; checkpoint 12/12 tại `7cf6d5a` giữ làm lịch sử.
+Giữ lịch tuần 14–15 (30/11–13/12), demo tuần 16;
 không đổi hạn, chủ task hoặc lấy giờ dự kiến làm giờ thực tế.
 
 ## Kết luận hiện hành
@@ -18,12 +19,14 @@ Không tạo tag/release để thay thế bằng chứng còn thiếu.
   input còn phối hợp Trực; chưa suy ra toàn bộ hồ sơ 3.6 đã xong từ hai PR này.
 - **Đức Anh 3.7/3.8:** #41/#42 đã nghiệm thu. Hồ sơ 3.9 ở #64 được An yêu cầu
   sửa mô tả thứ tự validation/auth; không sửa runtime để khớp câu cũ. Review
-  3.10/3.11 còn chờ đầu vào của Hoàng Anh, không ghi đã review.
-- **Hoàng Anh 3.10/3.11:** chưa có bàn giao PR/ca thử riêng trên main tại lượt
-  đối chiếu này. Cần kiểm gọi/gọi, gọi/hủy, start/no-show, recall/no-show trên
-  API/DB thật; sửa lỗi có tái hiện hoặc ghi rõ không phát hiện lỗi. Hồ sơ 3.12
-  và xác nhận điểm ghép UI tiếp tục theo phân công gốc. Không nhận ca của
-  người khác thành đầu ra đầy đủ 3.10.
+  3.10/3.11 nay đã có đầu vào #70/#71 được An nhận; Đức Anh review theo phân
+  công và ghi kết quả thực vào 3.9, không ghi chưa có PR hoặc nhận review An
+  thành lượt review của mình. Sửa #64 trên cùng nhánh đang mở.
+- **Hoàng Anh 3.10/3.11:** An đã duyệt/merge #70 và #71 ngày 13/12. Bộ mới
+  kiểm 16 race HTTP/DB và ngoại lệ, không đổi runtime, không nhận một lỗi
+  chưa tái hiện là đã sửa. Kỹ thuật được đối chiếu trên main; #65/#66 có thể
+  chốt phạm vi kỹ thuật. Hồ sơ hồi cứu 2.12 #69 và tài liệu/peer review 3.12
+  #72 cũng đã nhận, không chốt giờ/sự kiện hoặc toàn 2.12/3.12 từ đó.
 - **Đạt 3.13/3.14:** kiểm thử patient #55, hồ sơ #56 và UI #57 đã nhận. Phần
   review/hồ sơ 3.15 cần nguồn thực, không tính lại test đã dẫn thành giờ mới.
 - **Trung 3.16/3.17:** đã nhận #40/#53, sửa selector test #58; hồ sơ 3.18 #59
@@ -38,7 +41,8 @@ Không tạo tag/release để thay thế bằng chứng còn thiếu.
 - [x] Đã review các bàn giao hiện có; #64 được phản hồi chỗ cần sửa, Draft #49 giữ lại.
 - [x] Cả năm màn hình có UI mới trên main, với review riêng cho từng phần.
 - [x] Đã có log cài sạch độc lập 2.20 của Đức Anh ở baseline `f5b40d9`.
-- [ ] Hoàng Anh bàn giao 3.10/3.11; Đức Anh review và xác nhận phần phụ thuộc.
+- [x] Hoàng Anh bàn giao 3.10/3.11, An review và kiểm chứng phần kỹ thuật trên
+  main sau merge. Không ghi thay Đức Anh đã review; hồ sơ 3.9 còn phản hồi #64.
 - [ ] Hoàn thiện góp ý viền control chung với Hưng/Trực và kiểm lại bản ghép.
 - [ ] Trực bàn giao 3.19 với điều kiện thử, số đo p95/lỗi/độ trễ thực tế.
 - [ ] Trực tổng hợp 2.20 trên #49, Trung review bản cập nhật, An nghiệm thu.
@@ -50,6 +54,8 @@ Checklist đã đánh dấu chỉ xác nhận phần được mô tả; không n
 truy cập, trình duyệt hoặc hiệu năng là đã đạt. Kết quả kiểm tra của An và
 nguồn cài sạch được phân biệt trong
 [báo cáo đối chiếu 12/12](../testing/reviews/2026-12-12-leader-readiness.md).
+Đợt 13/12 đạt backend 371/371, client 31/31, build và 54/54 E2E chọn lọc;
+nguồn và giới hạn tại [review #69–#72](../testing/reviews/2026-12-13-pr69-72-review.md).
 
 ## Phần tồn Sprint 2
 

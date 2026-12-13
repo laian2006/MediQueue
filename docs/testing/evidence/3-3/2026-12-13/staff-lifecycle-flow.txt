@@ -1,0 +1,21 @@
+Browser: chromium 159.0.8154.6
+▶ 2.16: một lượt đi từ CALLED qua REGISTERING đến COMPLETED trên quầy thật
+  ✔ chuẩn bị: mở phiên, đại diện lấy hai số, quầy gọi số 1 (3572.0728ms)
+  ✔ CALLED: có Bắt đầu tiếp nhận và Gọi lại, không cho gọi số mới (17.433ms)
+  ✔ gọi lại: giữ số 1, không sinh số mới, cập nhật thời điểm gọi gần nhất (72.7364ms)
+  ✔ bấm đúp Bắt đầu tiếp nhận: một yêu cầu, chuyển REGISTERING (69.9858ms)
+  ✔ cửa sổ cũ bấm Gọi lại khi phiếu đã REGISTERING: 409, không báo thành công, tải lại (80.9324ms)
+  ✔ tài khoản thường không bắt đầu hay hoàn tất được: 403 (28.3263ms)
+  ✔ mất phản hồi khi hoàn tất: báo chưa có xác nhận, không báo hoàn tất (66.8886ms)
+  ✔ hoàn tất: COMPLETED, quầy rảnh rồi mới gọi được số 2 (185.3142ms)
+  ✔ phiên STOPPED vẫn tiếp nhận và hoàn tất phiếu cũ từ quầy (289.9416ms)
+  ✔ 360 px: nút thao tác không tràn ngang (349.7176ms)
+✔ 2.16: một lượt đi từ CALLED qua REGISTERING đến COMPLETED trên quầy thật (6057.5763ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6180.1936
