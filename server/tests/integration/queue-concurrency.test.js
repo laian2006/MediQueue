@@ -49,4 +49,40 @@ test('Task 3.10: queue concurrency and exceptions', {
     await ctx.occupied(sessionId, 0);
   });
 
+  // STEP 4: gọi/gọi và gọi/hủy.
+  for (let round = 0; round < REPEATS; round += 1) {
+    await t.test(`Call/call: one FIFO winner, round ${round + 1}`, async () => {
+      const { sessionId, tickets } = await ctx.fixture();
+      const responses = await compete(ctx, sessionId, round,
+        () => call(sessionId, ctx.staffOne),
+        () => call(sessionId, ctx.staffTwo));
+      const successes = responses.filter((response) => response.status === 200);
+      const failures = responses.filter((response) => response.status !== 200);
+      assert.equal(successes.length, 1);
+      assert.equal(failures.length, 1);
+      assert.equal(ok(successes[0]).ticketId, tickets[0].ticketId);
+      rejected(failures[0], 409, 'COUNTER_BUSY');
+      assert.equal((await ctx.history(tickets[0].ticketId, ['ISSUED', 'CALLED'])).status, 'CALLED');
+      assert.equal((await ctx.history(tickets[1].ticketId, ['ISSUED'])).status, 'WAITING');
+      await ctx.occupied(sessionId, 1);
+    });
+
+    await t.test(`Call/cancel: exactly one valid outcome, round ${round + 1}`, async () => {
+      const { sessionId, tickets: [ticket] } = await ctx.fixture(1);
+      const [called, cancelled] = await compete(ctx, sessionId, round,
+        () => call(sessionId), () => cancel(ticket.ticketId));
+      if (called.status === 200) {
+        assert.equal(ok(called).ticketId, ticket.ticketId);
+        rejected(cancelled, 409, 'INVALID_STATE');
+        assert.equal((await ctx.history(ticket.ticketId, ['ISSUED', 'CALLED'])).status, 'CALLED');
+        await ctx.occupied(sessionId, 1);
+      } else {
+        assert.equal(ok(cancelled).ticket.status, 'CANCELLED');
+        rejected(called, 409, 'QUEUE_EMPTY');
+        assert.equal((await ctx.history(ticket.ticketId, ['ISSUED', 'CANCELLED'])).status, 'CANCELLED');
+        await ctx.occupied(sessionId, 0);
+      }
+    });
+  }
+
 });
