@@ -85,4 +85,50 @@ test('Task 3.10: queue concurrency and exceptions', {
     });
   }
 
+  // STEP 5: bắt đầu/ghi vắng và gọi lại/ghi vắng.
+  for (let round = 0; round < REPEATS; round += 1) {
+    await t.test(`Start/no-show: no reverse transition, round ${round + 1}`, async () => {
+      const { sessionId, tickets: [ticket] } = await ctx.fixture(1);
+      ok(await call(sessionId));
+      await ctx.makeCalledTicketDue(ticket.ticketId);
+      const [started, absent] = await compete(ctx, sessionId, round,
+        () => action(ticket.ticketId, 'start', ctx.staffOne),
+        () => action(ticket.ticketId, 'no-show', ctx.staffTwo));
+      const startWon = started.status === 200;
+      ok(startWon ? started : absent);
+      rejected(startWon ? absent : started, 409, 'INVALID_STATE');
+      const stored = await ctx.history(ticket.ticketId,
+        ['ISSUED', 'CALLED', startWon ? 'STARTED' : 'NO_SHOW']);
+      assert.equal(stored.status, startWon ? 'REGISTERING' : 'NO_SHOW');
+      await ctx.occupied(sessionId, startWon ? 1 : 0);
+    });
+
+    await t.test(`Recall/no-show: timeout is rechecked under the lock, round ${round + 1}`, async () => {
+      const { sessionId, tickets: [ticket] } = await ctx.fixture(1);
+      ok(await call(sessionId));
+      await ctx.makeCalledTicketDue(ticket.ticketId);
+      const before = await ctx.readTicket(ticket.ticketId);
+      const [recalled, absent] = await compete(ctx, sessionId, round,
+        () => action(ticket.ticketId, 'recall', ctx.staffOne),
+        () => action(ticket.ticketId, 'no-show', ctx.staffTwo));
+      if (recalled.status === 200) {
+        assert.equal(ok(recalled).ticketId, ticket.ticketId);
+        rejected(absent, 409, 'NO_SHOW_TOO_EARLY');
+        assert.ok(absent.body.error.details.remainingSeconds >= 1);
+        assert.ok(absent.body.error.details.remainingSeconds <= 60);
+        const stored = await ctx.history(ticket.ticketId, ['ISSUED', 'CALLED', 'RECALLED']);
+        assert.equal(stored.status, 'CALLED');
+        assert.ok(stored.last_called_at > before.last_called_at);
+        await ctx.occupied(sessionId, 1);
+      } else {
+        ok(absent);
+        rejected(recalled, 409, 'INVALID_STATE');
+        const stored = await ctx.history(ticket.ticketId, ['ISSUED', 'CALLED', 'NO_SHOW']);
+        assert.equal(stored.status, 'NO_SHOW');
+        assert.deepEqual(stored.last_called_at, before.last_called_at);
+        await ctx.occupied(sessionId, 0);
+      }
+    });
+  }
+
 });
