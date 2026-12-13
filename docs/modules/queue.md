@@ -74,3 +74,13 @@ The UI must read current server state after an operation or rejection. A lost re
 - [3.10 report](../testing/cases/3-10.md) and [3.11 report](../testing/cases/3-11.md) record execution evidence. A passing inherited test suite is not proof that a new defect was fixed.
 
 For an actual 3.11 defect, link the real Issue and its reproduction to the added test and fix commit. Reviewer approval, integration into main and verification of that main commit are separate handoff steps.
+
+## Sprint 3 documentation and review update — 3.12
+
+Reviewed on 2026-12-13 against main f7f0500af4d3a4e1f748e41d8154bb93c19fa19d and the separately pinned 3.10/3.11 branches. The current main runtime already implements these queue rules; the dedicated 3.10 suite and 3.11 module/report files are still pending in PR #70/#71.
+
+- [Queue requirements and acceptance criteria](../requirements/queue.md) consolidate the existing contract without changing APIs, state transitions or schema.
+- [3.12 review record](../testing/cases/3-12.md) links independent patient/cancellation/account-isolation checks on main and Dat's 3.13/3.14 handoffs.
+- Reused backend results and newly executed browser/client results have separate source commits and execution labels; they are not interchangeable evidence.
+- Staff browser preparation evidence remains in 3.11. No new staff browser run is claimed by the patient review reports.
+- Reviewer confirmation, final-main integration, actual hours and sprint event evidence remain explicit acceptance items.
