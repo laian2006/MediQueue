@@ -131,4 +131,101 @@ test('Task 3.10: queue concurrency and exceptions', {
     });
   }
 
+  // STEP 6: hàng rỗng, quầy bận, trạng thái cuối và rollback.
+  await t.test('Empty queue returns QUEUE_EMPTY without changing history', async () => {
+    const { sessionId } = await ctx.fixture(0);
+    const before = await ctx.snapshot(sessionId);
+    rejected(await call(sessionId), 409, 'QUEUE_EMPTY');
+    assert.deepEqual(await ctx.snapshot(sessionId), before);
+    await ctx.occupied(sessionId, 0);
+  });
+
+  await t.test('CALLED and REGISTERING occupy the slot; completion releases it', async () => {
+    const { sessionId, tickets } = await ctx.fixture();
+    ok(await call(sessionId));
+    for (const state of ['CALLED', 'REGISTERING']) {
+      if (state === 'REGISTERING') ok(await action(tickets[0].ticketId, 'start'));
+      const before = await ctx.snapshot(sessionId);
+      rejected(await call(sessionId, ctx.staffTwo), 409, 'COUNTER_BUSY');
+      assert.deepEqual(await ctx.snapshot(sessionId), before);
+      await ctx.occupied(sessionId, 1);
+    }
+    ok(await action(tickets[0].ticketId, 'complete'));
+    await ctx.occupied(sessionId, 0);
+    assert.equal(ok(await call(sessionId)).ticketId, tickets[1].ticketId);
+    await ctx.history(tickets[0].ticketId, ['ISSUED', 'CALLED', 'STARTED', 'COMPLETED']);
+    await ctx.history(tickets[1].ticketId, ['ISSUED', 'CALLED']);
+    await ctx.occupied(sessionId, 1);
+  });
+
+  await t.test('STOPPED permits calling; CLOSED rejects calling without writes', async () => {
+    let fixture = await ctx.fixture(1);
+    ok(await post(`/sessions/${fixture.sessionId}/stop`));
+    ok(await call(fixture.sessionId));
+    await ctx.history(fixture.tickets[0].ticketId, ['ISSUED', 'CALLED']);
+    await ctx.occupied(fixture.sessionId, 1);
+    fixture = await ctx.fixture(0);
+    ok(await post(`/sessions/${fixture.sessionId}/stop`));
+    ok(await post(`/sessions/${fixture.sessionId}/close`));
+    const before = await ctx.snapshot(fixture.sessionId);
+    rejected(await call(fixture.sessionId), 409, 'INVALID_STATE');
+    assert.deepEqual(await ctx.snapshot(fixture.sessionId), before);
+  });
+
+  for (const terminal of ['CANCELLED', 'COMPLETED', 'NO_SHOW']) {
+    await t.test(`${terminal} cannot return to an active state`, async () => {
+      const { sessionId, tickets } = await ctx.fixture();
+      const id = tickets[0].ticketId;
+      let actions;
+      if (terminal === 'CANCELLED') {
+        ok(await cancel(id));
+        actions = ['ISSUED', 'CANCELLED'];
+      } else {
+        ok(await call(sessionId));
+        if (terminal === 'COMPLETED') {
+          ok(await action(id, 'start'));
+          ok(await action(id, 'complete'));
+          actions = ['ISSUED', 'CALLED', 'STARTED', 'COMPLETED'];
+        } else {
+          await ctx.makeCalledTicketDue(id);
+          ok(await action(id, 'no-show'));
+          actions = ['ISSUED', 'CALLED', 'NO_SHOW'];
+        }
+      }
+      const before = await ctx.snapshot(sessionId);
+      for (const name of ['recall', 'start', 'complete', 'no-show']) {
+        rejected(await action(id, name), 409, 'INVALID_STATE');
+      }
+      rejected(await cancel(id), 409, 'INVALID_STATE');
+      assert.deepEqual(await ctx.snapshot(sessionId), before);
+      assert.equal((await ctx.history(id, actions)).status, terminal);
+      assert.equal(ok(await call(sessionId)).ticketId, tickets[1].ticketId);
+      await ctx.history(tickets[1].ticketId, ['ISSUED', 'CALLED']);
+      await ctx.occupied(sessionId, 1);
+    });
+  }
+
+  await t.test('Authentication, role, UUID and missing session failures do not write', async () => {
+    const { sessionId } = await ctx.fixture();
+    const before = await ctx.snapshot(sessionId);
+    rejected(await ctx.request('POST', '/queue/call-next', null, { sessionId }), 401, 'UNAUTHENTICATED');
+    rejected(await call(sessionId, ctx.representative), 403, 'FORBIDDEN');
+    rejected(await call('invalid-uuid'), 400, 'VALIDATION_ERROR');
+    rejected(await call(randomUUID()), 404, 'NOT_FOUND');
+    assert.deepEqual(await ctx.snapshot(sessionId), before);
+    await ctx.occupied(sessionId, 0);
+  });
+
+  await t.test('Audit failure rolls back Ticket and TicketEvent; retry calls once', async () => {
+    const { sessionId, tickets } = await ctx.fixture();
+    const before = await ctx.snapshot(sessionId);
+    const response = await ctx.withAuditUnavailable(() => call(sessionId));
+    rejected(response, 500, 'INTERNAL_ERROR');
+    assert.deepEqual(await ctx.snapshot(sessionId), before);
+    await ctx.occupied(sessionId, 0);
+    assert.equal(ok(await call(sessionId)).ticketId, tickets[0].ticketId);
+    await ctx.history(tickets[0].ticketId, ['ISSUED', 'CALLED']);
+    await ctx.history(tickets[1].ticketId, ['ISSUED']);
+    await ctx.occupied(sessionId, 1);
+  });
 });
