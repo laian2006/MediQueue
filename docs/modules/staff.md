@@ -3,6 +3,20 @@
 Chủ trì: Trần Quang Trung (TV5). Reviewer: Đặng Thành Đạt.
 Cập nhật 05/12/2026 cho WBS 2.18 trên `main@f484d69`.
 
+## Trạng thái tích hợp — 14/12/2026, WBS 3.18
+
+UI quầy #53 và selector số hiển thị #58 đã merge; nền `--mq-*`, header,
+skip-link/footer và board #61, login/logout #63 đều đã có trên main
+`fa98daf`. Staff giữ layout riêng và dùng token chung được import một lần
+ở `app/main.jsx`; không còn chờ bàn giao nền như snapshot 09/12 bên dưới.
+SessionPanel/currentSession/onSessionChange, quy tắc server và DTO không đổi.
+
+[Review bản ghép](../testing/reviews/3-18-integration-2026-12-14.md) ghi
+54/54 E2E mới với API/DB thật và kiểm staff/header/SessionPanel responsive,
+bàn phím, chữ 200%, offline/phục hồi. Đây là kiểm tra phạm vi staff, chưa
+thay nghiệm thu cuối 3.20, báo cáo tải 3.19, cài sạch hay browser zoom.
+Viền control chung còn theo #47/#68 của Trực/Hưng.
+
 ## Cập nhật UI 3.17 — 09/12/2026
 
 Nhánh 3.17 lấy từ `main@f5b40d9`, mã UI `6122da1`, theo giao việc #47.
