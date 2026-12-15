@@ -159,6 +159,17 @@ Theo mẫu Tên — WBS — vấn đề — ảnh hưởng — phương án xử
 - Kiểm tra tích hợp, planning, review và retrospective có bằng chứng.
 - Chưa ghi giờ thực tế; 8 giờ trong kế hoạch là ước lượng.
 
+## Đối chiếu AC trên bản ghép — 14/12/2026, WBS 3.18
+
+AC giữ nguyên. UI #53, test selector #58, nền chung #61 và login #63 đã
+merge trên main `fa98daf`. Lượt kiểm mới của Trung: staff-flow 14/14,
+lifecycle 11/11, conflict 11/11, session 9/9, auth 8/8 và board 1/1 đạt
+với API/PostgreSQL thật, DB mới mỗi suite, T=8. Các kiểm tra này đối chiếu
+gọi/FIFO, vòng đời, no-show/xung đột, lỗi/phục hồi và logout với AC hiện có.
+[Kết quả và giới hạn](../testing/reviews/3-18-integration-2026-12-14.md).
+Không suy ra T=60, tải/cài sạch hoặc nghiệm thu cuối toàn ứng dụng từ lượt
+kiểm này; 3.18 còn FF 3.19/3.20 theo [hồ sơ](../testing/cases/3-18.md).
+
 ## AC bổ sung Sprint 2 — 2.16, 2.17, tài liệu 2.18
 
 ### STA-06 Gọi lại và tiếp nhận đến hoàn tất

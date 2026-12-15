@@ -1,0 +1,92 @@
+[
+  {
+    "number": 1,
+    "status": "CANCELLED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-14T15:29:07.978Z"
+  },
+  {
+    "number": 1,
+    "status": "CANCELLED",
+    "action": "CANCELLED",
+    "from_status": "WAITING",
+    "to_status": "CANCELLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-14T15:29:13.487Z"
+  },
+  {
+    "number": 1,
+    "status": "COMPLETED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-14T15:29:17.919Z"
+  },
+  {
+    "number": 1,
+    "status": "COMPLETED",
+    "action": "CALLED",
+    "from_status": "WAITING",
+    "to_status": "CALLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-14T15:29:18.110Z"
+  },
+  {
+    "number": 1,
+    "status": "COMPLETED",
+    "action": "STARTED",
+    "from_status": "CALLED",
+    "to_status": "REGISTERING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-14T15:29:18.218Z"
+  },
+  {
+    "number": 1,
+    "status": "COMPLETED",
+    "action": "COMPLETED",
+    "from_status": "REGISTERING",
+    "to_status": "COMPLETED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000001",
+    "occurred_at": "2026-12-14T15:29:18.326Z"
+  },
+  {
+    "number": 1,
+    "status": "CANCELLED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-14T15:29:21.399Z"
+  },
+  {
+    "number": 1,
+    "status": "CANCELLED",
+    "action": "CANCELLED",
+    "from_status": "WAITING",
+    "to_status": "CANCELLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-14T15:29:21.454Z"
+  },
+  {
+    "number": 2,
+    "status": "CANCELLED",
+    "action": "ISSUED",
+    "from_status": null,
+    "to_status": "WAITING",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-14T15:29:08.023Z"
+  },
+  {
+    "number": 2,
+    "status": "CANCELLED",
+    "action": "CANCELLED",
+    "from_status": "WAITING",
+    "to_status": "CANCELLED",
+    "actor_user_id": "00000000-0000-4000-8000-000000000002",
+    "occurred_at": "2026-12-14T15:29:13.501Z"
+  }
+]
