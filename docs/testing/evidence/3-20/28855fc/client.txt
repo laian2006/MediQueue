@@ -1,0 +1,43 @@
+
+> mediqueue-client@0.1.0 test
+> node --test
+
+✔ each role goes to its own area; unknown role goes home (0.7188ms)
+✔ form validation asks for both fields; the password is not trimmed (0.1895ms)
+✔ error messages: wrong credentials, bad input, forbidden origin, network (0.1649ms)
+✔ only 401 counts as unauthenticated (0.1061ms)
+✔ WBS 2.5: logout succeeds when the server confirms (0.6047ms)
+✔ WBS 2.5: a 401 on logout means the session is already gone, so it counts as done (0.1507ms)
+✔ WBS 2.5: network, 5xx and 403 errors are NOT reported as logged out (0.2873ms)
+✔ WBS 2.5: authApi.logout posts to /auth/logout with no body and credentials (19.8417ms)
+✔ WBS 2.5 r2: a login/logout in tab B invalidates tab A through the storage event (0.9164ms)
+✔ WBS 2.5 r2: the tab that announced does not invalidate itself (0.1473ms)
+✔ WBS 2.5 r2: a missed storage event is caught when the tab regains focus or becomes visible (0.1388ms)
+✔ WBS 2.5 r2: a tab opened before any announce still detects the first change (0.1182ms)
+✔ WBS 2.5 r2: unrelated storage keys, cleared values and unsubscribed tabs are ignored (0.1876ms)
+✔ WBS 2.5 r2: blocked or missing storage never throws (0.242ms)
+✔ WBS 2.5 r2: a successful login announces a session change, a failed login does not (0.3435ms)
+✔ board uses the public endpoint, preserves cancellation and validates successful responses (1.0539ms)
+✔ slow request never overlaps; next successful snapshot replaces old numbers (2.3441ms)
+✔ failure reports an error, retries and recovers without synthesizing data (0.5244ms)
+✔ cleanup aborts pending fetch and ignores late completion (0.3284ms)
+✔ 2.17 counts down T from the last call and reaches 0 exactly at T (0.7589ms)
+✔ 2.17 uses the server clock offset, not the browser clock (0.1567ms)
+✔ 2.17 recall restarts T because lastCalledAt moves (0.7813ms)
+✔ 2.17 no countdown without a CALLED ticket or server T (0.1488ms)
+✔ staff API uses the 1.11 endpoints through http.js with cookies (20.7437ms)
+✔ server rejections keep error.code for StaffPage (0.7337ms)
+✔ 2.16 ticket actions post to the 2.10 endpoints without body or query (0.4796ms)
+✔ 2.16 ticket action rejections keep error.code (0.5423ms)
+✔ 2.17 NO_SHOW_TOO_EARLY keeps details.remainingSeconds for the message (0.2031ms)
+✔ JSON, session credentials and AbortSignal are preserved (22.6986ms)
+✔ structured API failures and invalid JSON are errors, never success (1.0278ms)
+✔ network errors propagate and 204 has no body (0.2772ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.5026

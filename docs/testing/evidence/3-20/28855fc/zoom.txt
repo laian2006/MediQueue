@@ -1,0 +1,10 @@
+{ factor: 1, path: '/', width: 1258, dpr: 1, scroll: 1258 }
+{ factor: 1, path: '/login', width: 1258, dpr: 1, scroll: 1258 }
+{ factor: 1, path: '/board', width: 1258, dpr: 1, scroll: 1258 }
+{ factor: 1, path: '/staff', width: 1258, dpr: 1, scroll: 1258 }
+{ factor: 1, path: '/patient', width: 1258, dpr: 1, scroll: 1258 }
+{ factor: 2, path: '/', width: 629, dpr: 2, scroll: 629 }
+{ factor: 2, path: '/login', width: 629, dpr: 2, scroll: 629 }
+{ factor: 2, path: '/board', width: 629, dpr: 2, scroll: 629 }
+{ factor: 2, path: '/staff', width: 629, dpr: 2, scroll: 629 }
+{ factor: 2, path: '/patient', width: 629, dpr: 2, scroll: 629 }

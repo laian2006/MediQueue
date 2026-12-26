@@ -1,0 +1,23 @@
+28855fcfcbffb905c0ca6cbaa028a83933930d09
+
+added 88 packages in 912ms
+
+32 packages are looking for funding
+  run `npm fund` for details
+
+added 23 packages in 1s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+> mediqueue-server@0.1.0 db:migrate
+> node --env-file-if-exists=.env scripts/database.js migrate
+
+.env not found. Continuing without it.
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+
+> mediqueue-server@0.1.0 db:seed
+> node --env-file-if-exists=.env scripts/database.js seed
+
+.env not found. Continuing without it.
+seed: 001_identity.sql
