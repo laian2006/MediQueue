@@ -47,3 +47,9 @@ Polling tải ngay và đợi 3 giây sau khi xong mới tải tiếp. Cleanup h
 - Dùng DB test riêng cho server npm test; client npm test và npm run build. Không thêm framework/lockfile.
 - [Báo cáo 1.20](../testing/cases/1-20.md), [khung 1.19](../testing/cases/1-19.md), [review phần An](../testing/reviews/1-21-sessions.md), [checklist](../sprints/sprint-1-platform.md).
 - An đã duyệt PLAT-01 đến PLAT-05. Trung review PR #9, An nghiệm thu và nhóm ghi nhận demo/retro theo kết quả thực tế.
+
+## Theo dõi bản ghép Sprint 3
+
+Mã [28855fc](https://github.com/laian2006/MediQueue/commit/28855fcfcbffb905c0ca6cbaa028a83933930d09) đổi biến --mq-control-border trong client/src/shared/styles/tokens.css. Button phụ và .mq-input đọc biến này từ ui.css. Input trong .login-form có quy tắc riêng ở auth.css, cần Hưng kết nối trong 3.5-r2. Giữ quy tắc lỗi theo aria-invalid và focus-visible. Không đổi payload, polling, schema hoặc cấu hình chạy mặc định.
+
+[Kịch bản tải](https://github.com/laian2006/MediQueue/tree/c847003/tests/load) cần cluster thử riêng bật track_commit_timestamp. Đây là cấu hình của phép đo, ứng dụng thông thường không yêu cầu bật. Quy trình xử lý phiên và giới hạn ở [review 3.21](../testing/reviews/3-21-sessions.md).
