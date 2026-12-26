@@ -108,6 +108,7 @@ export default function StaffPage({ api = staffApi, sessionPanel = null, demo = 
   // 2.17: đồng hồ hiển thị đếm ngược ghi vắng, chỉ chạy khi có lượt CALLED.
   const [now, setNow] = useState(() => Date.now());
   const submittingRef = useRef(false);
+  const viewVersion = useRef(0);
   const loadSeq = useRef(0);
   const activeLoads = useRef(0);
   const loadControllers = useRef(new Set());
@@ -172,12 +173,15 @@ export default function StaffPage({ api = staffApi, sessionPanel = null, demo = 
   }, [api]);
 
   useEffect(() => {
+    submittingRef.current = false;
+    setSubmitting(null);
     setSnapshot(null);
     setResult(null);
     setLoadError('');
     setAccessError('');
     refresh();
     return () => {
+      viewVersion.current += 1;
       loadSeq.current += 1;
       // Rời màn hình: hủy các request đọc còn treo.
       loadControllers.current.forEach((controller) => controller.abort());
@@ -216,13 +220,17 @@ export default function StaffPage({ api = staffApi, sessionPanel = null, demo = 
     const action = actions[name];
     const allowed = name === 'callNext' ? canCallNext : isEnabled(name) && ticketActions.includes(name);
     if (submittingRef.current || !allowed) return;
+    const actionView = viewVersion.current;
     submittingRef.current = true;
     setSubmitting(name);
     setResult(null);
     try {
       const { data: ticket } = await action.send(api, snapshot);
-      setResult({ type: 'success', text: action.success(ticket) });
+      if (actionView === viewVersion.current) {
+        setResult({ type: 'success', text: action.success(ticket) });
+      }
     } catch (error) {
+      if (actionView !== viewVersion.current) return;
       if (accessErrors[error?.code]) {
         // Máy chủ đã từ chối dứt khoát, không báo "chưa có xác nhận".
         setSnapshot(null);
@@ -237,10 +245,12 @@ export default function StaffPage({ api = staffApi, sessionPanel = null, demo = 
         setResult({ type: 'error', text: action.unconfirmed });
       }
     } finally {
-      submittingRef.current = false;
-      setSubmitting(null);
-      // Thành công hay bị từ chối đều đọc lại, UI không tự đổi trạng thái lượt.
-      refresh();
+      // Khi đã rời quầy hoặc đổi API, phản hồi cũ không được tạo lượt đọc mới.
+      if (actionView === viewVersion.current) {
+        submittingRef.current = false;
+        setSubmitting(null);
+        refresh();
+      }
     }
   }
 

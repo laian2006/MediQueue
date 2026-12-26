@@ -282,4 +282,43 @@ test('1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
       await pageB.screenshot({ path: `${process.env.MEDIQUEUE_E2E_SHOTS}/desktop-conflict-real.png`, fullPage: true });
     }
   });
+
+  await t.test('đăng xuất khi Gọi lại đang chờ phản hồi: không đọc lại dữ liệu quầy', async () => {
+    const recallPath = '**/queue/tickets/*/recall';
+    const committed = Promise.withResolvers();
+    const release = Promise.withResolvers();
+    await pageA.route(recallPath, async (route) => {
+      try {
+        const response = await route.fetch();
+        committed.resolve(response.status());
+        await release.promise;
+        await route.fulfill({ response });
+      } catch (error) {
+        committed.reject(error);
+        throw error;
+      }
+    });
+
+    try {
+      await pageA.getByRole('button', { name: 'Gọi lại', exact: true }).click();
+      assert.equal(await committed.promise, 200, 'máy chủ đã nhận thao tác trước khi đăng xuất');
+      await pageA.getByRole('button', { name: 'Đăng xuất', exact: true }).click();
+      await pageA.waitForURL('**/login');
+      await pageA.locator('.staff-page').waitFor({ state: 'detached' });
+
+      const refreshes = [];
+      pageA.on('request', (request) => {
+        if (new URL(request.url()).pathname === `${api}/sessions/current`) refreshes.push(request.url());
+      });
+      const reply = pageA.waitForResponse((response) => response.url().endsWith('/recall'));
+      release.resolve();
+      assert.equal((await reply).status(), 200);
+      await pageA.waitForTimeout(1000); // Cho phản hồi muộn chạy hết nhánh xử lý của UI.
+      assert.deepEqual(refreshes, [], 'màn quầy đã gỡ không được gửi GET /sessions/current');
+      assert.equal(await pageA.locator('.staff-ticket-number').count(), 0);
+    } finally {
+      release.resolve();
+      await pageA.unroute(recallPath);
+    }
+  });
 });
