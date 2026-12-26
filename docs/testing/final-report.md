@@ -2,6 +2,10 @@
 
 **Chưa chốt phát hành.** Mã ứng dụng [28855fc](https://github.com/laian2006/MediQueue/commit/28855fcfcbffb905c0ca6cbaa028a83933930d09) là main 6b3a94a cộng token của Trực. Kiểm tra bằng Codex. Còn lỗi tương phản input đăng nhập, [#75](https://github.com/laian2006/MediQueue/issues/75) đang có [PR #76](https://github.com/laian2006/MediQueue/pull/76) và các bước duyệt trong [checklist](../demo/release-checklist.md). Lượt này chưa thay lần nghiệm thu main cuối ở [#68](https://github.com/laian2006/MediQueue/issues/68).
 
+## Bổ sung sau review của Trung
+
+[Trung đã duyệt #49](https://github.com/laian2006/MediQueue/pull/49#pullrequestreview-6514743112), [tính lại số liệu tải](https://github.com/laian2006/MediQueue/issues/67#issuecomment-8094245879) và [kiểm thử trước bản ghép](https://github.com/laian2006/MediQueue/issues/68#issuecomment-8094270558). [Lượt ghép thử tiếp theo](evidence/3-20/trial-2026-12-26/summary.md) kiểm chung #49, #76, #77, #78, #79 và một dòng CSS tạm. Lượt này tách khỏi mã 28855fc bên dưới. Còn chờ An nghiệm thu #33 và Hưng bàn giao bản sửa chính thức.
+
 ## Tái lập
 
 Clone mới task/3.20-r2 tại SHA trên. Dùng [README](https://github.com/laian2006/MediQueue/blob/28855fc/README.md), [migration](https://github.com/laian2006/MediQueue/tree/28855fc/database/migrations) và [seed](https://github.com/laian2006/MediQueue/tree/28855fc/database/seeds) cùng SHA. Windows 10.0.26100, Node 24.24.0, npm 11.6.2, PostgreSQL 18.7, Chrome headless 159.0.8154.113, Playwright 1.58.2 ngoài repo. Biến môi trường truyền trực tiếp, không dùng file .env. Đường dẫn máy trong log được rút gọn.
@@ -26,4 +30,4 @@ Chạy [integration-ui.spec.js](../../tests/e2e/integration-ui.spec.js) từ nh�
 
 ## Phụ thuộc
 
-[Đo tải #67](https://github.com/laian2006/MediQueue/blob/c847003/docs/testing/load-report.md) có 5.000 GET, p95 91,02 ms, 0 lỗi, tối đa 2.875 ms đến UI. Kết quả sơ bộ, chờ Trung và An chốt #49/#33 trước nghiệm thu tải. Kiểm lại sau ghép, kể cả phản hồi Gọi lại muộn, bàn phím toàn luồng và dữ liệu công khai. Chưa xác nhận mọi thiết bị hoặc giờ công. Dùng [kịch bản](../demo/demo-script.md) để diễn tập. Chưa có tag hoặc quyết định phát hành.
+[Đo tải #67](https://github.com/laian2006/MediQueue/blob/c847003/docs/testing/load-report.md) có 5.000 GET, p95 91,02 ms, 0 lỗi, tối đa 2.875 ms đến UI. Kết quả sơ bộ, chờ An chốt #49/#33 trước nghiệm thu tải. Kiểm lại sau ghép, kể cả phản hồi Gọi lại muộn, bàn phím toàn luồng và dữ liệu công khai. Chưa xác nhận mọi thiết bị hoặc giờ công. Dùng [kịch bản](../demo/demo-script.md) để diễn tập. Chưa có tag hoặc quyết định phát hành.

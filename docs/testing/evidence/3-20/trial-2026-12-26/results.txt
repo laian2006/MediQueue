@@ -1,0 +1,1307 @@
+=== clean.txt ===
+added 88 packages in 2s
+
+32 packages are looking for funding
+  run `npm fund` for details
+
+added 23 packages in 2s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+> mediqueue-server@0.1.0 db:migrate
+> node --env-file-if-exists=.env scripts/database.js migrate
+
+.env not found. Continuing without it.
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+
+> mediqueue-server@0.1.0 db:seed
+> node --env-file-if-exists=.env scripts/database.js seed
+
+.env not found. Continuing without it.
+seed: 001_identity.sql
+
+=== client.txt ===
+> mediqueue-client@0.1.0 test
+> node --test
+
+✔ each role goes to its own area; unknown role goes home (1.3749ms)
+✔ form validation asks for both fields; the password is not trimmed (0.4555ms)
+✔ error messages: wrong credentials, bad input, forbidden origin, network (0.3449ms)
+✔ only 401 counts as unauthenticated (0.1772ms)
+✔ WBS 2.5: logout succeeds when the server confirms (2.2591ms)
+✔ WBS 2.5: a 401 on logout means the session is already gone, so it counts as done (0.4527ms)
+✔ WBS 2.5: network, 5xx and 403 errors are NOT reported as logged out (0.8441ms)
+✔ WBS 2.5: authApi.logout posts to /auth/logout with no body and credentials (61.5184ms)
+✔ WBS 2.5 r2: a login/logout in tab B invalidates tab A through the storage event (1.7369ms)
+✔ WBS 2.5 r2: the tab that announced does not invalidate itself (0.2935ms)
+✔ WBS 2.5 r2: a missed storage event is caught when the tab regains focus or becomes visible (0.2648ms)
+✔ WBS 2.5 r2: a tab opened before any announce still detects the first change (0.2343ms)
+✔ WBS 2.5 r2: unrelated storage keys, cleared values and unsubscribed tabs are ignored (0.3364ms)
+✔ WBS 2.5 r2: blocked or missing storage never throws (1.2312ms)
+✔ WBS 2.5 r2: a successful login announces a session change, a failed login does not (1.0791ms)
+✔ board uses the public endpoint, preserves cancellation and validates successful responses (2.6243ms)
+✔ slow request never overlaps; next successful snapshot replaces old numbers (3.9203ms)
+✔ failure reports an error, retries and recovers without synthesizing data (1.012ms)
+✔ cleanup aborts pending fetch and ignores late completion (0.5695ms)
+✔ 2.17 counts down T from the last call and reaches 0 exactly at T (2.1327ms)
+✔ 2.17 uses the server clock offset, not the browser clock (0.5039ms)
+✔ 2.17 recall restarts T because lastCalledAt moves (1.623ms)
+✔ 2.17 no countdown without a CALLED ticket or server T (0.2549ms)
+✔ staff API uses the 1.11 endpoints through http.js with cookies (40.2225ms)
+✔ server rejections keep error.code for StaffPage (1.4147ms)
+✔ 2.16 ticket actions post to the 2.10 endpoints without body or query (0.9648ms)
+✔ 2.16 ticket action rejections keep error.code (1.0392ms)
+✔ 2.17 NO_SHOW_TOO_EARLY keeps details.remainingSeconds for the message (0.3591ms)
+✔ JSON, session credentials and AbortSignal are preserved (44.8943ms)
+✔ structured API failures and invalid JSON are errors, never success (1.7138ms)
+✔ network errors propagate and 204 has no body (0.4543ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 320.1507
+
+=== server.txt ===
+> mediqueue-server@0.1.0 test
+> node --env-file-if-exists=.env --test --test-concurrency=4
+
+.env not found. Continuing without it.
+.env not found. Continuing without it.
+✔ business write and event share one client; helper executes only its parameterized INSERT (2.6633ms)
+✔ event failure propagates and rolls back the whole business operation (0.6594ms)
+✔ rollback failure discards connection and preserves original error (0.2461ms)
+✔ reject malformed event before any SQL; recall keeps CALLED as before/after (0.2571ms)
+.env not found. Continuing without it.
+✔ valid login returns the user DTO (no hash/username) and an 8h absolute expiry (45.2119ms)
+✔ username is trimmed before lookup (46.0243ms)
+✔ wrong password and unknown user give the identical 401 (155.8382ms)
+✔ invalid input is a 400 and never reaches the repository (1.0415ms)
+✔ repository failures propagate to the shared error handler (0.2511ms)
+.env not found. Continuing without it.
+✔ hash is salted, never contains the plain password, and verifies (218.3165ms)
+✔ malformed or unsupported stored hashes never verify and never throw (49.5976ms)
+✔ hashPassword rejects empty or non-string input (1.2852ms)
+.env not found. Continuing without it.
+✔ listPatients returns only the three DTO fields (1.4015ms)
+✔ STAFF and malformed actors cannot list or assert, and never reach the repository (0.9885ms)
+✔ canAccessPatient: granted → true; other profile, staff, bad id → false (0.2036ms)
+✔ assertCanAccessPatient: 400 bad id, 403 outside access, resolves when granted (0.1598ms)
+✔ repository failures propagate unchanged (0.2025ms)
+.env not found. Continuing without it.
+✔ GET /patients: representative gets only the DTO fields, no-store (91.6874ms)
+✔ GET /patients: userId in the query string is ignored (16.3079ms)
+✔ GET /patients: STAFF is 403 and never reaches the repository; no login is 401 (9.195ms)
+✔ createPatientRouter refuses to start without authenticate (0.7462ms)
+.env not found. Continuing without it.
+✔ public allowlist drops private fields even if the repository returns extras (3.2107ms)
+✔ empty snapshot stays empty; registering is supported (0.2207ms)
+✔ unexpected data and database failures never become a fake successful empty board (0.7193ms)
+.env not found. Continuing without it.
+✔ No-show window with 60000 milliseconds remaining (2.0493ms)
+✔ No-show window with 1500 milliseconds remaining (0.1629ms)
+✔ No-show window with 1 milliseconds remaining (0.1015ms)
+✔ No-show window with 0.001 milliseconds remaining (0.0893ms)
+✔ No-show window with 0 milliseconds remaining (0.1167ms)
+✔ No-show window with -0.001 milliseconds remaining (0.0883ms)
+✔ No-show window with -1000 milliseconds remaining (0.0842ms)
+✔ Invalid timing values are rejected (0.5949ms)
+✔ Only CALLED can transition to NO_SHOW (0.2549ms)
+✔ The shared timeout defaults to 60 seconds (0.5854ms)
+✔ The shared timeout accepts a configured value (0.2143ms)
+✔ Invalid configured timeouts are rejected (0.3ms)
+.env not found. Continuing without it.
+✔ recall from WAITING (1.6215ms)
+✔ recall from CALLED (0.7996ms)
+✔ recall from REGISTERING (0.1383ms)
+✔ recall from COMPLETED (0.0988ms)
+✔ recall from CANCELLED (0.0913ms)
+✔ recall from NO_SHOW (0.0761ms)
+✔ start from WAITING (0.0802ms)
+✔ start from CALLED (0.0884ms)
+✔ start from REGISTERING (0.1247ms)
+✔ start from COMPLETED (0.2193ms)
+✔ start from CANCELLED (0.1031ms)
+✔ start from NO_SHOW (0.0666ms)
+✔ complete from WAITING (0.0473ms)
+✔ complete from CALLED (0.0713ms)
+✔ complete from REGISTERING (0.0526ms)
+✔ complete from COMPLETED (0.0466ms)
+✔ complete from CANCELLED (0.0262ms)
+✔ complete from NO_SHOW (0.0296ms)
+✔ Unknown lifecycle actions are rejected (0.0996ms)
+✔ Unknown ticket states are rejected (0.0697ms)
+.env not found. Continuing without it.
+✔ FIFO selects the lowest number regardless of array order (1.4822ms)
+✔ FIFO skips completed, cancelled and no-show tickets (0.1684ms)
+✔ Tickets from another session do not affect selection or counter occupancy (0.172ms)
+✔ An empty queue returns null and leaves the counter idle (0.1616ms)
+✔ Selection does not mutate input rows or array order (0.8643ms)
+✔ CALLED blocks selection with or without waiting tickets (0.6451ms)
+✔ REGISTERING blocks selection with or without waiting tickets (0.1136ms)
+✔ State transition: WAITING -> WAITING (1.1765ms)
+✔ State transition: WAITING -> CALLED (0.1568ms)
+✔ State transition: WAITING -> REGISTERING (0.174ms)
+✔ State transition: WAITING -> COMPLETED (0.0883ms)
+✔ State transition: WAITING -> CANCELLED (0.0565ms)
+✔ State transition: WAITING -> NO_SHOW (0.0384ms)
+✔ State transition: CALLED -> WAITING (0.0532ms)
+✔ State transition: CALLED -> CALLED (0.0305ms)
+✔ State transition: CALLED -> REGISTERING (0.0246ms)
+✔ State transition: CALLED -> COMPLETED (0.0223ms)
+✔ State transition: CALLED -> CANCELLED (0.0178ms)
+✔ State transition: CALLED -> NO_SHOW (0.0179ms)
+✔ State transition: REGISTERING -> WAITING (0.0183ms)
+✔ State transition: REGISTERING -> CALLED (0.0164ms)
+✔ State transition: REGISTERING -> REGISTERING (0.0173ms)
+✔ State transition: REGISTERING -> COMPLETED (0.0165ms)
+✔ State transition: REGISTERING -> CANCELLED (0.0163ms)
+✔ State transition: REGISTERING -> NO_SHOW (0.016ms)
+✔ State transition: COMPLETED -> WAITING (0.0162ms)
+✔ State transition: COMPLETED -> CALLED (0.0161ms)
+✔ State transition: COMPLETED -> REGISTERING (0.0159ms)
+✔ State transition: COMPLETED -> COMPLETED (0.0174ms)
+✔ State transition: COMPLETED -> CANCELLED (0.0159ms)
+✔ State transition: COMPLETED -> NO_SHOW (0.0162ms)
+✔ State transition: CANCELLED -> WAITING (0.0159ms)
+✔ State transition: CANCELLED -> CALLED (0.0162ms)
+✔ State transition: CANCELLED -> REGISTERING (0.019ms)
+✔ State transition: CANCELLED -> COMPLETED (0.0157ms)
+✔ State transition: CANCELLED -> CANCELLED (0.016ms)
+✔ State transition: CANCELLED -> NO_SHOW (0.0159ms)
+✔ State transition: NO_SHOW -> WAITING (0.0158ms)
+✔ State transition: NO_SHOW -> CALLED (0.0163ms)
+✔ State transition: NO_SHOW -> REGISTERING (0.0159ms)
+✔ State transition: NO_SHOW -> COMPLETED (0.0164ms)
+✔ State transition: NO_SHOW -> CANCELLED (0.0165ms)
+✔ State transition: NO_SHOW -> NO_SHOW (0.0159ms)
+✔ Unknown statuses are rejected (0.1124ms)
+✔ Invalid input is rejected (0.3325ms)
+.env not found. Continuing without it.
+▶ 2.1/3.1: session lifecycle with real authentication, locking and PostgreSQL
+  ✔ authentication, role, UUID and empty-body checks reject without writes (94.9604ms)
+  ✔ stop/close retries preserve timestamps, actors, history and the six-field DTO (142.7463ms)
+  ✔ STOPPED rejects new issuance, replays old keys and permits cancellation (80.3357ms)
+  ✔ WAITING, CALLED and REGISTERING each prevent close; calling still works after stop (74.0571ms)
+  ✔ four stop/issue races keep a coherent counter and no issuance after STOPPED (190.7262ms)
+  ✔ close/cancel race drains safely; concurrent close is repeatable (49.9286ms)
+  ✔ 3.1 new session issues number 1 again while preserving the old ticket, events and session (140.207ms)
+  ✔ 3.1 concurrent close/open admits at most one new session and retains the closed one (1200.6781ms)
+  ✔ 3.1 final completion racing close never closes over a REGISTERING ticket (156.1806ms)
+API request failed.
+API request failed.
+  ✔ 3.1 a failed stop/close update rolls back metadata and remains retryable (64.8255ms)
+✔ 2.1/3.1: session lifecycle with real authentication, locking and PostgreSQL (2732.5333ms)
+.env not found. Continuing without it.
+✔ DTO exposes only the six API fields, UTC and explicit null times (2.7685ms)
+✔ DTO converts stopped/closed timestamps to UTC (0.2871ms)
+✔ no current session returns null (0.4395ms)
+✔ both authenticated roles may read current session (0.3308ms)
+✔ missing/malformed actor cannot read or open, and never reaches the repository (0.952ms)
+✔ unknown roles are rejected before DB access (0.2162ms)
+✔ representative cannot open even if a route middleware is misconfigured (0.1901ms)
+✔ staff opens using the trusted actor ID and gets a DTO (0.2295ms)
+✔ the active-session unique violation becomes a business conflict (0.3244ms)
+✔ unrelated unique/FK/connection errors must not masquerade as an active session (0.4457ms)
+✔ read failures propagate to the shared error handler (0.2008ms)
+.env not found. Continuing without it.
+✔ DTO exposes exactly the eight contract fields in UTC and hides internal columns (3.1155ms)
+✔ OPEN session: lock, check, allocate, insert and ISSUED event share one transaction client (1.8836ms)
+✔ missing or malformed actor is 401 before any access check or DB call (1.1522ms)
+✔ STAFF and unknown roles cannot issue tickets (0.3246ms)
+✔ invalid bodies are 400 and never reach the DB (0.6667ms)
+✔ upper-case UUIDs are normalised before access check and insert (0.5249ms)
+✔ no PatientAccess is 403 FORBIDDEN and no transaction starts (0.3499ms)
+✔ unknown session is 404; nothing is allocated or inserted (0.2363ms)
+✔ STOPPED and CLOSED sessions are 409 and issue nothing (1.4058ms)
+✔ patient with an active ticket gets 409 ACTIVE_TICKET_EXISTS with that ticketId (0.4625ms)
+✔ event helper failure propagates so the whole transaction rolls back (0.3191ms)
+✔ 2.7 same key + same patient/session replays the stored ticket in its current state, no transaction (0.5019ms)
+✔ 2.7 issue() keeps returning the Ticket DTO for existing callers, new or replayed (0.2611ms)
+✔ 2.7 same key with a different patient or session → 409 IDEMPOTENCY_CONFLICT, nothing written (0.2398ms)
+✔ 2.7 access is checked before the key lookup: a lost access is 403 and the stored ticket is never read (0.1876ms)
+✔ 2.7 replay is answered before the OPEN check (closed session still replays) (0.1459ms)
+✔ 2.7 concurrent retry that committed while we waited for the session lock is replayed, no second ticket (0.1398ms)
+✔ 2.7 unique violation on the retry key rolls back, re-reads the winner and replays (never 500) (0.3364ms)
+✔ unrelated unique/FK/connection errors are not disguised as business conflicts (0.3343ms)
+✔ service refuses to start without the shared transaction/event/access dependencies (0.3174ms)
+.env not found. Continuing without it.
+✔ TicketView: waitingAhead only for WAITING, null for every other status (2.8581ms)
+✔ getById: authorised representative gets the view; access is checked on the ticket patient (0.7275ms)
+✔ getById: no access is 403 and returns nothing; unknown id is 404; bad id is 400 without DB (1.1526ms)
+✔ getActive: access is checked BEFORE the ticket query; outsider never reaches the DB (0.5013ms)
+✔ getActive: returns the view, or null when the patient has no active ticket (0.3768ms)
+✔ getActive: missing, extra, repeated or malformed parameters are 400 without DB (0.426ms)
+✔ STAFF and unauthenticated actors are rejected before any read (0.3488ms)
+✔ unexpected access-service errors are not disguised as 403 (0.2314ms)
+.env not found. Continuing without it.
+✔ environment defaults match architecture and reject invalid configuration (1.8731ms)
+.env not found. Continuing without it.
+✔ factory requires a repository (1.3522ms)
+✔ no session / no userId / malformed userId → 401 without touching the DB (0.5578ms)
+✔ user identity comes from the session + DB, never from body/query/headers (1.0971ms)
+✔ absolute expiry is enforced and the session is destroyed (0.3629ms)
+✔ a user deleted after login is rejected (0.1827ms)
+✔ database failures go to the shared error handler, not the client (0.2365ms)
+✔ requireStaff: STAFF passes, REPRESENTATIVE 403, missing user 401 (0.2014ms)
+.env not found. Continuing without it.
+✔ WBS 2.4 requireRepresentative: no req.user → 401 UNAUTHENTICATED (1.9992ms)
+✔ WBS 2.4 requireRepresentative: STAFF → 403 FORBIDDEN, next is not called (0.19ms)
+✔ WBS 2.4 requireRepresentative: unknown role → 403 (0.1194ms)
+✔ WBS 2.4 requireRepresentative: REPRESENTATIVE passes to next() (0.2556ms)
+✔ WBS 2.4 requireRepresentative: role sent by the client (header/body/query) is ignored (0.1598ms)
+.env not found. Continuing without it.
+▶ WBS 2.4: permission matrix on the shared app with real login and PostgreSQL
+  ✔ 401: every private API rejects a request without login; DB unchanged (57.1083ms)
+  ✔ 401: forged or garbage cookie is treated as not logged in (2.5166ms)
+  ✔ 401: session past its absolute expiry is rejected even with a valid cookie (423.5915ms)
+  ✔ 403: STAFF cannot use representative APIs (patients, tickets) (77.9971ms)
+  ✔ 403: REPRESENTATIVE cannot use staff APIs (sessions, queue) (38.825ms)
+  ✔ allowed: right role passes the permission gate (49.8388ms)
+  ✔ IDOR: representative B cannot see, issue for, or cancel a profile only A may access (58.4894ms)
+  ✔ shared profile: both representatives of p1 are allowed; rights follow the patient, not who issued (44.5772ms)
+  ✔ spoofing: role/userId/patientId from the client never raise the sender's privileges (46.3909ms)
+  ✔ public APIs stay public: health and login need no cookie (72.1377ms)
+  ✔ guard for routes not built yet: once registered they must reject anonymous (401) and wrong role (403) (36.767ms)
+  ℹ Mọi route trong danh sách đã có và đúng quyền.
+✔ WBS 2.4: permission matrix on the shared app with real login and PostgreSQL (1776.0577ms)
+.env not found. Continuing without it.
+▶ WBS 1.4: identity schema, seed, login and permissions on Express + PostgreSQL
+  ✔ seed: 1 STAFF, 2 REPRESENTATIVE, one shared profile, one private profile each (11.3744ms)
+  ✔ seed can be re-run without duplicates (5.5441ms)
+  ✔ constraints reject bad identity data (391.5518ms)
+  ✔ 002_sessions applies on top of 001: opened_by must be a real user (135.0639ms)
+  ✔ repositories: lookups are parameterized and shaped correctly (5.8965ms)
+  ✔ patient access: each representative sees exactly their profiles; staff none (15.4167ms)
+  ✔ login success: user + expiresAt, HttpOnly/SameSite=Lax cookie with 8h absolute expiry, no secrets (222.5311ms)
+  ✔ GET /auth/me identifies the sender; no or fake cookie → 401 (131.0782ms)
+  ✔ wrong password and unknown user: identical 401, no cookie, no login state (262.1904ms)
+  ✔ invalid login bodies are 400 (20.4229ms)
+  ✔ role checks: only STAFF passes requireStaff; role/userId spoofing changes nothing (183.1712ms)
+  ✔ patient access over HTTP: own and shared profiles allowed, others 403, staff 403, bad id 400 (237.7076ms)
+  ✔ login issues a NEW session id; the old cookie stops working (session fixation) (192.0343ms)
+  ✔ absolute 8h expiry: the same cookie is rejected once the clock passes expiresAt (138.5837ms)
+  ✔ a user removed after login loses access on the next request (70.8006ms)
+✔ WBS 1.4: identity schema, seed, login and permissions on Express + PostgreSQL (2433.8029ms)
+.env not found. Continuing without it.
+▶ WBS 2.5: multi-representative access and logout on the shared app with PostgreSQL
+  ✔ MX-01 matrix: account × profile × operation (list, issue, active, view, cancel) (908.7438ms)
+  ✔ MX-02 two representatives of the same profile: rights follow the patient, not who issued (72.763ms)
+  ✔ MX-03 swapping ticketId, patientId or extra fields for data outside the grant changes nothing (99.61ms)
+  ✔ LO-01 logout destroys the server session, clears the cookie and the old cookie gets 401 (223.3096ms)
+  ✔ LO-02 logout needs a session and takes no body; a bad request keeps the session alive (77.4069ms)
+  ✔ LO-03 logout only ends the caller's own session; other users and other browsers stay signed in (201.0981ms)
+  ✔ LO-04 new login after logout gets a NEW session id; the old one stays dead (130.0018ms)
+  ✔ SW-01 switching account in the same browser keeps nothing of the previous account (156.0089ms)
+  ✔ EX-01 absolute 8h expiry is fixed at login, never extended by activity, and expired sessions are destroyed (188.306ms)
+  ✔ AM-01 queue operations are STAFF-only: no other caller changes a ticket (write endpoints) (148.0124ms)
+  ✔ AM-02 ticket in any status: a foreign caller gets 403 for view and cancel, never a status-based answer (276.0584ms)
+  ✔ AM-03 tickets of an earlier (closed) session keep the same rules (40.7601ms)
+  ✔ AM-04 rights are read from the database on every request, not cached in the session (128.5953ms)
+  ✔ AM-05 identity comes only from the server session: forged cookies, headers, query and body fields are ignored (106.618ms)
+  ✔ AM-06 hostile identifiers and origins are rejected without changing data or failing with 5xx (231.3535ms)
+  ✔ AM-07 no existence oracle for profiles: unknown and out-of-grant patientId answer identically (10.2695ms)
+  ✔ AM-08 JSON exposure: private fields stay out of responses to every role, and /public/board is a fixed allowlist (94.6057ms)
+  ✔ AM-09 session lifecycle writes are STAFF-only: open, stop and close change nothing for other callers (78.476ms)
+✔ WBS 2.5: multi-representative access and logout on the shared app with PostgreSQL (4192.7003ms)
+.env not found. Continuing without it.
+▶ WBS 1.5: GET /patients on the real app, real cookie login and PostgreSQL
+  ✔ rep_a sees P001 (shared) and P002 only, with exactly the DTO fields (182.3513ms)
+  ✔ rep_b sees P001 (the same patientId) and P003 only (68.5841ms)
+  ✔ a representative with no granted profile gets 200 and an empty list (63.6221ms)
+  ✔ STAFF is 403; no cookie and a fake cookie are 401 (64.7282ms)
+  ✔ wrong password: 401, no cookie, and the list stays closed (54.8588ms)
+  ✔ profile outside the grant is refused by the shared check and data is unchanged (5.0925ms)
+✔ WBS 1.5: GET /patients on the real app, real cookie login and PostgreSQL (769.6164ms)
+.env not found. Continuing without it.
+▶ WBS 1.20: real login, issuance, audit rollback and public board
+  ✔ authorized selection and issue API put the stored number on the anonymous board (39.4134ms)
+API request failed.
+  ✔ database audit failure rolls back the ticket, allocation and board change (53.5539ms)
+  ✔ real call-next API moves FIFO ticket from waiting to current (23.3017ms)
+  ✔ API restart preserves the public snapshot and real staff cookie (23.0626ms)
+✔ WBS 1.20: real login, issuance, audit rollback and public board (629.4395ms)
+.env not found. Continuing without it.
+▶ WBS 1.20: public board on real PostgreSQL, anonymous access and privacy
+  ✔ no active session returns null and empty list without authentication (84.0329ms)
+  ✔ empty OPEN session has no called/waiting ticket (7.2872ms)
+  ✔ only current session, current slot and sorted WAITING numbers are public (27.81ms)
+  ✔ REGISTERING and STOPPED stay visible; completed/cancelled tickets disappear (18.2994ms)
+  ✔ read is anonymous and creates neither auth session nor business writes (8.5671ms)
+API request failed.
+  ✔ missing dependent table fails generically instead of serving a fake empty board (10.188ms)
+✔ WBS 1.20: public board on real PostgreSQL, anonymous access and privacy (405.0416ms)
+.env not found. Continuing without it.
+▶ Task 3.10: queue concurrency and exceptions
+  ✔ Fixture uses real login, issue, waiting and current APIs (100.0886ms)
+  ✔ Call/call: one FIFO winner, round 1 (241.113ms)
+  ✔ Call/cancel: exactly one valid outcome, round 1 (113.0176ms)
+  ✔ Call/call: one FIFO winner, round 2 (169.7822ms)
+  ✔ Call/cancel: exactly one valid outcome, round 2 (140.5782ms)
+  ✔ Call/call: one FIFO winner, round 3 (145.4912ms)
+  ✔ Call/cancel: exactly one valid outcome, round 3 (134.0195ms)
+  ✔ Call/call: one FIFO winner, round 4 (171.5819ms)
+  ✔ Call/cancel: exactly one valid outcome, round 4 (161.9186ms)
+  ✔ Start/no-show: no reverse transition, round 1 (177.8242ms)
+  ✔ Recall/no-show: timeout is rechecked under the lock, round 1 (157.2218ms)
+  ✔ Start/no-show: no reverse transition, round 2 (188.5258ms)
+  ✔ Recall/no-show: timeout is rechecked under the lock, round 2 (163.0214ms)
+  ✔ Start/no-show: no reverse transition, round 3 (137.2348ms)
+  ✔ Recall/no-show: timeout is rechecked under the lock, round 3 (122.8518ms)
+  ✔ Start/no-show: no reverse transition, round 4 (121.2454ms)
+  ✔ Recall/no-show: timeout is rechecked under the lock, round 4 (125.4746ms)
+  ✔ Empty queue returns QUEUE_EMPTY without changing history (51.3332ms)
+  ✔ CALLED and REGISTERING occupy the slot; completion releases it (107.855ms)
+  ✔ STOPPED permits calling; CLOSED rejects calling without writes (129.7482ms)
+  ✔ CANCELLED cannot return to an active state (95.432ms)
+  ✔ COMPLETED cannot return to an active state (103.2961ms)
+  ✔ NO_SHOW cannot return to an active state (104.4597ms)
+  ✔ Authentication, role, UUID and missing session failures do not write (78.1654ms)
+API request failed.
+  ✔ Audit failure rolls back Ticket and TicketEvent; retry calls once (84.8027ms)
+✔ Task 3.10: queue concurrency and exceptions (3911.2899ms)
+.env not found. Continuing without it.
+▶ Queue API and PostgreSQL integration
+  ✔ Waiting and current endpoints return the agreed DTOs (103.6047ms)
+  ✔ Call next persists FIFO selection and the CALLED event (37.2851ms)
+  ✔ Concurrent calls produce exactly one occupied counter slot (33.5042ms)
+  ✔ Cancelled tickets are skipped and an empty queue returns 409 (28.0277ms)
+  ✔ STOPPED sessions continue serving existing tickets (21.6716ms)
+  ✔ CLOSED and missing sessions are rejected (23.0172ms)
+  ✔ Authentication, staff role and UUID input are enforced (29.0751ms)
+  ✔ Audit failure rolls back both the ticket and real event insert (18.5487ms)
+  ✔ Recall preserves the ticket and number and refreshes lastCalledAt (29.4301ms)
+  ✔ Start occupies the counter and completion releases it (50.2856ms)
+  ✔ Invalid lifecycle transitions leave the ticket and events unchanged (175.3789ms)
+  ✔ Lifecycle endpoints enforce authentication UUIDs and empty requests (55.1863ms)
+  ✔ STOPPED sessions allow recall start and completion (32.9916ms)
+  ✔ CLOSED sessions reject every lifecycle operation (29.7305ms)
+  ✔ Audit failure rolls back each lifecycle update and real event insert (63.6503ms)
+  ✔ Concurrent starts and completions create one transition each (35.8037ms)
+  ✔ No-show enforces before exactly at and after the deadline (93.3457ms)
+  ✔ No-show uses the configured timeout instead of a fixed 60 seconds (32.2929ms)
+  ✔ Recall restarts the timeout window (46.5181ms)
+  ✔ The no-show endpoint preserves the ticket records an event and frees the counter (46.5537ms)
+  ✔ No-show rejects unauthorized invalid and nonempty requests (38.1865ms)
+  ✔ No-show rejects other states and missing call timestamps (124.7881ms)
+  ✔ No-show works in STOPPED sessions and is rejected after closing (69.1964ms)
+  ✔ No-show rolls back the ticket and real event after audit failure (27.9117ms)
+  ✔ Concurrent no-show requests record exactly one transition (30.9811ms)
+  ✔ Concurrent recall and no-show produce a consistent final state (38.0492ms)
+  ✔ Concurrent start and no-show allow only one transition (28.5288ms)
+  ✔ Concurrent no-show and call-next preserve one occupied counter slot (43.8325ms)
+  ✔ Cancellation racing with call-next preserves one valid ticket transition (31.1749ms)
+✔ Queue API and PostgreSQL integration (1939.7717ms)
+.env not found. Continuing without it.
+▶ WBS 1.19: common app, migration history, PostgreSQL sessions and rollback
+  ✔ fresh migrations apply once; seed can run twice (126.6931ms)
+  ✔ changed applied migration and out-of-order migration are refused (33.9402ms)
+  ✔ failed migration rolls back DDL and does not record completion (7.2291ms)
+  ✔ real cookie login uses PostgreSQL store; representative cannot open session (248.3249ms)
+  ✔ session remains valid after app restart, concurrent opens use real auth (28.8668ms)
+  ✔ Origin, Fetch Metadata and malformed JSON reject writes before business changes (8.666ms)
+  ✔ transaction rollback on PostgreSQL preserves original data (2.3626ms)
+API request failed.
+  ✔ database outage gives generic health/API errors without SQL or credentials (8.9995ms)
+✔ WBS 1.19: common app, migration history, PostgreSQL sessions and rollback (584.8407ms)
+.env not found. Continuing without it.
+▶ WBS 1.1: Express + PostgreSQL integration
+  ✔ anonymous read/open is 401 and does not write (62.9525ms)
+  ✔ both roles get data=null when there is no active session (12.525ms)
+  ✔ representative cannot open; no write (3.5906ms)
+  ✔ client cannot set actor/status/number or send non-object bodies (29.8909ms)
+  ✔ malformed JSON and raw text are rejected before writing (3.8422ms)
+  ✔ staff opens 201: UUID, OPEN, zero, UTC, null times and exact DTO (8.3134ms)
+  ✔ both roles read the same OPEN session (3.8212ms)
+  ✔ another OPEN request returns 409 without changing the existing session (46.6846ms)
+  ✔ STOPPED remains current and blocks a new OPEN (47.5656ms)
+  ✔ CLOSED is excluded; opening starts at zero and preserves history (9.8057ms)
+  ✔ 3 rounds of 20 concurrent opens: exactly 1 created, 19 conflicts and 1 DB row each (1008.6801ms)
+  ✔ DB also rejects a direct second OPEN and mixed OPEN/STOPPED (132.1793ms)
+  ✔ DB protects status, counter, lifecycle, UUID FK and required audit actor (250.4016ms)
+  ✔ restart of the Express app preserves the same session in PostgreSQL (13.8644ms)
+  ✔ missing middleware fails closed at router creation (0.2867ms)
+  ✔ unexpected service errors reach the shared handler without leaking DB detail (5.3919ms)
+✔ WBS 1.1: Express + PostgreSQL integration (1998.1377ms)
+.env not found. Continuing without it.
+▶ WBS 2.8/3.7: concurrent ticket issuance, stop and retries on PostgreSQL
+  ✔ C-01 twenty patients at the same instant → 20 tickets numbered 1..20, 20 ISSUED events, counter 20 (690.6901ms)
+  ✔ C-02 two representatives, same patient, same instant (5 rounds) → always one active ticket, the other 409 (207.4229ms)
+  ✔ C-03a stop starts waiting before ten issues → any split; no issue after stop, data and events consistent (107.7535ms)
+  ✔ C-03b ten issues start waiting before stop → any split; no issue after stop, data and events consistent (132.5881ms)
+  ✔ C-04 after STOPPED is committed, ten simultaneous requests issue nothing (70.0939ms)
+  ✔ C-05 retries and stop together: same-key retries all get the stored ticket, a new key is refused after stop (63.4566ms)
+API request failed.
+  ✔ C-06 failed issue transaction leaves no ticket, counter or requestId behind; the same key succeeds later (34.4278ms)
+  ✔ 3.7-A 20 requests, two representatives, 20 different patients (repeated) → numbers 1..20, no error (442.8557ms)
+  ✔ 3.7-B two representatives on 5 shared patients at once (repeated; also with the SAME requestId) → one ticket per patient (229.5716ms)
+  ✔ 3.7-C same requestId sent 5 times at once (lost response) → one 201, four 200 with the same ticket (186.8477ms)
+  ✔ 3.7-D same requestId with different patients at once → one wins; the conflicting body is 409 IDEMPOTENCY_CONFLICT (148.9652ms)
+  ✔ 3.7-E mixed 20 at once (11 single, 2 shared × 2 reps, 3 same-key, 2 conflicting-key), then every request retried (535.9859ms)
+  ✔ 3.7-F issue + call-next ×2 + cancel + re-issue of the cancelled patient at once → one called, numbers intact (308.7331ms)
+✔ WBS 2.8/3.7: concurrent ticket issuance, stop and retries on PostgreSQL (4082.6008ms)
+ℹ C-03a: 0/10 issued before the stop (not asserted)
+ℹ C-03b: 10/10 issued before the stop (not asserted)
+.env not found. Continuing without it.
+✔ WBS 3.8: withTransaction survives a connection error emitted while the client is checked out (7.8082ms)
+▶ WBS 3.8: ticket persistence across API restart and rollback of interrupted issue transactions
+  ✔ P-01 graceful restart (SIGTERM, no DB reset) keeps tickets, statuses, events, counter and retry keys (540.0655ms)
+  ✔ P-02 API crash (SIGKILL) in the middle of an issue transaction → rolled back; number and requestId still free (505.9971ms)
+  ✔ P-03 DB connection killed mid-transaction while the API stays up → 500, rollback, pool keeps working (154.9309ms)
+  ✔ P-04 failure injected at every step of the issue transaction → each one rolls back completely (60.2394ms)
+  ✔ P-05 second graceful restart after the failures → final data consistent and complete (406.2062ms)
+✔ WBS 3.8: ticket persistence across API restart and rollback of interrupted issue transactions (2549.9664ms)
+.env not found. Continuing without it.
+✔ WBS 1.8: router refuses to start without shared authentication or services (134.716ms)
+▶ WBS 1.8: ticket API on the shared app with real login and PostgreSQL
+  ✔ API-01 POST → 201 {data:{ticket, waitingAhead}}, ISSUED event by the logged-in user (31.2216ms)
+  ✔ API-02 second patient → #2 with one WAITING ahead (11.2048ms)
+  ✔ API-03 GET /:id by another representative of the same patient → 200 (6.8846ms)
+  ✔ API-04 GET /:id without PatientAccess → 403 and no ticket field in the body (5.1791ms)
+  ✔ API-05 GET /:id unknown → 404; malformed → 400; STAFF → 403; no cookie → 401 (11.9811ms)
+  ✔ API-06 GET /active: found, null, 403 outside access, 400 bad query, 403 STAFF (22.6397ms)
+  ✔ API-07 second representative, same patient → 409 ACTIVE_TICKET_EXISTS with details.ticketId (7.1509ms)
+  ✔ API-08 waitingAhead skips CANCELLED and CALLED; CALLED ticket shows null (27.5564ms)
+  ✔ API-09 ended tickets stay readable by id but are not "active" (8.5123ms)
+  ✔ API-10 POST rejections write nothing and carry no-store (28.5231ms)
+  ✔ API-11 hostile Origin is refused before the ticket module runs (2.3442ms)
+  ✔ API-12 STOPPED session → 409 INVALID_STATE; existing tickets stay readable (10.9867ms)
+  ✔ API-13 restarting the API keeps tickets, events and the login session (15.5259ms)
+  ✔ API-15 sprint 1 flow: choose an allowed patient from /patients, issue, reload finds the same ticket (98.5283ms)
+  ✔ API-16 (2.7) retry with the same requestId: 201 then 200 same ticket; conflict 409; after cancel still 200 with CANCELLED (38.0294ms)
+API request failed.
+  ✔ API-14 unexpected DB errors give the shared generic 500 without SQL detail (47.7722ms)
+  ✔ 2.13 checks ownership, state and records one cancellation for concurrent requests (144.1991ms)
+API request failed.
+  ✔ 2.13 cancels in STOPPED and rolls back when the audit write fails (23.9717ms)
+✔ WBS 1.8: ticket API on the shared app with real login and PostgreSQL (1127.1908ms)
+.env not found. Continuing without it.
+▶ WBS 1.7: ticket schema and transactional number allocation on PostgreSQL
+  ✔ OPEN + PatientAccess → WAITING #1 in that session, counter 1, one ISSUED event (21.8134ms)
+  ✔ second patient gets #2; one account may issue for several authorised patients (5.7412ms)
+  ✔ another representative of the same patient → 409 ACTIVE_TICKET_EXISTS, no write (4.1429ms)
+  ✔ patient outside PatientAccess and STAFF are 403; nothing is written (2.2047ms)
+  ✔ unknown sessionId → 404 NOT_FOUND (3.1269ms)
+  ✔ event failure rolls back ticket, counter and event together (6.8464ms)
+  ✔ ended ticket frees the patient but its number is never reused (6.3774ms)
+  ✔ 2.7 same sender + same requestId + same payload → stored ticket (current state), no number, no event (9.0045ms)
+  ✔ 2.7 same requestId with a different patient or session → 409 IDEMPOTENCY_CONFLICT, stored request untouched (5.1356ms)
+  ✔ 2.7 the key is per sender: another account may use the same requestId value for its own ticket (13.1561ms)
+  ✔ 2.7 lost PatientAccess → 403 even for a valid retry; the stored ticket is not returned (1.9875ms)
+  ✔ STOPPED and CLOSED sessions issue nothing (7.8122ms)
+  ✔ a new session starts its own sequence at 1 (5.6529ms)
+  ✔ parallel requests: distinct numbers; same patient via two representatives → one ticket (83.4126ms)
+  ✔ 2.7 five concurrent sends with the same requestId → exactly one ticket, one event; all get the same ticket (53.4137ms)
+  ✔ TicketEvent: one ISSUED row per ticket, DB-generated id/time, FK and no cascade (10.86ms)
+  ✔ DB constraints hold even when the service is bypassed (241.0191ms)
+✔ WBS 1.7: ticket schema and transactional number allocation on PostgreSQL (750.67ms)
+ℹ tests 371
+ℹ suites 0
+ℹ pass 371
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9514.459
+
+=== build.txt ===
+> mediqueue-client@0.1.0 build
+> vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 52 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-DVsLUR7d.css   28.30 kB │ gzip:  5.00 kB
+dist/assets/index-BwUxHy5F.js   308.56 kB │ gzip: 95.04 kB
+
+✓ built in 355ms
+
+=== setup.txt ===
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+seed: 001_identity.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+migrate: 001_identity.sql, 002_sessions.sql, 003_tickets.sql, 004_ticket_events.sql
+seed: 001_identity.sql
+
+=== auth-logout.spec.js.tap ===
+TAP version 13
+# (node:32236) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/auth-logout.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5: đăng xuất và chuyển tài khoản trên giao diện thật
+    # Subtest: UI-01 nút đăng xuất chỉ hiện ở khu vực cần đăng nhập
+    ok 1 - UI-01 nút đăng xuất chỉ hiện ở khu vực cần đăng nhập
+      ---
+      duration_ms: 315.2827
+      type: 'test'
+      ...
+    # Subtest: UI-02 đăng xuất: về /login, cookie bị xóa, cookie cũ bị từ chối 401
+    ok 2 - UI-02 đăng xuất: về /login, cookie bị xóa, cookie cũ bị từ chối 401
+      ---
+      duration_ms: 86.4557
+      type: 'test'
+      ...
+    # Subtest: UI-03 chuyển sang rep_b: không còn hồ sơ P002 của rep_a
+    ok 3 - UI-03 chuyển sang rep_b: không còn hồ sơ P002 của rep_a
+      ---
+      duration_ms: 162.2366
+      type: 'test'
+      ...
+    # Subtest: UI-04 tab cũ không tải lại: đăng xuất ở tab khác thì tab cũ tự về /login, không hiện dữ liệu cũ
+    ok 4 - UI-04 tab cũ không tải lại: đăng xuất ở tab khác thì tab cũ tự về /login, không hiện dữ liệu cũ
+      ---
+      duration_ms: 210.882
+      type: 'test'
+      ...
+    # Subtest: UI-05 mất mạng khi đăng xuất: không báo đã đăng xuất, thử lại được
+    ok 5 - UI-05 mất mạng khi đăng xuất: không báo đã đăng xuất, thử lại được
+      ---
+      duration_ms: 184.2239
+      type: 'test'
+      ...
+    # Subtest: UI-06 hai tab không tải lại: tab cũ đang mở P002 và phiếu của rep_a bị xóa khi tab kia đổi sang rep_b
+    ok 6 - UI-06 hai tab không tải lại: tab cũ đang mở P002 và phiếu của rep_a bị xóa khi tab kia đổi sang rep_b
+      ---
+      duration_ms: 560.2282
+      type: 'test'
+      ...
+    # Subtest: UI-07 màn hình quầy: đăng xuất gỡ màn hình, dừng polling; rep_b không gọi được API quầy
+    ok 7 - UI-07 màn hình quầy: đăng xuất gỡ màn hình, dừng polling; rep_b không gọi được API quầy
+      ---
+      duration_ms: 4071.5784
+      type: 'test'
+      ...
+    1..7
+ok 1 - 2.5: đăng xuất và chuyển tài khoản trên giao diện thật
+  ---
+  duration_ms: 7076.9835
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7155.441
+
+=== integration-ui.spec.js.tap ===
+TAP version 13
+# (node:6520) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/integration-ui.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 3.20: năm màn hình, bàn phím, viền và phục hồi board
+    # Subtest: Tab đến đăng nhập trên trang chủ, Enter mở form
+    ok 1 - Tab đến đăng nhập trên trang chủ, Enter mở form
+      ---
+      duration_ms: 264.4055
+      type: 'test'
+      ...
+    # borderTopColor / rgb(122, 143, 154) / rgb(255, 255, 255) / 3.375
+    # outlineColor / rgb(30, 64, 175) / rgb(255, 255, 255) / 8.722
+    # Subtest: login thường, focus và lỗi khi gửi form trống
+    ok 2 - login thường, focus và lỗi khi gửi form trống
+      ---
+      duration_ms: 99.8778
+      type: 'test'
+      ...
+    # borderTopColor / rgb(122, 143, 154) / rgb(255, 255, 255) / 3.375
+    # outlineColor / rgb(37, 99, 235) / rgb(255, 255, 255) / 5.169
+    # borderTopColor / rgb(180, 35, 24) / rgb(255, 255, 255) / 6.574
+    # Subtest: board giữ dữ liệu khi mất mạng và thử lại
+    ok 3 - board giữ dữ liệu khi mất mạng và thử lại
+      ---
+      duration_ms: 3482.1246
+      type: 'test'
+      ...
+    # Subtest: Không tràn ngang /
+    ok 4 - Không tràn ngang /
+      ---
+      duration_ms: 342.4652
+      type: 'test'
+      ...
+    # 1280 => 1280
+    # 640 => 640
+    # 390 => 390
+    # 320 => 320
+    # Subtest: Không tràn ngang /login
+    ok 5 - Không tràn ngang /login
+      ---
+      duration_ms: 366.9643
+      type: 'test'
+      ...
+    # 1280 => 1280
+    # 640 => 640
+    # 390 => 390
+    # 320 => 320
+    # Subtest: Không tràn ngang /board
+    ok 6 - Không tràn ngang /board
+      ---
+      duration_ms: 330.3852
+      type: 'test'
+      ...
+    # 1280 => 1280
+    # 640 => 640
+    # 390 => 390
+    # 320 => 320
+    # Subtest: Không tràn ngang /staff
+    ok 7 - Không tràn ngang /staff
+      ---
+      duration_ms: 446.6799
+      type: 'test'
+      ...
+    # 1280 => 1280
+    # 640 => 640
+    # 390 => 390
+    # 320 => 320
+    # Subtest: Không tràn ngang /patient
+    ok 8 - Không tràn ngang /patient
+      ---
+      duration_ms: 404.3508
+      type: 'test'
+      ...
+    # 1280 => 1280
+    # 640 => 640
+    # 390 => 390
+    # 320 => 320
+    1..8
+ok 1 - 3.20: năm màn hình, bàn phím, viền và phục hồi board
+  ---
+  duration_ms: 6217.7893
+  type: 'test'
+  ...
+# 159.0.8154.113
+1..1
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6751.9
+
+=== patient-cancel.spec.js.tap ===
+TAP version 13
+# (node:9884) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/patient-cancel.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.14: hủy, cập nhật vị trí, mất mạng và xung đột với lượt gọi
+ok 1 - 2.14: hủy, cập nhật vị trí, mất mạng và xung đột với lượt gọi
+  ---
+  duration_ms: 73350.2099
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73459.8524
+
+=== patient-flow.spec.js.tap ===
+TAP version 13
+# (node:8840) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/patient-flow.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 1.14: luồng phiếu người bệnh qua trình duyệt và API thật
+    # Subtest: đăng nhập và chỉ thấy hồ sơ được cấp quyền, phiên rỗng không cấp số
+    ok 1 - đăng nhập và chỉ thấy hồ sơ được cấp quyền, phiên rỗng không cấp số
+      ---
+      duration_ms: 857.3092
+      type: 'test'
+      ...
+    # Subtest: mất phản hồi sau khi ghi DB, gửi lại cùng body và đọc lại cùng phiếu
+    ok 2 - mất phản hồi sau khi ghi DB, gửi lại cùng body và đọc lại cùng phiếu
+      ---
+      duration_ms: 231.9905
+      type: 'test'
+      ...
+    # Subtest: đổi hồ sơ ẩn phiếu cũ, khi cấp đồng thời đọc lại phiếu đúng quyền
+    ok 3 - đổi hồ sơ ẩn phiếu cũ, khi cấp đồng thời đọc lại phiếu đúng quyền
+      ---
+      duration_ms: 149.9301
+      type: 'test'
+      ...
+    # Subtest: phản hồi cấp số 201 hiện đúng phiếu của hồ sơ đang chọn
+    ok 4 - phản hồi cấp số 201 hiện đúng phiếu của hồ sơ đang chọn
+      ---
+      duration_ms: 245.6821
+      type: 'test'
+      ...
+    1..4
+ok 1 - 1.14: luồng phiếu người bệnh qua trình duyệt và API thật
+  ---
+  duration_ms: 2567.3999
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2660.5531
+
+=== patient-isolation.spec.js.tap ===
+TAP version 13
+# (node:16732) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/patient-isolation.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 3.13: hồ sơ, lỗi và phản hồi muộn không vượt qua lần đổi hồ sơ/tài khoản
+    # Subtest: đổi hồ sơ bỏ qua phản hồi thật của hồ sơ cũ về trễ
+    ok 1 - đổi hồ sơ bỏ qua phản hồi thật của hồ sơ cũ về trễ
+      ---
+      duration_ms: 3373.598
+      type: 'test'
+      ...
+    # Subtest: logout liên tab xóa phiếu, lỗi, đọc muộn và dừng polling; rep_b không lấy lại P002
+    ok 2 - logout liên tab xóa phiếu, lỗi, đọc muộn và dừng polling; rep_b không lấy lại P002
+      ---
+      duration_ms: 9413.0352
+      type: 'test'
+      ...
+    1..2
+ok 1 - 3.13: hồ sơ, lỗi và phản hồi muộn không vượt qua lần đổi hồ sơ/tài khoản
+  ---
+  duration_ms: 14617.472
+  type: 'test'
+  ...
+1..1
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14744.997
+
+=== public-board-flow.spec.js.tap ===
+TAP version 13
+# (node:29160) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/public-board-flow.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 1.20: số lấy ở /patient và gọi ở /staff tự đồng bộ lên /board
+ok 1 - 1.20: số lấy ở /patient và gọi ở /staff tự đồng bộ lên /board
+  ---
+  duration_ms: 7688.6708
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7769.4613
+
+=== session-flow.spec.js.tap ===
+TAP version 13
+# (node:30364) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/session-flow.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.2/3.1: session controls and full UI round trip
+    # Subtest: opens once, syncs another window, stops and closes an empty session
+    ok 1 - opens once, syncs another window, stops and closes an empty session
+      ---
+      duration_ms: 9731.7484
+      type: 'test'
+      ...
+    # Subtest: new session starts at zero; real tickets arrive in both windows
+    ok 2 - new session starts at zero; real tickets arrive in both windows
+      ---
+      duration_ms: 2630.9832
+      type: 'test'
+      ...
+    # Subtest: double stop sends once; STOPPED rejects new tickets and keeps old tickets
+    ok 3 - double stop sends once; STOPPED rejects new tickets and keeps old tickets
+      ---
+      duration_ms: 3500.8823
+      type: 'test'
+      ...
+    # Subtest: close refuses active tickets; real cancellations allow close and clear the other window
+    ok 4 - close refuses active tickets; real cancellations allow close and clear the other window
+      ---
+      duration_ms: 2522.204
+      type: 'test'
+      ...
+    # Subtest: lost stop response shows uncertainty and reloads the committed state
+    ok 5 - lost stop response shows uncertainty and reloads the committed state
+      ---
+      duration_ms: 194.7247
+      type: 'test'
+      ...
+    # Subtest: 360px layout remains within the viewport
+    ok 6 - 360px layout remains within the viewport
+      ---
+      duration_ms: 143.5135
+      type: 'test'
+      ...
+    # Subtest: 3.1 UI-only lifecycle: login, open, issue, stop, call, start, complete and close
+    ok 7 - 3.1 UI-only lifecycle: login, open, issue, stop, call, start, complete and close
+      ---
+      duration_ms: 1141.6364
+      type: 'test'
+      ...
+    # Subtest: 3.1 next UI session issues number 1 with a different ID and preserves completed history
+    ok 8 - 3.1 next UI session issues number 1 with a different ID and preserves completed history
+      ---
+      duration_ms: 3141.9744
+      type: 'test'
+      ...
+    1..8
+ok 1 - 2.2/3.1: session controls and full UI round trip
+  ---
+  duration_ms: 24332.0315
+  type: 'test'
+  ...
+1..1
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24416.5674
+
+=== session-queue-flow.spec.js.tap ===
+TAP version 13
+# (node:18664) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/session-queue-flow.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.2: stop, complete/no-show/cancel remaining tickets, close and open a new session
+    # Subtest: STOPPED keeps CALLED/REGISTERING tickets active and allows recall/start/complete
+    ok 1 - STOPPED keeps CALLED/REGISTERING tickets active and allows recall/start/complete
+      ---
+      duration_ms: 191.4402
+      type: 'test'
+      ...
+    # Subtest: no-show checks server timeout and keeps session open while a WAITING ticket remains
+    ok 2 - no-show checks server timeout and keeps session open while a WAITING ticket remains
+      ---
+      duration_ms: 60290.642
+      type: 'test'
+      ...
+    # Subtest: real cancellation drains the last ticket and the UI closes/reopens at number zero
+    ok 3 - real cancellation drains the last ticket and the UI closes/reopens at number zero
+      ---
+      duration_ms: 196.1565
+      type: 'test'
+      ...
+    1..3
+ok 1 - 2.2: stop, complete/no-show/cancel remaining tickets, close and open a new session
+  ---
+  duration_ms: 62131.0879
+  type: 'test'
+  ...
+1..1
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62230.865
+
+=== session-recovery.spec.js.tap ===
+TAP version 13
+# (node:32172) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/session-recovery.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 3.2: stalled session requests recover without reloading the application
+    # Subtest: a stalled staff identity read releases the panel and can be retried
+    ok 1 - a stalled staff identity read releases the panel and can be retried
+      ---
+      duration_ms: 11069.3704
+      type: 'test'
+      ...
+    # Subtest: a stalled stop has no fake success, reconciles with a fresh read, then permits a deliberate retry
+    ok 2 - a stalled stop has no fake success, reconciles with a fresh read, then permits a deliberate retry
+      ---
+      duration_ms: 11255.6728
+      type: 'test'
+      ...
+    1..2
+ok 1 - 3.2: stalled session requests recover without reloading the application
+  ---
+  duration_ms: 22982.3778
+  type: 'test'
+  ...
+1..1
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23075.6093
+
+=== sprint-2-integration.spec.js.tap ===
+TAP version 13
+# (node:6212) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/sprint-2-integration.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.20: mở phiên, lấy hai phiếu và hoàn tất phiếu đầu qua UI
+ok 1 - 2.20: mở phiên, lấy hai phiếu và hoàn tất phiếu đầu qua UI
+  ---
+  duration_ms: 13528.8939
+  type: 'test'
+  ...
+# Chromium 159.0.8154.113
+# 01-initial: {"currentTicket":null,"waitingNumbers":[],"updatedAt":"2026-12-26T14:29:15.019Z"}
+# Nhân viên mở phiên qua /staff.
+# Đại diện lấy phiếu 1 qua /patient (201).
+# Đại diện lấy phiếu 2 qua /patient (201).
+# 02-two-waiting: {"currentTicket":null,"waitingNumbers":[1,2],"updatedAt":"2026-12-26T14:29:18.355Z"}
+# 03-called: {"currentTicket":{"number":1,"status":"CALLED"},"waitingNumbers":[2],"updatedAt":"2026-12-26T14:29:21.394Z"}
+# 04-registering: {"currentTicket":{"number":1,"status":"REGISTERING"},"waitingNumbers":[2],"updatedAt":"2026-12-26T14:29:24.306Z"}
+# 05-completed: {"currentTicket":null,"waitingNumbers":[2],"updatedAt":"2026-12-26T14:29:27.233Z"}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13617.7872
+
+=== staff-conflict.spec.js.tap ===
+TAP version 13
+# (node:17608) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/staff-conflict.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Browser: chromium 159.0.8154.113
+# Subtest: 2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy
+    # Subtest: chuẩn bị: mở phiên, ba số, cửa sổ A gọi số 1
+    ok 1 - chuẩn bị: mở phiên, ba số, cửa sổ A gọi số 1
+      ---
+      duration_ms: 3363.8839
+      type: 'test'
+      ...
+    # Subtest: trước T: Ghi vắng bị khóa, hiện đếm ngược; API cũng từ chối NO_SHOW_TOO_EARLY
+    ok 2 - trước T: Ghi vắng bị khóa, hiện đếm ngược; API cũng từ chối NO_SHOW_TOO_EARLY
+      ---
+      duration_ms: 28.9664
+      type: 'test'
+      ...
+    # Subtest: đủ T: nút mở; cửa sổ B gọi lại thì cửa sổ A cũ bấm Ghi vắng bị từ chối, T tính lại
+    ok 3 - đủ T: nút mở; cửa sổ B gọi lại thì cửa sổ A cũ bấm Ghi vắng bị từ chối, T tính lại
+      ---
+      duration_ms: 8914.5498
+      type: 'test'
+      ...
+    # Subtest: đủ T mới: ghi vắng thành công, quầy rảnh ở cả hai cửa sổ
+    ok 4 - đủ T mới: ghi vắng thành công, quầy rảnh ở cả hai cửa sổ
+      ---
+      duration_ms: 9179.1728
+      type: 'test'
+      ...
+    # Subtest: cửa sổ cũ bấm Hoàn tất sau khi cửa sổ khác đã hoàn tất: 409, không báo hoàn tất giả
+    ok 5 - cửa sổ cũ bấm Hoàn tất sau khi cửa sổ khác đã hoàn tất: 409, không báo hoàn tất giả
+      ---
+      duration_ms: 6124.1537
+      type: 'test'
+      ...
+    # Subtest: hai cửa sổ bấm cùng lúc Ghi vắng và Bắt đầu: đúng một thao tác được nhận, hai màn hình khớp máy chủ
+    ok 6 - hai cửa sổ bấm cùng lúc Ghi vắng và Bắt đầu: đúng một thao tác được nhận, hai màn hình khớp máy chủ
+      ---
+      duration_ms: 8958.8095
+      type: 'test'
+      ...
+    # Subtest: phiên STOPPED: đóng khi còn phiếu bị báo rõ, vẫn gọi và ghi vắng phiếu cũ, xử lý hết mới đóng được
+    ok 7 - phiên STOPPED: đóng khi còn phiếu bị báo rõ, vẫn gọi và ghi vắng phiếu cũ, xử lý hết mới đóng được
+      ---
+      duration_ms: 11657.7938
+      type: 'test'
+      ...
+    # Subtest: mất phản hồi khi ghi vắng: báo chưa có xác nhận, không báo ghi vắng
+    ok 8 - mất phản hồi khi ghi vắng: báo chưa có xác nhận, không báo ghi vắng
+      ---
+      duration_ms: 45.7679
+      type: 'test'
+      ...
+    # Subtest: ghi vắng trong STOPPED rồi đóng phiên thành công
+    ok 9 - ghi vắng trong STOPPED rồi đóng phiên thành công
+      ---
+      duration_ms: 144.8594
+      type: 'test'
+      ...
+    # Subtest: 360 px khi đang đếm ngược: không tràn ngang
+    ok 10 - 360 px khi đang đếm ngược: không tràn ngang
+      ---
+      duration_ms: 361.2975
+      type: 'test'
+      ...
+    1..10
+ok 1 - 2.17: ghi vắng, gọi lại tính lại T và hai cửa sổ không làm lệch quầy
+  ---
+  duration_ms: 51328.5869
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51437.0834
+
+=== staff-flow.spec.js.tap ===
+TAP version 13
+# (node:16656) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/staff-flow.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Browser: chromium 159.0.8154.113
+# Subtest: 1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
+    # Subtest: chưa đăng nhập: không hiện dữ liệu quầy
+    ok 1 - chưa đăng nhập: không hiện dữ liệu quầy
+      ---
+      duration_ms: 701.1545
+      type: 'test'
+      ...
+    # Subtest: mở phiên bằng SessionPanel, StaffPage đọc lại qua onSessionChange
+    ok 2 - mở phiên bằng SessionPanel, StaffPage đọc lại qua onSessionChange
+      ---
+      duration_ms: 638.5991
+      type: 'test'
+      ...
+    # Subtest: phiếu thật lấy từ tài khoản đại diện tự hiện trên quầy nhờ polling
+    ok 3 - phiếu thật lấy từ tài khoản đại diện tự hiện trên quầy nhờ polling
+      ---
+      duration_ms: 2619.707
+      type: 'test'
+      ...
+    # Subtest: hết phiên đăng nhập khi bấm gọi: 401, bỏ dữ liệu quầy, không đổi DB
+    ok 4 - hết phiên đăng nhập khi bấm gọi: 401, bỏ dữ liệu quầy, không đổi DB
+      ---
+      duration_ms: 514.3465
+      type: 'test'
+      ...
+    # Subtest: polling: /queue/current 500 khi /queue/waiting còn treo không gửi lượt chồng
+    ok 5 - polling: /queue/current 500 khi /queue/waiting còn treo không gửi lượt chồng
+      ---
+      duration_ms: 12748.6273
+      type: 'test'
+      ...
+    # Subtest: hàng chờ vừa hết ở máy chủ: 409 QUEUE_EMPTY, tải lại thấy hàng rỗng
+    ok 6 - hàng chờ vừa hết ở máy chủ: 409 QUEUE_EMPTY, tải lại thấy hàng rỗng
+      ---
+      duration_ms: 492.8605
+      type: 'test'
+      ...
+    # Subtest: phiếu mới sau khi hủy hiện lại nhờ polling
+    ok 7 - phiếu mới sau khi hủy hiện lại nhờ polling
+      ---
+      duration_ms: 1543.2603
+      type: 'test'
+      ...
+    # Subtest: bấm hai lần nhanh: một yêu cầu, Ticket thành CALLED trong cơ sở dữ liệu
+    ok 8 - bấm hai lần nhanh: một yêu cầu, Ticket thành CALLED trong cơ sở dữ liệu
+      ---
+      duration_ms: 144.6516
+      type: 'test'
+      ...
+    # Subtest: 3.16: máy chủ đã gọi lại nhưng mất phản hồi, không báo thành công giả và đọc lại được
+    ok 9 - 3.16: máy chủ đã gọi lại nhưng mất phản hồi, không báo thành công giả và đọc lại được
+      ---
+      duration_ms: 154.7637
+      type: 'test'
+      ...
+    # Subtest: 3.16: mất mạng giữ dữ liệu có cảnh báo, khóa thao tác rồi phục hồi không tải lại trang
+    ok 10 - 3.16: mất mạng giữ dữ liệu có cảnh báo, khóa thao tác rồi phục hồi không tải lại trang
+      ---
+      duration_ms: 2498.8028
+      type: 'test'
+      ...
+    # Subtest: hai cửa sổ: cửa sổ dữ liệu cũ bị từ chối COUNTER_BUSY và tải lại theo máy chủ
+    ok 11 - hai cửa sổ: cửa sổ dữ liệu cũ bị từ chối COUNTER_BUSY và tải lại theo máy chủ
+      ---
+      duration_ms: 103.2208
+      type: 'test'
+      ...
+    # Subtest: tài khoản thường không vận hành được quầy
+    ok 12 - tài khoản thường không vận hành được quầy
+      ---
+      duration_ms: 374.2145
+      type: 'test'
+      ...
+    # Subtest: 360 px không tràn ngang
+    ok 13 - 360 px không tràn ngang
+      ---
+      duration_ms: 26.005
+      type: 'test'
+      ...
+    # Subtest: đăng xuất khi Gọi lại đang chờ phản hồi: không đọc lại dữ liệu quầy
+    ok 14 - đăng xuất khi Gọi lại đang chờ phản hồi: không đọc lại dữ liệu quầy
+      ---
+      duration_ms: 1128.5558
+      type: 'test'
+      ...
+    1..14
+ok 1 - 1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
+  ---
+  duration_ms: 25537.7355
+  type: 'test'
+  ...
+1..1
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25654.5656
+
+=== staff-lifecycle-flow.spec.js.tap ===
+TAP version 13
+# (node:12896) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<work>/candidate/tests/e2e/staff-lifecycle-flow.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<work>\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Browser: chromium 159.0.8154.113
+# Subtest: 2.16: một lượt đi từ CALLED qua REGISTERING đến COMPLETED trên quầy thật
+    # Subtest: chuẩn bị: mở phiên, đại diện lấy hai số, quầy gọi số 1
+    ok 1 - chuẩn bị: mở phiên, đại diện lấy hai số, quầy gọi số 1
+      ---
+      duration_ms: 3495.0985
+      type: 'test'
+      ...
+    # Subtest: CALLED: có Bắt đầu tiếp nhận và Gọi lại, không cho gọi số mới
+    ok 2 - CALLED: có Bắt đầu tiếp nhận và Gọi lại, không cho gọi số mới
+      ---
+      duration_ms: 17.0432
+      type: 'test'
+      ...
+    # Subtest: gọi lại: giữ số 1, không sinh số mới, cập nhật thời điểm gọi gần nhất
+    ok 3 - gọi lại: giữ số 1, không sinh số mới, cập nhật thời điểm gọi gần nhất
+      ---
+      duration_ms: 55.0172
+      type: 'test'
+      ...
+    # Subtest: bấm đúp Bắt đầu tiếp nhận: một yêu cầu, chuyển REGISTERING
+    ok 4 - bấm đúp Bắt đầu tiếp nhận: một yêu cầu, chuyển REGISTERING
+      ---
+      duration_ms: 79.059
+      type: 'test'
+      ...
+    # Subtest: cửa sổ cũ bấm Gọi lại khi phiếu đã REGISTERING: 409, không báo thành công, tải lại
+    ok 5 - cửa sổ cũ bấm Gọi lại khi phiếu đã REGISTERING: 409, không báo thành công, tải lại
+      ---
+      duration_ms: 114.7787
+      type: 'test'
+      ...
+    # Subtest: tài khoản thường không bắt đầu hay hoàn tất được: 403
+    ok 6 - tài khoản thường không bắt đầu hay hoàn tất được: 403
+      ---
+      duration_ms: 44.4203
+      type: 'test'
+      ...
+    # Subtest: mất phản hồi khi hoàn tất: báo chưa có xác nhận, không báo hoàn tất
+    ok 7 - mất phản hồi khi hoàn tất: báo chưa có xác nhận, không báo hoàn tất
+      ---
+      duration_ms: 44.7215
+      type: 'test'
+      ...
+    # Subtest: hoàn tất: COMPLETED, quầy rảnh rồi mới gọi được số 2
+    ok 8 - hoàn tất: COMPLETED, quầy rảnh rồi mới gọi được số 2
+      ---
+      duration_ms: 142.5004
+      type: 'test'
+      ...
+    # Subtest: phiên STOPPED vẫn tiếp nhận và hoàn tất phiếu cũ từ quầy
+    ok 9 - phiên STOPPED vẫn tiếp nhận và hoàn tất phiếu cũ từ quầy
+      ---
+      duration_ms: 248.1135
+      type: 'test'
+      ...
+    # Subtest: 360 px: nút thao tác không tràn ngang
+    ok 10 - 360 px: nút thao tác không tràn ngang
+      ---
+      duration_ms: 364.2186
+      type: 'test'
+      ...
+    1..10
+ok 1 - 2.16: một lượt đi từ CALLED qua REGISTERING đến COMPLETED trên quầy thật
+  ---
+  duration_ms: 6797.4038
+  type: 'test'
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6893.6436
+
+=== zoom.tap ===
+{ factor: 1, path: '/', width: 1258, dpr: 1, scroll: 1258 }
+{ factor: 1, path: '/login', width: 1258, dpr: 1, scroll: 1258 }
+{ factor: 1, path: '/board', width: 1258, dpr: 1, scroll: 1258 }
+{ factor: 1, path: '/staff', width: 1258, dpr: 1, scroll: 1258 }
+{ factor: 1, path: '/patient', width: 1258, dpr: 1, scroll: 1258 }
+{ factor: 2, path: '/', width: 629, dpr: 2, scroll: 629 }
+{ factor: 2, path: '/login', width: 629, dpr: 2, scroll: 629 }
+{ factor: 2, path: '/board', width: 629, dpr: 2, scroll: 629 }
+{ factor: 2, path: '/staff', width: 629, dpr: 2, scroll: 629 }
+{ factor: 2, path: '/patient', width: 629, dpr: 2, scroll: 629 }
