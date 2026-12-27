@@ -1,10 +1,8 @@
 # Yêu cầu mô đun người bệnh
 
-WBS: 1.15, 2.15. Chủ trì: Đặng Thành Đạt (TV4). Reviewer: Hồ Sỹ Hoàng Anh.
-
-Trạng thái: tài liệu Sprint 1 đã có trên main, bổ sung yêu cầu Sprint 2 trong
-task 2.15. Cần reviewer/An xác nhận nghiệm thu; việc cập nhật tài liệu không
-thay thế review chéo, kiểm tra tích hợp hoặc sự kiện sprint.
+Đặng Thành Đạt phụ trách màn hình người bệnh và nghiệp vụ hủy phiếu.
+Hồ Sỹ Hoàng Anh review theo phân công. Các yêu cầu dưới đây được đối chiếu
+trên `main@6b3a94a` ngày 27/12/2026 cho WBS 3.15.
 
 ## Căn cứ và phạm vi
 
@@ -78,7 +76,7 @@ Là người dùng điện thoại, tôi muốn đọc rõ hồ sơ, số, trạ
 - Hủy trong STOPPED vẫn hợp lệ nhưng không được lấy số mới.
   Kiểm thử tích hợp phải dùng API quầy thật cho gọi/ghi vắng, không UPDATE trạng thái
   bằng SQL thay cho hành vi người dùng.
-- [Mô đun và bàn giao 2.15](../modules/patient.md) mô tả phần đã merge và phần trong PR #16.
+- [Mô đun người bệnh](../modules/patient.md) mô tả luồng đã ghép và giới hạn khi tải lại.
 
 ### Chủ trì các phần tích hợp
 
@@ -89,10 +87,30 @@ Là người dùng điện thoại, tôi muốn đọc rõ hồ sơ, số, trạ
 - 2.14: nút hủy, polling 3 giây, dữ liệu cũ/mất mạng, xung đột và retry đầy đủ.
 - Không sửa auth, cấp/đọc phiếu, FIFO hoặc khung app thay chủ mô đun.
 
-## Phần còn lại của task 1.15
 
-- An duyệt user stories/AC.
-- Cập nhật tài liệu mô đun theo phần đã tích hợp.
-- Đạt review task 1.16 và 1.17 của Trung; xử lý review phần mình.
-- Kiểm tra tích hợp, planning, review và retrospective có bằng chứng.
-- Chưa ghi giờ thực tế thay tác giả; 8 giờ trong kế hoạch là ước lượng.
+## Đối chiếu Sprint 3
+
+Giữ các tiêu chí PAT-01 đến PAT-07. Bổ sung cách kiểm tra theo
+[thiết kế chung #47](https://github.com/laian2006/MediQueue/issues/47#issuecomment-7538839163)
+và [hồ sơ kiểm thử 3.15](../testing/cases/3-15.md).
+
+| Yêu cầu | Tình huống cần quan sát | Bằng chứng trên main |
+| --- | --- | --- |
+| PAT-01, PAT-07 | Đổi P002 sang hồ sơ khác khi phản hồi còn trên đường về. Đăng xuất ở tab thứ hai phải xóa cả tên, phiếu, lỗi cũ và dừng đọc định kỳ. | [Cô lập hồ sơ](../testing/evidence/3-15/main/patient-isolation.tap), [đăng xuất](../testing/evidence/3-15/main/auth-logout.tap) |
+| PAT-02 | Gửi lại sau khi máy chủ đã cấp nhưng mất phản hồi. Cùng bộ ba định danh phải trả cùng phiếu. Tải lại trang chỉ đọc. | [Lấy số](../testing/evidence/3-15/main/patient-flow.tap) |
+| PAT-03 | Giá trị 1 hiển thị thành 001. Quầy gọi 001 thì 002 còn chờ. Bảng công khai chỉ nhận số, trạng thái và thời điểm cập nhật. | [Người bệnh, quầy và bảng](../testing/evidence/3-15/main/public-board-flow.tap) |
+| PAT-04 | Một header, bố cục một cột dưới 768 px. Chọn hồ sơ bằng bàn phím, phóng trang 200% vẫn dùng được nút hủy và đăng xuất. | [Bố cục](../testing/evidence/3-15/patient/layout.txt), [zoom](../testing/evidence/3-15/patient/zoom.txt) |
+| PAT-05, PAT-06 | Hủy khi ngừng cấp số, mất mạng rồi phục hồi, xung đột 409 khi quầy đã gọi, ghi vắng sau T. | [Hủy và theo dõi phiếu](../testing/evidence/3-15/main/patient-cancel.tap) |
+
+Giới hạn về tương phản viền ô chọn và nút thử lại được theo dõi tại
+[#80](https://github.com/laian2006/MediQueue/issues/80). Kiểm tra bố cục đạt
+chưa đủ để kết luận mọi tiêu chí tiếp cận đều đạt.
+
+## Nguồn bàn giao
+
+- Sprint 1 có [yêu cầu #1](https://github.com/laian2006/MediQueue/pull/1),
+  [giao diện mẫu #2](https://github.com/laian2006/MediQueue/pull/2) và
+  [luồng thật #14](https://github.com/laian2006/MediQueue/pull/14).
+- Sprint 2 có [hồ sơ 2.15](../testing/cases/2-15.md) và [review quầy](../testing/reviews/2-15-staff.md).
+- Sprint 3 có [review chéo và đối chiếu các lần bàn giao](../testing/reviews/3-15-staff.md).
+  Giờ thực tế và việc tham dự sự kiện cần nguồn xác nhận riêng.
