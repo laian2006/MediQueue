@@ -207,9 +207,25 @@ câu hỏi giữ nguyên để tiện tra lại.)*
    trò, 403 PatientAccess, tra khóa gửi lại, 404 phiên, 409 phiên không OPEN,
    rồi 409 `ACTIVE_TICKET_EXISTS`. Cách này giữ đúng nguyên tắc kiểm tra quyền
    trước khi trả dữ liệu và tra yêu cầu cũ trước điều kiện OPEN.
-   *Kết quả: đã triển khai đúng thứ tự này ở 1.7, 1.8 và 2.7. Kiểm tra vai trò
-   do `requireRepresentative` của Hưng (2.4) làm. Các PR đó đã được review và
-   merge.*
+   **Kết quả** (sửa ở 3.9 theo review của An và Hưng trên PR #64): thứ tự
+   đang áp dụng **khác đề xuất ở chỗ 400**. Có hai lớp kiểm tra 400 tách biệt:
+
+   - **Lớp chung, chạy trước router và trước `authenticate`**, áp dụng cho mọi
+     API:
+     - kiểm tra Origin (`origin.js`): 403 khi Origin không được phép, 400 khi
+       có thân mà không phải `application/json`;
+     - `express.json`: JSON sai cú pháp trả 400 qua `error-handler.js`.
+   - **Với JSON hợp lệ, `POST /tickets` chạy:** `authenticate` (401) →
+     `requireRepresentative` (403 vai trò, Hưng 2.4) → kiểm tra nội dung thân
+     (400 `VALIDATION_ERROR`) → `PatientAccess` (403) → tra khóa gửi lại (200
+     trả phiếu cũ hoặc 409 `IDEMPOTENCY_CONFLICT`) → khóa phiên (404) → tra lại
+     khóa trong giao dịch → 409 `INVALID_STATE` → 409 `ACTIVE_TICKET_EXISTS`.
+
+   Như vậy 400 nội dung đứng **sau** 401 và 403 vai trò, không đứng đầu như đề
+   xuất. Từ `PatientAccess` trở đi thì khớp đề xuất. An đã thử trên main
+   `7cf6d5a` với DB mới: cùng thân `{}`, chưa đăng nhập trả 401, STAFF trả 403,
+   rep_a trả 400. Đề xuất ở trên giữ nguyên làm lịch sử; code không đổi để
+   khớp tài liệu.
 
 ## Phần còn lại của task 1.9 (ghi chép Sprint 1)
 
