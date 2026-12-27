@@ -1,0 +1,4 @@
+Chrome 159.0.8154.113
+retry {"token":"#7a8f9a","border":"rgb(132, 153, 164)","inside":"rgb(255, 255, 255)","outside":"rgb(254, 243, 242)","ratioInside":2.9688,"ratioOutside":2.7308}
+profile {"token":"#7a8f9a","border":"rgb(132, 153, 164)","inside":"rgb(255, 255, 255)","outside":"rgb(255, 255, 255)","ratioInside":2.9688,"ratioOutside":2.9688}
+Retry, focus, profile P002, no overflow: PASS. Borders ≥ 3:1: FAIL
