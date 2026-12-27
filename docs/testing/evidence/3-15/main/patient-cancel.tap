@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: 2.14: hủy, cập nhật vị trí, mất mạng và xung đột với lượt gọi
+ok 1 - 2.14: hủy, cập nhật vị trí, mất mạng và xung đột với lượt gọi
+  ---
+  duration_ms: 72353.775
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72417.1266
