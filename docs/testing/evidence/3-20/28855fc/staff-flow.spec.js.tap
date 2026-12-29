@@ -1,0 +1,100 @@
+TAP version 13
+# (node:19748) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<workspace>/work/clean/tests/e2e/staff-flow.spec.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to \\\\?\\<workspace>\\work\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Browser: chromium 159.0.8154.113
+# Subtest: 1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
+    # Subtest: chưa đăng nhập: không hiện dữ liệu quầy
+    ok 1 - chưa đăng nhập: không hiện dữ liệu quầy
+      ---
+      duration_ms: 546.2607
+      type: 'test'
+      ...
+    # Subtest: mở phiên bằng SessionPanel, StaffPage đọc lại qua onSessionChange
+    ok 2 - mở phiên bằng SessionPanel, StaffPage đọc lại qua onSessionChange
+      ---
+      duration_ms: 542.8029
+      type: 'test'
+      ...
+    # Subtest: phiếu thật lấy từ tài khoản đại diện tự hiện trên quầy nhờ polling
+    ok 3 - phiếu thật lấy từ tài khoản đại diện tự hiện trên quầy nhờ polling
+      ---
+      duration_ms: 2650.5787
+      type: 'test'
+      ...
+    # Subtest: hết phiên đăng nhập khi bấm gọi: 401, bỏ dữ liệu quầy, không đổi DB
+    ok 4 - hết phiên đăng nhập khi bấm gọi: 401, bỏ dữ liệu quầy, không đổi DB
+      ---
+      duration_ms: 566.6012
+      type: 'test'
+      ...
+    # Subtest: polling: /queue/current 500 khi /queue/waiting còn treo không gửi lượt chồng
+    ok 5 - polling: /queue/current 500 khi /queue/waiting còn treo không gửi lượt chồng
+      ---
+      duration_ms: 12680.1104
+      type: 'test'
+      ...
+    # Subtest: hàng chờ vừa hết ở máy chủ: 409 QUEUE_EMPTY, tải lại thấy hàng rỗng
+    ok 6 - hàng chờ vừa hết ở máy chủ: 409 QUEUE_EMPTY, tải lại thấy hàng rỗng
+      ---
+      duration_ms: 364.0394
+      type: 'test'
+      ...
+    # Subtest: phiếu mới sau khi hủy hiện lại nhờ polling
+    ok 7 - phiếu mới sau khi hủy hiện lại nhờ polling
+      ---
+      duration_ms: 1575.6381
+      type: 'test'
+      ...
+    # Subtest: bấm hai lần nhanh: một yêu cầu, Ticket thành CALLED trong cơ sở dữ liệu
+    ok 8 - bấm hai lần nhanh: một yêu cầu, Ticket thành CALLED trong cơ sở dữ liệu
+      ---
+      duration_ms: 80.6145
+      type: 'test'
+      ...
+    # Subtest: 3.16: máy chủ đã gọi lại nhưng mất phản hồi, không báo thành công giả và đọc lại được
+    ok 9 - 3.16: máy chủ đã gọi lại nhưng mất phản hồi, không báo thành công giả và đọc lại được
+      ---
+      duration_ms: 132.9639
+      type: 'test'
+      ...
+    # Subtest: 3.16: mất mạng giữ dữ liệu có cảnh báo, khóa thao tác rồi phục hồi không tải lại trang
+    ok 10 - 3.16: mất mạng giữ dữ liệu có cảnh báo, khóa thao tác rồi phục hồi không tải lại trang
+      ---
+      duration_ms: 2908.2087
+      type: 'test'
+      ...
+    # Subtest: hai cửa sổ: cửa sổ dữ liệu cũ bị từ chối COUNTER_BUSY và tải lại theo máy chủ
+    ok 11 - hai cửa sổ: cửa sổ dữ liệu cũ bị từ chối COUNTER_BUSY và tải lại theo máy chủ
+      ---
+      duration_ms: 67.6425
+      type: 'test'
+      ...
+    # Subtest: tài khoản thường không vận hành được quầy
+    ok 12 - tài khoản thường không vận hành được quầy
+      ---
+      duration_ms: 195.1791
+      type: 'test'
+      ...
+    # Subtest: 360 px không tràn ngang
+    ok 13 - 360 px không tràn ngang
+      ---
+      duration_ms: 13.0319
+      type: 'test'
+      ...
+    1..13
+ok 1 - 1.17: gọi số từ màn hình quầy qua API 1.11 và PostgreSQL thật
+  ---
+  duration_ms: 24209.9784
+  type: 'test'
+  ...
+1..1
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24385.4683

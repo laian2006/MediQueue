@@ -77,6 +77,10 @@ UI tải ngay khi mở rồi đọc lại sau mỗi 3 giây kể từ khi yêu c
 
 Kiểm thử toàn luồng dùng một DB PostgreSQL thử mới đã migrate/seed. Lấy hai số tại `/patient`, gọi số đầu tại `/staff` và đối chiếu số đang gọi, hàng chờ và JSON ẩn danh tại `/board`. Xem [cách chạy E2E](tests/README.md) và [kết quả 1.20](docs/testing/cases/1-20.md).
 
+## Kiểm tra và demo Sprint 3
+
+Xem [báo cáo 3.20](docs/testing/final-report.md), [kịch bản demo](docs/demo/demo-script.md) và [checklist phát hành](docs/demo/release-checklist.md). Bản thử 28855fc còn chờ nghiệm thu. Dùng DB mới cho từng bộ E2E. Ca tests/e2e/integration-ui.spec.js kiểm cả viền đăng nhập và sẽ báo lỗi đến khi phần 3.5-r2 được ghép.
+
 ## Đọc trước khi làm
 
 **Điều phối/nghiệm thu hiện hành:** [checklist Sprint 3, đối chiếu 13/12/2026](docs/sprints/sprint-3.md). Phân biệt các phần đã nhận với đầu vào còn thiếu; không coi UI đã merge là bản phát hành cuối đã được duyệt.
