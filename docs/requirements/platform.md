@@ -64,3 +64,9 @@ Là người xem bảng, tôi muốn bảng tự cập nhật và báo khi dữ 
 ## Điều kiện để nghiệm thu
 
 Code/test riêng không thay thế luồng tích hợp. Cần ghép 1.19, 003/004 và API 1.8/1.11 rồi demo lấy số → gọi số → bảng hiển thị khớp; Trung đối chiếu console, Hưng rà dữ liệu công khai. Review, An duyệt AC, demo và retro còn phải có bằng chứng thật. Mục tiêu tải 50 client/p95/cập nhật theo thiết kế chung chưa được đo trong 1.21.
+
+## Sprint 3 · Kiểm tra bản ghép
+
+Theo [#67](https://github.com/laian2006/MediQueue/issues/67), đo 50 client đọc bảng mỗi 3 giây trong 5 phút. Tách p95 HTTP (≤ 2 giây), số lỗi và độ trễ từ commit đến khi board hiển thị (≤ 5 giây). Giữ snapshot cuối và báo dữ liệu có thể cũ khi mất kết nối. [Bản đo sơ bộ](https://github.com/laian2006/MediQueue/blob/c847003/docs/testing/load-report.md) chỉ áp dụng cho môi trường đã ghi.
+
+Theo [#68](https://github.com/laian2006/MediQueue/issues/68), kiểm lại năm màn hình sau khi ghép. Viền điều khiển dùng --mq-control-border (#7a8f9a), kiểm tương phản tối thiểu 3:1 với nền sát bên. Phân biệt trạng thái thường, lỗi và focus. Kiểm bàn phím và tràn ngang khi zoom 200%. [Đối chiếu phần phiên](../testing/reviews/3-21-sessions.md).
