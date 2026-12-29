@@ -1,15 +1,17 @@
-# Mô đun người bệnh — bàn giao 2.15
+# Mô đun người bệnh
 
-Chủ trì: Đặng Thành Đạt. Reviewer: Hồ Sỹ Hoàng Anh. Đối chiếu ngày 02/12/2026.
-Nền đã tích hợp: `main@13e6f70`. API hủy 2.13 đã merge qua [#15](https://github.com/laian2006/MediQueue/pull/15).
-Giao diện 2.14 được bàn giao riêng tại [#16](https://github.com/laian2006/MediQueue/pull/16);
-các hành vi polling/hủy dưới đây thuộc PR đó, chưa tuyên bố đã có trên main.
+Đặng Thành Đạt phụ trách mô đun. Hồ Sỹ Hoàng Anh review theo phân công.
+Bản đối chiếu ngày 27/12/2026 là `main@6b3a94a`.
+
+- API hủy [#15](https://github.com/laian2006/MediQueue/pull/15) và giao diện hủy, tự cập nhật [#16](https://github.com/laian2006/MediQueue/pull/16) đã có trên main.
+- Đăng xuất [#37](https://github.com/laian2006/MediQueue/pull/37) và kiểm thử cô lập [#55](https://github.com/laian2006/MediQueue/pull/55) đã tích hợp. [Xác nhận của Đạt](https://github.com/laian2006/MediQueue/issues/29#issuecomment-7550463602) được dẫn ở [hồ sơ 2.15](../testing/cases/2-15.md).
+- Màn hình [#57](https://github.com/laian2006/MediQueue/pull/57) dùng header chung [#61](https://github.com/laian2006/MediQueue/pull/61) và đăng nhập/đăng xuất [#63](https://github.com/laian2006/MediQueue/pull/63).
 
 ## Luồng và ranh giới
 
 `PatientPage.jsx` quản lý hồ sơ đang chọn, thao tác lấy/hủy và thông báo.
 `patient.api.js` dùng `http.js` chung, cookie đăng nhập của Hưng; không tự giữ token.
-`usePatientTicket.js` trong 2.14 đọc phiên và phiếu, không tự tính FIFO hay số người chờ.
+`usePatientTicket.js` đọc phiên và phiếu, không tự tính FIFO hay số người chờ.
 `TicketCard.jsx` trình bày trạng thái trả về, COMPLETED chỉ nghĩa là hoàn tất đăng ký.
 `/patient-demo` dùng mock tách riêng, không ghi phiếu thật.
 
@@ -38,17 +40,23 @@ Phiếu phải khớp cả hồ sơ và phiên đang chọn trước khi đưa l
   Đổi hồ sơ xóa phiếu đang hiển thị và thao tác thử lại của hồ sơ trước.
 - Reload chỉ tìm phiếu hoạt động; không phải màn hình lịch sử phiếu đã kết thúc.
 
-## Kiểm tra và tích hợp
 
-Ca API: `server/tests/integration/tickets.api.test.js` (gồm hủy 2.13),
-`queue.test.js`. Ca UI: `tests/e2e/patient-flow.spec.js`, `patient-cancel.spec.js`.
-Kết quả 2.14 và ảnh được lưu trong PR #16 tại `docs/testing/cases/2-14.md`.
-Review phần quầy 2.16/2.17: [biên bản kiểm tra](../testing/reviews/2-15-staff.md).
+## Khi thay đổi hồ sơ hoặc tài khoản
 
-Backend logout đã có trên main. Nút logout/chuyển tài khoản là phạm vi Hưng,
-đang ở PR #37; kiểm tra 2.14 dùng logout API thật để xác nhận polling ẩn dữ liệu
-sau khi cookie mất hiệu lực, chưa tuyên bố nghiệm thu nút logout chưa merge.
+Khi chọn hồ sơ khác, `selectPatient` bỏ phiếu, lỗi và yêu cầu thử lại của hồ sơ trước.
+`usePatientTicket` hủy lượt đọc cũ và kiểm tra hồ sơ, phiên trước khi nhận kết quả.
+Đăng xuất thành công làm App gỡ màn hình. Cơ chế `sessionSync` báo các tab liên quan
+để xóa trạng thái cũ. Trong ca kiểm hai tab, tab giữ P002 trở về đăng nhập mà không
+cần tải lại. Tài khoản `rep_b` chỉ thấy P001 và P003, đọc phiếu P002 nhận 403.
 
-2.15 chỉ hoàn tất khi có review phần mình, bằng chứng phối hợp/demo/retro và giờ thực tế.
-Tài liệu này không thay thế các hoạt động đó. Sau #16 được review/merge và chạy lại
-trên main, tiếp tục 3.13; lỗi/hướng dẫn phát sinh đưa vào 3.14 theo phụ thuộc FS.
+## Hiển thị và bàn giao
+
+`TicketCard` giữ nguyên giá trị số từ API, thêm số 0 bên trái đến tối thiểu ba chữ số
+khi hiển thị. Chỉ WAITING có dòng số người chờ phía trước. Dưới 768 px, hồ sơ nằm
+trên phiếu. Từ 768 px, hai cột chia theo tỷ lệ 38/62.
+
+- [Hướng dẫn dùng và kịch bản hai phiếu](../demo/patient-guide.md).
+- [Đối chiếu PAT-01 đến PAT-07](../requirements/patient.md) và [kết quả 3.15](../testing/cases/3-15.md).
+- Các ca API ở `server/tests/integration/tickets.api.test.js`, `queue.test.js` và `queue-concurrency.test.js`.
+  Các ca trình duyệt ở `tests/e2e/patient-*.spec.js`, `auth-logout.spec.js` và `public-board-flow.spec.js`.
+- [#80](https://github.com/laian2006/MediQueue/issues/80) theo dõi hai viền điều khiển còn dùng màu cũ trên bản đối chiếu. Kiểm lại sau khi ghép [#81](https://github.com/laian2006/MediQueue/pull/81) cùng màu chung [#78](https://github.com/laian2006/MediQueue/pull/78).

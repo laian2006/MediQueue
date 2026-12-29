@@ -1,0 +1,6 @@
+P001 HTTP 201: 001 waitingAhead 0
+P002 HTTP 201: 002 waitingAhead 1
+001 CALLED, cancel hidden, public board 001
+001 REGISTERING > COMPLETED
+STOPPED > 002 CALLED > REGISTERING > COMPLETED > session closed
+Logout staff and rep: PASS
