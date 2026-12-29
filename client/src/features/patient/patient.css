@@ -19,7 +19,7 @@
 .patient-step { display: grid; place-items: center; flex: none; min-width: 32px; min-height: 32px; padding: 4px; border-radius: 10px; color: var(--mq-primary, #0f766e); background: var(--mq-tint, #eaf5f2); font-size: .8125rem; font-weight: 700; }
 .patient-panel h2 { font-size: 1.3125rem; line-height: 1.35; }
 .patient-label { display: block; margin: 24px 0 8px; font-weight: 650; font-size: .875rem; }
-.patient-page select { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid #8499a4; border-radius: 10px; color: inherit; background: var(--mq-surface, #fff); font: inherit; }
+.patient-page select { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--mq-control-border, #7a8f9a); border-radius: 10px; color: inherit; background: var(--mq-surface, #fff); font: inherit; }
 .patient-page :is(select, button, a):focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
 .patient-page .patient-selected { margin-top: 20px; }
 .patient-selected span { display: block; color: var(--mq-muted, #536873); font-size: .875rem; }
@@ -44,7 +44,7 @@
 .patient-cancel-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--mq-border, #dbe5e9); font-size: .875rem; }
 .patient-page .patient-button { display: inline-flex; width: 100%; justify-content: center; align-items: center; max-width: 100%; min-height: 44px; margin-top: 16px; padding: 10px 18px; border: 1px solid var(--mq-primary, #0f766e); border-radius: 10px; background: var(--mq-primary, #0f766e); color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
 .patient-page .patient-button:hover:not(:disabled) { background: var(--mq-primary-hover, #115e59); }
-.patient-page .patient-button--secondary { width: auto; background: var(--mq-surface, #fff); border-color: #8499a4; color: var(--mq-text, #152b35); }
+.patient-page .patient-button--secondary { width: auto; background: var(--mq-surface, #fff); border-color: var(--mq-control-border, #7a8f9a); color: var(--mq-text, #152b35); }
 .patient-page .patient-button--secondary:hover:not(:disabled) { background: var(--mq-bg, #f4f7f8); }
 .patient-page .patient-button--danger { width: auto; margin: 0; background: var(--mq-surface, #fff); color: var(--mq-danger, #b42318); border-color: var(--mq-danger, #b42318); }
 .patient-page .patient-button--danger:hover:not(:disabled) { background: var(--mq-danger-bg, #fef3f2); }
