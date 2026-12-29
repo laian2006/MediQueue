@@ -1,0 +1,21 @@
+{
+ "thuong": {
+  "viền": "rgb(132, 153, 164)",
+  "nền_thẻ": "rgb(255, 255, 255)",
+  "nền_input": "rgb(255, 255, 255)",
+  "tỷ_lệ_viền_trên_nền_input": 2.969,
+  "tỷ_lệ_viền_trên_nền_thẻ": 2.969,
+  "viền_trên_nền_trang": 2.758
+ },
+ "lỗi": {
+  "viền": "rgb(180, 35, 24)",
+  "aria_invalid": "true",
+  "tỷ_lệ_viền_trên_trắng": 6.574
+ },
+ "focus": {
+  "outline": "3px solid rgb(37, 99, 235)",
+  "tỷ_lệ_trên_trắng": 5.169
+ },
+ "tràn_ngang_1440": false,
+ "tràn_ngang_390": false
+}

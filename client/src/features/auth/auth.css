@@ -28,7 +28,7 @@
 .login-form { margin: 24px 0 20px; }
 .login-form label { display: block; margin: 22px 0 8px; font-size: .875rem; font-weight: 600; }
 .login-form label:first-child { margin-top: 0; }
-.login-form input { display: block; width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid #8499a4; border-radius: 10px; background: #fff; color: inherit; font: inherit; }
+.login-form input { display: block; width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--mq-control-border, #7a8f9a); border-radius: 10px; background: #fff; color: inherit; font: inherit; }
 .login-form input::placeholder { color: #647883; }
 .login-form input:disabled { background: #edf1f3; color: #667883; cursor: not-allowed; }
 .login-form input[aria-invalid="true"] { border-color: var(--mq-danger, #b42318); }

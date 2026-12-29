@@ -8,6 +8,9 @@
 - Middleware dùng chung `authenticate.js`, `require-staff.js` và hàm quyền `patients/patient-access.service.js`.
 - Task 1.5: `GET /api/v1/patients` (`patient.routes.js`) và `LoginPage` ở `client/src/features/auth`. Điều hướng sau đăng nhập: REPRESENTATIVE → `/patient`, STAFF → `/staff`; hai màn hình này vẫn dùng mock đến khi Đạt (1.14) và Trung (1.17) nối API thật.
 - Task 2.5: `POST /api/v1/auth/logout` và bộ test nhiều người đại diện (`docs/testing/cases/2-5.md`). Giới hạn số lần thử mật khẩu chưa được chốt ở task nào, ngoài phạm vi hiện tại. Kiểm tra Origin và cấu hình app chung do Trực làm ở 1.19, đã có trên `main`. Phía giao diện của 2.5: `authApi.logout`, `performLogout` (`auth.logic.js`) và `LogoutButton` ở header chung; Đạt/Trung dùng lại cơ chế này, không tự viết đăng xuất riêng. Sau review r2: `authSession.js` báo cho các tab khác cùng trình duyệt khi đăng nhập/đăng xuất; `App.jsx` gỡ màn hình `/patient`, `/staff` đang mở (state, yêu cầu, polling) và đưa về `/login`, không cần sửa tệp màn hình của Đạt, Trung.
+- Task 3.4: ma trận truy cập trái quyền AM-01 đến AM-09 trong `server/tests/integration/patient-access.test.js` (không đổi mã server, API, schema hay seed); kết quả ở [ca thử 3.4](../testing/cases/3-4.md) (PR #62).
+- Task 3.5 (phần giao diện theo #47): `LoginPage.jsx` và `auth.css` theo chuẩn UI 09/12/2026, `LogoutButton.jsx` thêm `aria-busy`; logic đăng nhập, đăng xuất và phân quyền giữ nguyên (PR #63). Lượt `task/3.5-r2`: viền ô nhập dùng `var(--mq-control-border, #7a8f9a)`. Kết quả ở [ca thử 3.5](../testing/cases/3-5.md).
+
 
 ## Tài khoản thử (chỉ dùng cho DB thử/demo)
 
@@ -26,6 +29,21 @@ Tạo hash mới cho mật khẩu khác (từ thư mục `server`):
 ```bash
 node -e "import('./src/modules/auth/password.js').then(async m => console.log(await m.hashPassword('MAT_KHAU_MOI')))"
 ```
+
+## Hướng dẫn vai trò
+
+Đăng nhập tại `/login`. Sau khi đăng nhập, REPRESENTATIVE vào `/patient`, STAFF vào `/staff`; nút Đăng xuất nằm ở header chung. Đăng nhập tài khoản khác trên cùng trình duyệt chỉ thấy dữ liệu của tài khoản đó. Ma trận đầy đủ theo `x-access` của `docs/api/openapi.yaml` và các ca kiểm tra: [ca thử 3.4](../testing/cases/3-4.md).
+
+| Vai trò | Màn hình | Được làm | Bị từ chối |
+|---|---|---|---|
+| Chưa đăng nhập | `/login`, bảng gọi số công khai | `POST /auth/login`, `GET /public/board` | Mọi API cần đăng nhập trả 401 |
+| REPRESENTATIVE (`rep_a`, `rep_b`) | `/patient` | `GET /patients` (chỉ hồ sơ được cấp), lấy số, xem và hủy phiếu của hồ sơ có quyền, `GET /auth/me`, `GET /sessions/current`, đăng xuất | Thao tác quầy và phiên (mở, dừng, đóng, gọi số...): 403; hồ sơ hoặc phiếu ngoài quyền: 403 |
+| STAFF (`staff_01`) | `/staff` | Mở, dừng, đóng phiên; xem và điều khiển hàng chờ; `GET /auth/me`, `GET /sessions/current`, đăng xuất | `GET /patients`, lấy số, xem hoặc hủy phiếu người bệnh: 403 |
+
+- Quyền theo hồ sơ chỉ phụ thuộc bảng `patient_access` trong DB, không phụ thuộc cookie hay header do người gọi tự khai. Thu hồi, cấp quyền hoặc đổi vai trò có hiệu lực ở yêu cầu kế tiếp, không cần đăng nhập lại.
+- `rep_a` và `rep_b` cùng dùng P001; P002 chỉ của `rep_a`, P003 chỉ của `rep_b`.
+- Tài khoản thử trong seed chỉ có ba tài khoản ở bảng trên. Các tài khoản và hồ sơ khác chỉ do bộ test tạo trong schema tạm.
+- Hai ghi nhận từ 3.4, không phải lỗi quyền và An đã xác nhận không chặn merge: phiếu không tồn tại trả 404 còn phiếu ngoài quyền trả 403; `GET /sessions/current` mở cho mọi tài khoản đã đăng nhập theo hợp đồng.
 
 ## API
 
@@ -102,6 +120,16 @@ TEST_DATABASE_URL='postgresql://USER:PASSWORD@localhost:5432/mediqueue_test' nod
 Thiếu `TEST_DATABASE_URL` thì test ghi SKIP, không được báo là đã pass. Kết quả lần chạy: `docs/testing/cases/1-4.md`.
 
 ## Trạng thái và điều kiện để Done
+
+### Cập nhật 28/12/2026
+
+Mốc 14/11 bên dưới đã cũ: từ đó `main` đã có thêm đăng xuất và hủy phiên liên tab (2.5), ma trận quyền (3.4, #62) và giao diện đăng nhập/đăng xuất (3.5, #63). Chưa đối chiếu lại từng mục "Còn lại" của mốc 14/11.
+
+- An đã approve và merge #62 và #63. Kiểm tra độc lập của An (không phải của tác giả) nằm trong review của An trên hai PR đó.
+- Viền ô nhập đăng nhập: lượt `task/3.5-r2` dùng `var(--mq-control-border, #7a8f9a)`. Trên main chưa có PR #78 token vẫn là `#8499a4` (2,969:1 trên trắng); với token `#7a8f9a` của #78 đo được 3,375:1. Số đo và cách đo ở [ca thử 3.5](../testing/cases/3-5.md).
+- Chưa tính là xong: nghiệm thu của An cho 3.5/#47, cookie `Secure` qua HTTPS thật, giới hạn số lần thử mật khẩu (chưa có task). Giờ làm chưa xác nhận.
+
+### Mốc 14/11/2026
 
 Cập nhật 14/11/2026, đối chiếu trên `main` tại `fbbcf79`. Yêu cầu và AC: [requirements/auth.md](../requirements/auth.md). Kết quả kiểm tra tích hợp: [ca thử 1.6](../testing/cases/1-6.md).
 

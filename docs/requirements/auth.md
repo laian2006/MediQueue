@@ -171,3 +171,23 @@ tích hợp thật.
   đăng nhập (`/patient`, `/staff`) không được tiếp tục hiển thị dữ liệu của tài khoản cũ: tab đó bị
   xóa state, hủy yêu cầu đang chạy, hiện thông báo và về `/login`, kể cả khi không tải lại.
 - Đăng xuất chỉ hủy phiên đang dùng; đăng xuất mọi thiết bị không thuộc v1.0.
+
+## Bổ sung 3.4: truy cập trái quyền
+
+- Người chưa đăng nhập, đại diện ngoài quyền và đại diện gọi thao tác của nhân viên bị từ chối bằng 401 hoặc 403, kể cả khi gọi API trực tiếp thay vì qua giao diện.
+- Yêu cầu bị từ chối không làm đổi dữ liệu (phiếu, phiên, quyền hồ sơ).
+- Quyền được đọc lại từ DB ở mỗi yêu cầu: thu hồi, cấp quyền, đổi vai trò hoặc xóa người dùng có hiệu lực ngay khi phiên còn sống.
+- Cookie giả, tự khai vai trò hoặc người dùng qua header/query, ID bất thường và tham số lặp không vượt được kiểm tra quyền và không gây lỗi 5xx.
+- Hồ sơ không tồn tại và hồ sơ ngoài quyền cho cùng mã trạng thái và nội dung lỗi. JSON trả về chỉ có các trường đã định.
+- Ca kiểm tra và kết quả: [ca thử 3.4](../testing/cases/3-4.md).
+
+## Bổ sung 3.5: giao diện đăng nhập và đăng xuất
+
+Theo chuẩn UI 09/12/2026 (`docs/design/`, issue #47). Không đổi luồng, API hay quyền.
+
+- Trang đăng nhập có phần giới thiệu và thẻ đăng nhập: hai cột từ 768 px, một cột ở 767 px trở xuống; không tràn ngang từ 360 đến 1440 px và khi chữ phóng 200%.
+- Ô nhập và nút gửi cao tối thiểu 48 px; thứ tự Tab đi từ tên đăng nhập, mật khẩu, nút Đăng nhập đến liên kết bảng gọi số; viền focus 3 px.
+- Gửi rỗng, sai mật khẩu (401), lỗi mạng và đang gửi có thông báo riêng bằng chữ; ô nhập đặt `aria-invalid`, lỗi liên kết bằng `aria-describedby`; khi đang gửi nút và ô nhập bị khóa, Enter chỉ gửi một yêu cầu.
+- Nút Đăng xuất khi đang gửi bị khóa và có `aria-busy`; khi máy chủ chưa xác nhận, người dùng ở lại trang, thấy lỗi và thử lại được.
+- Viền thường của ô nhập cần tương phản ít nhất 3:1 so với nền (góp ý của An khi review #63): dùng `--mq-control-border`; đạt khi token là `#7a8f9a` (3,375:1 trên trắng), chưa đạt với `#8499a4` (2,969:1).
+- Ca kiểm tra và kết quả: [ca thử 3.5](../testing/cases/3-5.md).
