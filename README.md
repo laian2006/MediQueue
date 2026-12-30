@@ -2,7 +2,7 @@
 
 **Outpatient Registration Queue Management System — Nhóm 11, Intro to Software Engineering.**
 
-> **Báo cáo Tổng kết Đồ án (đầy đủ sơ đồ kiến trúc, ERD, máy trạng thái, RTM, quy trình nhóm & AI, kết quả kiểm thử):** 👉 **[Xem REPORT.md](REPORT.md)**
+> **Báo cáo Tổng kết Đồ án:** 👉 **[Đọc trực tiếp REPORT.md](REPORT.md)** · **[Tải bản PDF (13 trang)](docs/MediQueue_Group11_Final_Report.pdf)**
 > **Kịch bản Demo & Checklist chốt Sprint 3:** [docs/demo/demo-script.md](docs/demo/demo-script.md) · [docs/demo/release-checklist.md](docs/demo/release-checklist.md) · [docs/sprints/sprint-3.md](docs/sprints/sprint-3.md)
 
 Mô phỏng một quầy đăng ký ngoại trú và một hàng chờ thông thường, sử dụng dữ liệu giả lập. Kiến trúc đã chọn: React → Express → PostgreSQL.

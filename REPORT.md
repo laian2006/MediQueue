@@ -6,7 +6,7 @@
 - **Kho mã nguồn:** `https://github.com/laian2006/MediQueue`
 - **Phiên bản mã nguồn đã chạy kiểm chứng:** `main@9fa8ff8` (hồ sơ chốt Sprint 3 tại `a41349b`)
 - **Kết quả kiểm thử tự động trên PostgreSQL 18.6 + Chromium (29/12/2026):** `371/371` Backend · `31/31` Client · `vite build` đạt · `81/81` E2E qua `13/13` bộ (0 fail, 0 skip)
-- **Tài liệu đi kèm:** [Hướng dẫn cài & chạy (README)](README.md) · [Kịch bản Demo](docs/demo/demo-script.md) · [Checklist bàn giao](docs/demo/release-checklist.md) · [Hồ sơ Sprint 3](docs/sprints/sprint-3.md)
+- **Tài liệu đi kèm:** [Tải báo cáo bản PDF (13 trang)](docs/MediQueue_Group11_Final_Report.pdf) · [Hướng dẫn cài & chạy (README)](README.md) · [Kịch bản Demo](docs/demo/demo-script.md) · [Checklist bàn giao](docs/demo/release-checklist.md) · [Hồ sơ Sprint 3](docs/sprints/sprint-3.md)
 
 > *Ghi chú trước khi đọc:* Toàn bộ con số trong báo cáo này (số commit, số PR, mã lỗi, kết quả test, số đo độ trễ) đều lấy trực tiếp từ lịch sử Git/GitHub và log chạy thật trong repo. Nhóm không dùng các con số ước lượng định tính không kiểm chứng được (như số giờ dự kiến trên bảng tính kế hoạch hay Story Points ban đầu) để đánh giá kết quả làm việc.
 
