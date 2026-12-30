@@ -1,14 +1,13 @@
-# Tài liệu project
+# Mục lục Tài liệu MediQueue
 
-- planning/: bản Excel đã chốt và bảng tra 63 task WBS.
-- team-guides/: hướng dẫn thư mục/tích hợp, hướng dẫn GitHub chung và bảy hướng dẫn cá nhân.
-- requirements/: user stories và AC từng mô đun, chốt đầu tuần 10.
-- architecture/: system.md, erd.md, ticket-state-machine.md, ticket-event.md và quyết định đã thống nhất.
-- api/: hợp đồng API chính khi các chủ API thống nhất với An.
-- [Chuẩn UI hiện hành](architecture/shared-design-v1.0.md#thiết-kế-ui-thống-nhất): một nguồn chung, cập nhật 09/12/2026 tại đường dẫn cũ. `design/ui-reference.html` và CSS đi kèm là mẫu năm màn hình; `design/previews/` là ảnh. Wireframe cũ tại `design/patient` và `design/staff` đã được thay bằng mẫu mới, không dùng lại thiết kế cũ.
-- modules/: cách dùng/chạy/test mỗi phần, xem README trong thư mục này.
-- testing/: cases, evidence, load-report.md và final-report.md.
-- sprints/: An tổng hợp planning/review/retro và việc chưa xong.
-- demo/: patient-guide.md, staff-guide.md, demo-script.md, release-checklist.md theo bản chạy.
-
-Tạo nội dung theo task; không tạo tài liệu giả như đã hoàn thành. Một bản hợp đồng API chính, một schema và một bản nguồn cho mỗi phiên bản demo. Tài liệu kế hoạch là nguồn tham chiếu, sản phẩm thực tế được nghiệm thu bằng AC và bằng chứng.
+- **`../REPORT.md`** & **`MediQueue_Group11_Final_Report.pdf`**: Báo cáo tổng kết đồ án Nhóm 11 (đầy đủ phân tích yêu cầu, sơ đồ kiến trúc/ERD/trạng thái/tuần tự, ma trận truy vết RTM, quy trình nhóm & kiểm duyệt AI, kết quả kiểm thử).
+- **`architecture/`**: `shared-design-v1.0.md`, `system.md`, `erd.md`, `ticket-state-machine.md`, `ticket-event.md`.
+- **`api/`**: Hợp đồng REST API v1 (`openapi.yaml`).
+- **`requirements/`**: User stories và tiêu chí nghiệm thu (AC) theo từng mô đun.
+- **`modules/`**: Tài liệu kỹ thuật, cách dùng và kiểm thử từng phân hệ.
+- **`design/`**: Thiết kế giao diện mẫu 5 màn hình (`ui-reference.html`, `ui-reference.css`, `previews/`).
+- **`planning/`**: Kế hoạch Sprint (`MediQueue_Group11_Sprint_Plan.xlsx`), bảng tra 63 task WBS (`task-map.md`) và quy ước nhánh (`branch-names.md`).
+- **`sprints/`**: Hồ sơ điều phối và nghiệm thu các Sprint (`sprint-3.md` là bản chốt cuối).
+- **`testing/`**: Báo cáo cuối (`final-report.md`), báo cáo tải (`load-report.md`), hồ sơ từng ca (`cases/`), biên bản review chéo (`reviews/`) và bằng chứng theo SHA (`evidence/`).
+- **`demo/`**: Kịch bản demo (`demo-script.md`), checklist bàn giao (`release-checklist.md`), hướng dẫn vận hành (`patient-guide.md`, `staff-guide.md`, `session-guide.md`) và ảnh chụp giao diện (`screenshots/`).
+- **`team-guides/`**: Hướng dẫn quy chuẩn thư mục, GitHub và phân công cá nhân đầu dự án.

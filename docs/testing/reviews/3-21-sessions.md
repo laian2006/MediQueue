@@ -13,4 +13,4 @@ SessionPanel chặn gửi chồng bằng request.current. Mỗi lần tạo requ
 
 ## Bàn giao
 
-Đối chiếu log E2E trong [hồ sơ 3.20](https://github.com/laian2006/MediQueue/tree/task/3.20-r2/docs/testing/evidence/3-20/28855fc). [#49](https://github.com/laian2006/MediQueue/pull/49) chờ Trung review và An nghiệm thu. [#67](https://github.com/laian2006/MediQueue/issues/67) và [#68](https://github.com/laian2006/MediQueue/issues/68) cần đối chiếu lại sau các phụ thuộc. Chưa có nguồn xác nhận giờ của Trực, tham dự demo, retro hoặc quyết định kết thúc sprint. Ghi biên bản thực tế trên Issue khi có nguồn.
+Đối chiếu log E2E trong [hồ sơ 3.20](https://github.com/laian2006/MediQueue/tree/main/docs/testing/evidence/3-20/28855fc). [#49](https://github.com/laian2006/MediQueue/pull/49) chờ Trung review và An nghiệm thu. [#67](https://github.com/laian2006/MediQueue/issues/67) và [#68](https://github.com/laian2006/MediQueue/issues/68) cần đối chiếu lại sau các phụ thuộc. Chưa có nguồn xác nhận giờ của Trực, tham dự demo, retro hoặc quyết định kết thúc sprint. Ghi biên bản thực tế trên Issue khi có nguồn.

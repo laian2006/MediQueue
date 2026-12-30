@@ -49,7 +49,7 @@ chặn đóng khi còn phiếu, xử lý hết rồi đóng phiên, request ghi 
 không được báo thành công giả và gửi lại sau khi khôi phục đường truyền.
 
 Backend trên DB test trống riêng đạt 319/319; frontend 20/20 và build đạt
-trong lần tích hợp 2.14. [Bằng chứng 2.14](https://github.com/laian2006/MediQueue/tree/task/2.14/docs/testing/evidence/2-14).
+trong lần tích hợp 2.14. [Bằng chứng 2.14](https://github.com/laian2006/MediQueue/tree/main/docs/testing/evidence/2-14).
 
 ## Ghi nhận môi trường và giới hạn
 

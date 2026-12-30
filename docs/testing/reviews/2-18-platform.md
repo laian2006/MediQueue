@@ -37,7 +37,7 @@ và proxy tương ứng. Không reset DB phát triển hoặc thay API/schema.
    [offline](../evidence/2-18/board-offline.png),
    [phục hồi](../evidence/2-18/board-recovered.png).
 3. Backend 319/319, client 20/20, build đạt trong lần chạy
-   [3.16](https://github.com/laian2006/MediQueue/blob/task/3.16/docs/testing/cases/3-16.md).
+   [3.16](https://github.com/laian2006/MediQueue/blob/main/docs/testing/cases/3-16.md).
    Backend có ca rollback audit/counter và board thật trong
    `server/tests/integration/public-board-flow.test.js`, ca privacy trong
    `public-board.test.js`; client có test polling không chồng và cleanup.

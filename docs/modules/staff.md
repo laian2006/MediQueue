@@ -106,7 +106,7 @@ bấm trên snapshot cũ và phải xử lý 409 đúng.
 - [1.17](../testing/cases/1-17.md), [2.16](../testing/cases/2-16.md),
   [2.17](../testing/cases/2-17.md) lưu lịch sử tự kiểm tra.
 - Kết quả kiểm tra lại 05/12 và bộ đa trình duyệt nằm ở
-  [nhánh 3.16](https://github.com/laian2006/MediQueue/blob/task/3.16/docs/testing/cases/3-16.md);
+  [hồ sơ 3.16](https://github.com/laian2006/MediQueue/blob/main/docs/testing/cases/3-16.md);
   đó là nhánh bàn giao riêng, chưa mặc nhiên có trên main.
 - Trạng thái hồ sơ, review phần Trực và FF còn lại ở [2.18](../testing/cases/2-18.md).
 - 3.17 bắt đầu 07/12: sửa lỗi được xác minh, hướng dẫn vận hành bằng ảnh thật,
