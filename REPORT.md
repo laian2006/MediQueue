@@ -135,65 +135,13 @@ flowchart TB
 
 Chuỗi xử lý middleware tại `server/src/app/app.js` được thực thi theo thứ tự cố định: gán header `Cache-Control: no-store`, kiểm tra `Origin` trùng `CLIENT_ORIGIN`, phân tích thân JSON (`express.json({ limit: '32kb' })`), nạp phiên từ bảng `auth_sessions`, sau đó mới đi vào các tuyến API con có `authenticate` (trả `401`), kiểm tra vai trò `requireStaff`/`requireRepresentative` (trả `403`), kiểm tra tính hợp lệ của tham số (trả `400`), kiểm tra quyền `PatientAccess` (trả `403`) và thực thi nghiệp vụ.
 
-### 2.2. Lược đồ cơ sở dữ liệu (ERD) và các ràng buộc toàn vẹn
+### 2.2. Mô hình thực thể – liên kết mức khái niệm (Conceptual ERD) và chuyển đổi lược đồ dữ liệu
 
-Cơ sở dữ liệu gồm bốn tệp migration áp dụng tuần tự trong giao dịch (`001_identity.sql`, `002_sessions.sql`, `003_tickets.sql`, `004_ticket_events.sql`), tạo sáu bảng nghiệp vụ chính cùng bảng hạ tầng `auth_sessions` của `connect-pg-simple`.
+Ở giai đoạn phân tích – thiết kế, mô hình dữ liệu được biểu diễn dưới dạng **ERD mức khái niệm (Conceptual ERD)** với năm thực thể nghiệp vụ chính (`User`, `PatientProfile`, `QueueSession`, `Ticket`, `TicketEvent`) và các mối quan hệ ngữ nghĩa (`1:N`, `M:N`), độc lập với kiểu dữ liệu vật lý của hệ quản trị cơ sở dữ liệu:
 
-```mermaid
-erDiagram
-    users ||--o{ patient_access : "được ủy quyền"
-    patient_profiles ||--o{ patient_access : "thuộc hồ sơ"
-    users ||--o{ queue_sessions : "mở / ngừng / đóng"
-    queue_sessions ||--o{ tickets : "chứa phiếu"
-    patient_profiles ||--o{ tickets : "của người bệnh"
-    users ||--o{ tickets : "cấp bởi (issued_by)"
-    tickets ||--o{ ticket_events : "ghi lịch sử"
-    users ||--o{ ticket_events : "thực hiện bởi (actor)"
+![Mô hình Thực thể - Liên kết mức Khái niệm MediQueue](docs/architecture/erd-conceptual.png)
 
-    users {
-        uuid user_id PK
-        text username UK
-        text display_name
-        text password_hash
-        text role "STAFF | REPRESENTATIVE"
-    }
-    patient_profiles {
-        uuid patient_id PK
-        text code UK
-        text display_name
-    }
-    patient_access {
-        uuid user_id PK, FK
-        uuid patient_id PK, FK
-    }
-    queue_sessions {
-        uuid session_id PK
-        text status "OPEN | STOPPED | CLOSED"
-        int last_issued_number
-        uuid opened_by FK
-        uuid stopped_by FK
-        uuid closed_by FK
-    }
-    tickets {
-        uuid ticket_id PK
-        uuid session_id FK
-        uuid patient_id FK
-        uuid issued_by_user_id FK
-        uuid request_id
-        int number
-        text status "WAITING..NO_SHOW"
-        timestamptz last_called_at
-    }
-    ticket_events {
-        uuid event_id PK
-        uuid ticket_id FK
-        uuid actor_user_id FK
-        text action "ISSUED..NO_SHOW"
-        text from_status
-        text to_status
-        timestamptz occurred_at
-    }
-```
+Từ mô hình khái niệm trên, khi chuyển đổi sang lược đồ quan hệ trong PostgreSQL 18 qua bốn tệp migration có checksum (`001_identity.sql`, `002_sessions.sql`, `003_tickets.sql`, `004_ticket_events.sql`), quan hệ nhiều–nhiều `Ủy quyền đại diện (M:N)` giữa `User` và `PatientProfile` được phân rã thành bảng liên kết `patient_access(user_id, patient_id)`, đồng thời bảng `auth_sessions` được bổ sung ở tầng hạ tầng cho `connect-pg-simple`.
 
 Các bất biến nghiệp vụ được cưỡng chế trực tiếp tại PostgreSQL để không phụ thuộc hoàn toàn vào kiểm tra ở tầng ứng dụng:
 
